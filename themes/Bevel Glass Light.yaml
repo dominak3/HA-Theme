@@ -200,7 +200,8 @@ Bevel Glass Light:
     /* Navbar resolves its native background against card-background-color. */
     :host(navbar-card),
     :host(.type-custom-navbar-card) {
-      --card-background-color: var(--ha-card-background, transparent);
+      --card-background-color: transparent;
+      --ha-card-background: transparent;
       --material-shadow-elevation-2dp: var(--ha-card-box-shadow);
     }
     .navbar ha-card,
@@ -256,8 +257,8 @@ Bevel Glass Light:
     }
 
   # Global glass tokens inherited by dialogs, sidebar and custom cards.
-  ha-card-backdrop-filter: 'blur(18px) saturate(1.40) contrast(var(--bevel-glass-contrast, 1))'
-  ha-card-glass-tint: 'rgba(255, 255, 255, 0.60)'
+  ha-card-backdrop-filter: 'blur(22px) saturate(1.55) brightness(1.08) contrast(var(--bevel-glass-contrast, 1))'
+  ha-card-glass-tint: 'linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 246, 255, 0.56) 100%)'
   ha-card-glass-inset-shadow: '3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(255, 255, 255, 0.58) inset, 0 0 8px 1px rgba(255, 255, 255, 0.25) inset, 0 0 2px 0 rgba(16, 20, 42, 0.08)'
   bevel-glass-menu-surface: 'rgb(248, 247, 253)'
   bevel-glass-control-surface: 'rgba(25, 36, 76, 0.06)'
@@ -562,10 +563,10 @@ Bevel Glass Light:
   secondary-background-color: 'rgba(246, 244, 252, 0.85)'
   clear-background-color: 'rgba(241, 242, 250, 0.85)'
   card-background-color: 'var(--bevel-glass-menu-surface)'
-  ha-card-background: 'transparent'
+  ha-card-background: 'var(--ha-card-glass-tint)'
   ha-card-border-radius: '22px'
   ha-card-border-color: 'rgba(255, 255, 255, 0.74)'
-  ha-card-border-width: '0.5px'
+  ha-card-border-width: '1px'
   ha-card-border-style: 'solid'
   ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
   bevel-glass-card-depth-shadow: '0 12px 32px rgba(22, 24, 58, 0.09), 0 2px 8px rgba(22, 24, 58, 0.05)'

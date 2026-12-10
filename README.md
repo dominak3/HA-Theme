@@ -23,21 +23,23 @@ Vyber si **Dark** nebo **Light** (případně automatické přepínání), nebo 
 
 ## 🚀 Rychlá instalace
 
-### Krok 1: Styling engine (vyber právě jeden)
-Pro vykreslení skleněných efektů, postranního panelu a dialogů nainstaluj přes HACS **právě jeden** engine:
+### Krok 1: Styling engine (volitelné, ale doporučené pro sidebar a HACS karty)
+Samotné skleněné karty (`backdrop-filter: blur`), vložená tapeta na pozadí, odznaky i odlesky hran fungují **přímo nativně v Home Assistantu i bez doplňků**.
+
+Pro plný skleněný postranní panel (sidebar/drawer), opravu pozice vyskakovacích menu a podporu karet **Bubble Card / Navbar Card / Mushroom** nainstaluj přes HACS **právě jeden** engine:
 - **[UIX](https://github.com/Lint-Free-Technology/uix)** (doporučený nástupce `card-mod` — plně podporuje `uix-theme` i `card-mod-*` klíče), nebo
 - **[card-mod](https://github.com/thomasloven/lovelace-card-mod)**.
 
 > ⚠️ Neinstaluj oba enginy současně. Aby skleněný vzhled fungoval i v Nastavení a postranním panelu, načti vybraný engine jako **frontend modul** (`extra_module_url` v `configuration.yaml`).
 
-### Krok 2: Instalace tématu a tapety
+### Krok 2: Instalace tématu
 - **Přes HACS (vlastní repozitář)**: Přidej tento repozitář jako vlastní repozitář kategorie **Theme** a nainstaluj.
-- **Ručně**: Zkopíruj všechny `.yaml` soubory ze složky `themes/` do `/config/themes/` a v `configuration.yaml` povol:
+- **Ručně**: Zkopíruj **všechny** `.yaml` soubory ze složky `themes/` do `/config/themes/` (důležité: pokud používáš kombinovaný `Bevel Glass.yaml`, potřebuje mít vedle sebe i `Bevel Glass Dark.yaml` a `Bevel Glass Light.yaml`) a v `configuration.yaml` povol:
   ```yaml
   frontend:
     themes: !include_dir_merge_named themes
   ```
-- **Tapeta na pozadí**: Zkopíruj `themes/bevel-glass-dark-background.jpg` do `/config/www/bevel-glass-dark-background.jpg` (v HA dostupné jako `/local/bevel-glass-dark-background.jpg`). I bez zkopírování souboru téma automaticky zobrazí barevně sladěný CSS gradient jako záložní pozadí.
+- **Tapeta na pozadí**: HD WebP tapeta je **přímo vložená v YAML tématu** (funguje ihned bez kopírování do `/config/www/`). Plná 4K verze je navíc přiložená v `themes/bevel-glass-dark-background.jpg`, pokud bys ji chtěl hostovat lokálně.
 
 ### Krok 3: Aktivace
 1. Restartuj Home Assistant (nebo zavolej `frontend.reload_themes`).

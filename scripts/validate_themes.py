@@ -263,8 +263,10 @@ def _validate_compatibility(path: Path, name: str, values: dict) -> list[str]:
         if section.get("ha-dialog-scrim-backdrop-filter") != "none":
             errors.append(f"{path.name}: {name} must not filter the legacy dialog ancestor")
 
+        if section.get("ha-card-background") != "var(--ha-card-glass-tint)":
+            errors.append(f"{path.name}: {name} ha-card-background must reference var(--ha-card-glass-tint) for native glass fallback")
+
         for key in (
-            "ha-card-background",
             "bubble-main-background-color",
             "bubble-horizontal-buttons-stack-background-color",
             "navbar-background-color",
