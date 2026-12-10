@@ -1,0 +1,251 @@
+# ==============================================================================
+# Bevel Glass — Ukázkový Home Assistant Dashboard (Sections View)
+#
+# Rekonstruuje rozložení z referenčního Bevel stylu pro chytrou domácnost:
+#   Levý sloupec:  Uvítací hlavička + počasí, 3 kruhové prstence, karty upozornění
+#   Pravý sloupec: Energie & zátěž, stav baterie, rychlé ovládání, monitoring místností
+#
+# Jak použít:
+#   1. Vytvoř nový dashboard (typ: Sekce / Sections) a přepni na "Raw configuration editor"
+#   2. Vlož obsah níže a nahraď ukázkové entity (sensor.*, light.*, weather.*) svými.
+#   3. Vyber v profilu téma "Bevel Glass" (Auto), "Bevel Glass Dark" nebo "Bevel Glass Lite".
+#
+# Poznámka:
+#   Základní rozložení funguje s nativními kartami Home Assistant (Sections,
+#   Heading, Markdown, Gauge, Tile). Pro plný Frosted / Liquid Glass efekt měj
+#   nainstalovaný právě jeden engine: UIX nebo card-mod (jako frontend modul).
+# ==============================================================================
+
+title: Bevel Home
+views:
+  - title: Přehled
+    path: overview
+    type: sections
+    max_columns: 2
+    theme: Bevel Glass Dark
+    sections:
+      # ------------------------------------------------------------------------
+      # LEVÝ SLOUPEC: Pozdrav, 3 kruhové ukazatele a karty s přehledy / alerty
+      # ------------------------------------------------------------------------
+      - type: grid
+        cards:
+          # 1. Uvítací hlavička s datem, pozdravem a počasím (třída text-only odstraní skleněný rámeček)
+          - type: markdown
+            card_mod:
+              class: text-only
+              style:
+                ha-markdown$: |
+                  h1 {
+                    font-size: 26px !important;
+                    font-weight: 600 !important;
+                    letter-spacing: -0.02em;
+                    margin: 4px 0 6px !important;
+                    color: var(--primary-text-color);
+                  }
+                  p {
+                    color: var(--secondary-text-color);
+                    font-size: 13.5px;
+                    margin: 0 !important;
+                  }
+                .: |
+                  ha-markdown {
+                    padding: 4px 6px 8px !important;
+                  }
+            content: |
+              {%- set h = now().hour -%}
+              {%- set greeting = 'Dobré ráno' if h < 12 else ('Dobré odpoledne' if h < 18 else 'Dobrý večer') -%}
+              {%- set temp = state_attr('weather.forecast_home', 'temperature') | default('22') -%}
+              Dnes · **{{ now().strftime('%d. %m.') }}**
+
+              # {{ greeting }}, {{ user }}!
+
+              Domov · <ha-icon icon="mdi:weather-partly-cloudy"></ha-icon> **{{ temp }} °C**
+
+          # 2. Tři kruhové ukazatele (Strain = Výkon, Recovery = Baterie, Sleep = Komfort)
+          # Tip: Pro plné 360° Bevel prstence lze nativní `gauge` nahradit HACS kartou
+          # `custom:modern-circular-gauge` (viz komentář na konci souboru).
+          - type: grid
+            columns: 3
+            square: true
+            cards:
+              - type: gauge
+                entity: sensor.home_power_load_percent
+                name: Zátěž
+                min: 0
+                max: 100
+                needle: false
+                segments:
+                  - from: 0
+                    color: "#EE367D"
+                  - from: 75
+                    color: "#EB3C60"
+
+              - type: gauge
+                entity: sensor.home_battery_soc
+                name: Baterie
+                min: 0
+                max: 100
+                needle: false
+                segments:
+                  - from: 0
+                    color: "#EB3C60"
+                  - from: 25
+                    color: "#A652D9"
+                  - from: 45
+                    color: "#8A6CF5"
+
+              - type: gauge
+                entity: sensor.home_comfort_score
+                name: Komfort
+                min: 0
+                max: 100
+                needle: false
+                segments:
+                  - from: 0
+                    color: "#3E74E6"
+
+          # 3. Karty upozornění / inteligentních přehledů (Bevel Insight Cards)
+          - type: markdown
+            content: >
+              <font color="#EE367D"><ha-icon icon="mdi:circle"></ha-icon></font> **Vysoká spotřeba v odpolední špičce**
+
+              Aktuální odběr domu dosahuje **{{ states('sensor.home_power_w') | default('3 420') }} W**.
+              Doporučeno odložit spuštění myčky a nabíjení wallboxu na noční tarif.
+
+              <sub>Aktualizováno {{ now().strftime('%H:%M') }}</sub>
+
+          - type: markdown
+            content: >
+              <font color="#8A6CF5"><ha-icon icon="mdi:circle"></ha-icon></font> **Otevřené okno při spuštěném topení**
+
+              V ložnici je otevřené okno již více než 15 minut zatímco termostat drží 21,5 °C.
+              Automatizace dočasně snížila cílovou teplotu.
+
+              <sub>Před 12 min</sub>
+
+      # ------------------------------------------------------------------------
+      # PRAVÝ SLOUPEC: Energie & Stav domu, Rychlé scény, Monitoring senzorů
+      # ------------------------------------------------------------------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energie & Výkon
+            heading_style: title
+
+          # Přehled dnešního odběru (Maximum / Minimum / Průměr v paletě Rose × Cobalt × Violet)
+          - type: markdown
+            content: |
+              <font color="#3ED1B8">●</font> **Dnešní spotřeba**
+              <sub>Poslední aktualizace {{ now().strftime('%H:%M') }}</sub>
+
+              | <font color="#EE367D">**{{ states('sensor.power_daily_max') | default('4.8 kW') }}**</font> | <font color="#4CC6E8">**{{ states('sensor.power_daily_min') | default('0.3 kW') }}**</font> | <font color="#8A6CF5">**{{ states('sensor.power_daily_avg') | default('1.4 kW') }}**</font> |
+              | :---: | :---: | :---: |
+              | <sub>Maximum</sub> | <sub>Minimum</sub> | <sub>Průměr</sub> |
+
+          # Stav baterie / energetický pruh
+          - type: tile
+            entity: sensor.home_battery_soc
+            name: Domácí baterie
+            icon: mdi:lightning-bolt
+            color: pink
+            hide_state: false
+            grid_options:
+              columns: full
+
+          # Sekce: Rychlé ovládání / Světla a klima
+          - type: heading
+            heading: Ovládání
+            heading_style: title
+
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: tile
+                entity: light.living_room
+                name: Obývák
+                color: pink
+                features:
+                  - type: light-brightness
+
+              - type: tile
+                entity: climate.living_room
+                name: Topení
+                color: blue
+                features:
+                  - type: target-temperature
+
+          # Sekce: Monitoring prostředí (kompaktní 2-sloupcové dlaždice jako Health Monitor)
+          - type: heading
+            heading: Monitoring domova
+            heading_style: title
+
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: tile
+                entity: sensor.living_room_temperature
+                name: Teplota · Obývák
+                icon: mdi:thermometer
+                color: green
+                vertical: false
+
+              - type: tile
+                entity: sensor.living_room_humidity
+                name: Vlhkost · Obývák
+                icon: mdi:water-percent
+                color: teal
+                vertical: false
+
+              - type: tile
+                entity: sensor.living_room_co2
+                name: CO₂ · Pracovna
+                icon: mdi:molecule-co2
+                color: lime
+                vertical: false
+
+              - type: tile
+                entity: sensor.router_download_speed
+                name: Síť · Ping
+                icon: mdi:pulse
+                color: indigo
+                vertical: false
+
+
+# ==============================================================================
+# VOLITELNÉ HACS ROZŠÍŘENÍ PRO 1:1 BEVEL PRVKY
+#
+# 1) Plné 360° gradientové prstence (`custom:modern-circular-gauge`):
+# - type: custom:modern-circular-gauge
+#   entity: sensor.home_power_load_percent
+#   name: Zátěž
+#   gauge_type: full
+#   gauge_foreground_style:
+#     width: 8
+#   gauge_background_style:
+#     color: rgba(255, 255, 255, 0.08)
+#     width: 8
+#   smooth_segments: true
+#   segments:
+#     - from: 0
+#       color: "#3E74E6"
+#     - from: 45
+#       color: "#A652D9"
+#     - from: 75
+#       color: "#EE367D"
+#
+# 2) Plovoucí Liquid Glass navigační lišta (`custom:navbar-card`):
+#    Bevel Glass má připravený nativní kontrakt pro Navbar Card (průhledné sklo,
+#    blur 22px, zaoblení 22px a levandulový aktivní akcent) – stačí přidat kartu:
+# - type: custom:navbar-card
+#   desktop:
+#     position: right
+#   routes:
+#     - url: /bevel-home/overview
+#       icon: mdi:home-variant
+#       label: Přehled
+#     - url: /energy
+#       icon: mdi:lightning-bolt
+#       label: Energie
+# ==============================================================================

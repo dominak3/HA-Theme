@@ -1,0 +1,1345 @@
+# Bevel Glass
+# ver. 1.0.0 - (2026-12-10)
+
+Bevel Glass:
+  modes:
+    light:
+      card-mod-theme: 'Bevel Glass Light'
+      uix-theme: 'Bevel Glass Light'
+
+      # =========================
+      # HEADER (Top Bar)
+      # =========================
+      app-header-backdrop-filter: 'blur(12px) saturate(1.25)'
+      app-header-background-color: 'rgba(246, 244, 250, 0.10)'
+      app-header-text-color: 'rgba(16, 20, 42, 0.95)'
+      app-header-edit-background-color: 'var(--app-header-background-color)'
+      app-header-edit-text-color: 'rgba(16, 20, 42, 0.98)'
+      app-header-selection-bar-color: 'rgb(214, 40, 108)'
+      app-theme-color: 'rgb(241, 242, 250)'
+
+      # =========================
+      # SIDEBAR / DRAWER
+      # =========================
+      sidebar-background-color: 'rgba(246, 244, 250, 0.10)'
+      sidebar-backdrop-filter: 'blur(20px) saturate(1.35)'
+      sidebar-border-color: 'rgba(25, 36, 76, 0.10)'
+      sidebar-icon-color: 'rgba(16, 20, 42, 0.56)'
+      sidebar-text-color: 'rgba(16, 20, 42, 0.80)'
+      sidebar-selected-background-color: 'rgba(214, 40, 108, 0.12)'
+      sidebar-selected-icon-color: 'rgb(214, 40, 108)'
+      sidebar-selected-text-color: 'rgba(16, 20, 42, 0.98)'
+
+      # =========================
+      # DIALOGS
+      # =========================
+      # Native modern dialogs need no engine hook. Current-frontend tokens
+      # gate blur/tint away from legacy HACS iframes.
+      ha-dialog-surface-backdrop-filter: 'var(--bevel-glass-popup-backdrop-filter) blur(calc(0 * var(--ha-space-1)))'
+      ha-dialog-surface-background: 'color-mix(in srgb, var(--bevel-glass-popup-surface), var(--ha-color-neutral-50) 0%)'
+      ha-dialog-border-radius: '26px'
+      dialog-box-shadow: '0 24px 64px rgba(16, 20, 46, 0.18), 0 4px 18px rgba(16, 20, 46, 0.09)'
+      paper-dialog-background-color: 'rgb(247, 246, 252)'
+      mdc-dialog-scrim-color: 'var(--bevel-glass-popup-scrim)'
+
+      # =========================
+      # THIRD-PARTY CARD CONTRACTS
+      # =========================
+      bubble-border-radius: '22px'
+      bubble-main-background-color: 'transparent'
+      bubble-secondary-background-color: 'rgba(25, 36, 76, 0.06)'
+      bubble-accent-color: 'rgb(214, 40, 108)'
+      bubble-icon-border-radius: '14px'
+      bubble-icon-background-color: 'rgba(25, 36, 76, 0.07)'
+      bubble-sub-button-border-radius: '12px'
+      bubble-sub-button-background-color: 'rgba(25, 36, 76, 0.06)'
+      bubble-box-shadow: 'var(--bevel-glass-card-depth-shadow)'
+      bubble-border: '0.5px solid rgba(255, 255, 255, 0.68)'
+      bubble-pop-up-border-radius: '28px'
+      bubble-pop-up-main-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-pop-up-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-backdrop-background-color: 'rgba(16, 20, 42, 0.32)'
+      bubble-select-list-border-radius: '16px'
+      bubble-select-list-background-color: 'var(--bevel-glass-menu-surface)'
+      bubble-select-list-item-accent-color: 'rgba(214, 40, 108, 0.14)'
+      bubble-horizontal-buttons-stack-border-radius: '22px'
+      bubble-horizontal-buttons-stack-background-color: 'transparent'
+
+      navbar-background-color: 'transparent'
+      navbar-primary-color: 'rgb(214, 40, 108)'
+      navbar-border-radius: '22px'
+      navbar-box-shadow: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-desktop: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-mobile-floating: 'var(--ha-card-box-shadow)'
+      navbar-backdrop-filter: 'blur(22px) saturate(1.45)'
+
+      simple-swipe-card-pagination-background: 'transparent'
+      simple-swipe-card-pagination-dot-inactive-color: 'rgba(16, 20, 42, 0.24)'
+      simple-swipe-card-pagination-dot-active-color: 'rgb(214, 40, 108)'
+      simple-swipe-card-pagination-dot-active-box-shadow: '0 0 10px rgba(214, 40, 108, 0.30)'
+      btn-bg-color-off: 'rgba(25, 36, 76, 0.06)'
+      btn-bg-color-on: 'rgba(214, 40, 108, 0.16)'
+      slider-track-color: 'rgba(25, 36, 76, 0.12)'
+
+      # =========================
+      # CARDS / CARD-MOD
+      # =========================
+      card-mod-card: |
+        /* Keep fixed-position menus in the viewport coordinate system. */
+        ha-card {
+          background: transparent;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          position: relative;
+          isolation: isolate;
+          font-variant-numeric: tabular-nums;
+        }
+
+        /* Keep one crisp specular reflection on the blur layer, with depth on the card. */
+        :where(:host(:not(mushroom-template-card):not(navbar-card):not(.type-custom-navbar-card))) ha-card {
+          --ha-card-box-shadow: var(--bevel-glass-card-depth-shadow);
+        }
+
+        /* Low specificity lets per-card artwork override the glass layer. */
+        :where(:host(:not(mushroom-template-card):not(room-summary-card))) ha-card::before {
+          content: var(--bevel-glass-card-layer-content, '');
+          position: absolute;
+          inset: 0;
+          background: var(--ha-card-glass-tint);
+          box-shadow: var(--ha-card-glass-inset-shadow);
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+          z-index: -1;
+          pointer-events: none;
+          border-radius: inherit;
+        }
+
+        /* Containers and text-only cards leave their content's surface intact. */
+        :host(hui-heading-card) ha-card,
+        :host(.text-only) ha-card,
+        ha-card.text-only,
+        :host(.bevel-transparent) ha-card,
+        ha-card.bevel-transparent,
+        :host(mushroom-title-card) ha-card,
+        :host(mushroom-chips-card) ha-card {
+          --ha-card-background: transparent;
+          --ha-card-backdrop-filter: none;
+          --ha-card-box-shadow: none;
+          --bevel-glass-card-layer-content: none;
+          background: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          box-shadow: none !important;
+          border: none !important;
+        }
+        :host(hui-heading-card) ha-card::before,
+        :host(.text-only) ha-card::before,
+        ha-card.text-only::before,
+        :host(.bevel-transparent) ha-card::before,
+        ha-card.bevel-transparent::before,
+        :host(mushroom-title-card) ha-card::before,
+        :host(mushroom-chips-card) ha-card::before {
+          content: none !important;
+        }
+
+        /* Opt-in floating Liquid Glass pill style (card_mod: class: bevel-pill). */
+        ha-card.bevel-pill {
+          border-radius: 9999px !important;
+        }
+        ha-card.bevel-pill::before {
+          background: rgba(255, 255, 255, 0.58);
+          backdrop-filter: blur(26px) saturate(1.65);
+          -webkit-backdrop-filter: blur(26px) saturate(1.65);
+        }
+
+        /* Bubble owns its rounded surface. Its blur layer cannot trap fixed menus. */
+        :host(bubble-card) ha-card,
+        :host(.type-custom-bubble-card) ha-card,
+        ha-card:has(.bubble-container) {
+          background: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          border-radius: 0 !important;
+        }
+        :host(bubble-card) ha-card::before,
+        :host(.type-custom-bubble-card) ha-card::before,
+        ha-card:has(.bubble-container)::before {
+          content: none !important;
+        }
+        :where(:host(bubble-card), :host(.type-custom-bubble-card)) ha-card,
+        ha-card:where(:has(.bubble-container)) {
+          box-shadow: none;
+          border: none;
+        }
+        .bubble-container {
+          background: transparent !important;
+          box-shadow: var(--bubble-box-shadow);
+        }
+        .bubble-background {
+          background: transparent !important;
+          transition: none;
+        }
+        .bubble-container::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          background: var(--ha-card-glass-tint);
+          box-shadow: var(--ha-card-glass-inset-shadow);
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+        }
+
+        /* Transparent Hue surfaces need the theme's matching foreground. */
+        :host(hue-like-light-card) ha-card,
+        :host(.type-custom-hue-like-light-card) ha-card {
+          --hue-text-color: var(--primary-text-color);
+          background: transparent !important;
+          color: var(--primary-text-color) !important;
+        }
+
+        /* Navbar resolves its native background against card-background-color. */
+        :host(navbar-card),
+        :host(.type-custom-navbar-card) {
+          --card-background-color: var(--ha-card-background, transparent);
+          --material-shadow-elevation-2dp: var(--ha-card-box-shadow);
+        }
+        .navbar ha-card,
+        :host(navbar-card) ha-card,
+        :host(.type-custom-navbar-card) ha-card {
+          --bevel-glass-card-layer-content: none;
+          box-shadow: var(--navbar-box-shadow-desktop, var(--ha-card-box-shadow));
+          background: var(--navbar-background-color, transparent);
+          backdrop-filter: var(--navbar-backdrop-filter);
+          -webkit-backdrop-filter: var(--navbar-backdrop-filter);
+          border: var(--ha-card-border);
+        }
+        :host(navbar-card) .popup-item .button {
+          backdrop-filter: var(--navbar-backdrop-filter);
+          -webkit-backdrop-filter: var(--navbar-backdrop-filter);
+          border: var(--ha-card-border);
+        }
+
+        :host(:where(slider-button-card, .type-custom-slider-button-card)) {
+          --btn-bg-color-off: var(--bevel-glass-slider-button-off);
+          --btn-bg-color-on: var(--bevel-glass-slider-button-on);
+          --slider-track-color: var(--bevel-glass-slider-track);
+        }
+
+        /* Room Summary already paints its own corner reflections. */
+        :where(:host(room-summary-card)) ha-card {
+          --ha-card-box-shadow: var(--bevel-glass-card-depth-shadow);
+        }
+
+        /* Leave both pseudo-elements available for Mushroom template artwork. */
+        :host(mushroom-template-card) ha-card {
+          background: var(--ha-card-glass-tint) !important;
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+        }
+
+        /* Honor stack-in-card transparent child cards cleanly. */
+        ha-card[style*="background: transparent"] {
+          --ha-card-backdrop-filter: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          border: none;
+        }
+        ha-card[style*="background: transparent"]::before {
+          content: none !important;
+        }
+
+        .mdc-data-table {
+          background: none !important;
+        }
+        .mdc-data-table__header-cell {
+          background: var(--bevel-glass-control-surface);
+        }
+
+      # Global glass tokens inherited by dialogs, sidebar and custom cards.
+      ha-card-backdrop-filter: 'blur(18px) saturate(1.40) contrast(var(--bevel-glass-contrast, 1))'
+      ha-card-glass-tint: 'rgba(255, 255, 255, 0.60)'
+      ha-card-glass-inset-shadow: '3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(255, 255, 255, 0.58) inset, 0 0 8px 1px rgba(255, 255, 255, 0.25) inset, 0 0 2px 0 rgba(16, 20, 42, 0.08)'
+      bevel-glass-menu-surface: 'rgb(248, 247, 253)'
+      bevel-glass-control-surface: 'rgba(25, 36, 76, 0.06)'
+      bevel-glass-badge-shadow: 'var(--ha-card-glass-inset-shadow), 0 3px 10px rgba(16, 20, 42, 0.10)'
+      bevel-glass-slider-button-off: 'var(--btn-bg-color-off)'
+      bevel-glass-slider-button-on: 'var(--btn-bg-color-on)'
+      bevel-glass-slider-track: 'var(--slider-track-color)'
+
+      card-mod-badge: |
+        ha-badge,
+        .badge {
+          --ha-card-box-shadow: var(--bevel-glass-badge-shadow);
+        }
+
+      card-mod-sidebar: |
+        :host {
+          position: relative;
+          isolation: isolate;
+          background: transparent;
+        }
+        :host::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background: var(--sidebar-background-color);
+          backdrop-filter: var(--sidebar-backdrop-filter, none);
+          -webkit-backdrop-filter: var(--sidebar-backdrop-filter, none);
+          box-shadow: inset -1px 0 0 var(--sidebar-border-color);
+        }
+        .menu {
+          background: transparent;
+        }
+
+      card-mod-drawer: |
+        /* Put the same ambient backdrop behind the sidebar's glass on every panel. */
+        .sidebar-shell,
+        .mdc-drawer {
+          background: var(--lovelace-background, var(--background-image));
+          border-inline-end: 0.5px solid var(--sidebar-border-color);
+        }
+        .mdc-drawer__content {
+          background: transparent;
+        }
+        wa-drawer::part(dialog) {
+          background: var(--lovelace-background, var(--background-image));
+          border-inline-end: 0.5px solid var(--sidebar-border-color);
+        }
+        :host {
+          --mdc-drawer-scrim-color: var(--mdc-dialog-scrim-color);
+        }
+
+      # =========================
+      # CARD-MOD-ROOT GLOBAL CSS
+      # =========================
+      card-mod-root: |
+        :host {
+          /* Rose-Violet-Cobalt design tokens (Light) */
+          --token-rgb-primary: 214, 40, 108;
+          --token-rgb-black: 16, 20, 42;
+          --token-rgb-white: 255, 255, 255;
+          --token-rgb-purple: 130, 56, 176;
+          --token-rgb-pink: 214, 40, 108;
+          --token-rgb-red: 214, 48, 78;
+          --token-rgb-deep-purple: 104, 76, 214;
+          --token-rgb-indigo: 54, 92, 198;
+          --token-rgb-blue: 43, 84, 184;
+          --token-rgb-light-blue: 52, 128, 214;
+          --token-rgb-cyan: 38, 152, 190;
+          --token-rgb-teal: 29, 158, 136;
+          --token-rgb-green: 29, 158, 136;
+          --token-rgb-light-green: 72, 166, 118;
+          --token-rgb-lime: 98, 168, 56;
+          --token-rgb-yellow: 214, 150, 32;
+          --token-rgb-amber: 216, 124, 52;
+          --token-rgb-orange: 218, 102, 54;
+          --token-rgb-deep-orange: 214, 68, 72;
+          --token-rgb-brown: 130, 92, 98;
+          --token-rgb-grey: 106, 114, 140;
+          --token-rgb-blue-grey: 86, 100, 134;
+          --token-rgb-disabled: 152, 158, 180;
+          --token-rgb-state-inactive: 120, 128, 154;
+
+          --token-color-primary: rgb(var(--token-rgb-primary));
+          --token-color-primary-light: rgb(236, 104, 156);
+          --token-color-accent: rgb(var(--token-rgb-deep-purple));
+          --token-color-disabled: rgb(152, 158, 180);
+          --token-color-feedback-info: rgb(54, 92, 198);
+          --token-color-feedback-warning: rgb(216, 124, 52);
+          --token-color-feedback-error: rgb(214, 48, 78);
+          --token-color-feedback-success: rgb(29, 158, 136);
+          --token-color-icon-primary: rgba(16, 20, 42, 0.90);
+          --token-color-icon-secondary: rgba(16, 20, 42, 0.62);
+          --token-color-icon-sidebar: rgba(16, 20, 42, 0.56);
+          --token-color-icon-sidebar-selected: var(--token-color-primary);
+          --token-color-text-primary: rgba(16, 20, 42, 0.94);
+          --token-color-text-secondary: rgba(16, 20, 42, 0.64);
+          --token-color-text-disabled: rgba(16, 20, 42, 0.38);
+          --token-color-text-sidebar-selected: var(--token-color-text-primary);
+          --token-color-text-sidebar: var(--token-color-text-secondary);
+          --token-color-text-label-badge: rgba(16, 20, 42, 0.88);
+          --token-color-text-chip: rgba(16, 20, 42, 0.92);
+          --token-color-background-base: rgb(241, 242, 250);
+          --token-color-background-secondary: rgba(246, 244, 252, 0.85);
+          --token-color-background-sidebar: var(--sidebar-background-color);
+          --token-color-background-input-base: rgba(25, 36, 76, 0.06);
+          --token-color-background-input-disabled: rgba(25, 36, 76, 0.03);
+          --token-color-background-label-badge: rgba(255, 255, 255, 0.82);
+          --token-color-background-card: var(--ha-card-glass-tint);
+          --token-color-background-skrim: rgba(16, 20, 42, 0.36);
+          --token-color-background-divider: rgba(25, 36, 76, 0.09);
+          --token-color-background-scrollbar-thumb: rgba(25, 36, 76, 0.18);
+          --token-color-border-card: rgba(255, 255, 255, 0.74);
+          --token-size-radius-small: 10px;
+          --token-size-radius-medium: 16px;
+          --token-size-radius-large: 22px;
+          --token-size-radius-card: var(--token-size-radius-large);
+          --token-size-width-border-card: 0.5px;
+          --token-size-height-slider: 5px;
+          --token-size-height-navbar: 60px;
+          --token-font-family-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Rounded', 'Inter', 'Segoe UI', Roboto, sans-serif;
+          --token-weight-font-title-card: 600;
+        }
+
+      # =========================
+      # TYPOGRAPHY
+      # =========================
+      primary-font-family: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", "Inter", "Segoe UI", Roboto, sans-serif'
+      ha-font-family-body: 'var(--primary-font-family)'
+      ha-font-family-heading: 'var(--primary-font-family)'
+      ha-font-family-code: '"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+      ha-font-family-longform: 'var(--primary-font-family)'
+      ha-card-header-font-family: 'var(--primary-font-family)'
+      mdc-typography-font-family: 'var(--primary-font-family)'
+      mdc-typography-button-font-family: 'var(--primary-font-family)'
+      mdc-typography-body1-font-family: 'var(--primary-font-family)'
+      md-list-item-label-text-font: 'var(--primary-font-family)'
+      paper-font-common-base_-_font-family: 'var(--primary-font-family)'
+      paper-font-common-code_-_font-family: 'var(--ha-font-family-code)'
+      paper-font-body1_-_font-family: 'var(--primary-font-family)'
+      paper-font-subhead_-_font-family: 'var(--primary-font-family)'
+      paper-font-headline_-_font-family: 'var(--primary-font-family)'
+      paper-font-caption_-_font-family: 'var(--primary-font-family)'
+      paper-font-title_-_font-family: 'var(--primary-font-family)'
+
+      ha-font-weight-normal: '400'
+      ha-font-weight-medium: '500'
+      ha-font-weight-bold: '700'
+      ha-font-weight-body: '400'
+      ha-font-weight-heading: '600'
+      ha-font-weight-action: '500'
+      mdc-typography-button-font-weight: '500'
+      title-font-weight: '600'
+
+      ha-font-size-xs: '10px'
+      ha-font-size-s: '12px'
+      ha-font-size-m: '14px'
+      ha-font-size-l: '16px'
+      ha-font-size-xl: '20px'
+      ha-font-size-2xl: '25px'
+      ha-font-size-3xl: '29px'
+      ha-font-size-4xl: '33px'
+      ha-font-size-5xl: '42px'
+      title-font-size: '20px'
+      ha-card-header-font-size: '17px'
+      ha-card-header-color: 'rgba(16, 20, 42, 0.94)'
+      ha-heading-card-title-font-size: 'var(--ha-font-size-l)'
+      ha-heading-card-title-font-weight: '600'
+      ha-font-smoothing: 'antialiased'
+
+      # =========================
+      # COLORS & MISCELLANEOUS
+      # =========================
+      # HA 2025.8+ / 2026.8+ primary color scale aligned to Rose-Magenta (#D6286C)
+      ha-color-primary-05: '#240513'
+      ha-color-primary-10: '#420A23'
+      ha-color-primary-20: '#6E123B'
+      ha-color-primary-30: '#981A51'
+      ha-color-primary-40: '#BA2161'
+      ha-color-primary-50: '#D6286C'
+      ha-color-primary-60: '#E34E88'
+      ha-color-primary-70: '#ED7BA7'
+      ha-color-primary-80: '#F5A8C6'
+      ha-color-primary-90: '#FAD4E3'
+      ha-color-primary-95: '#FDE9F1'
+
+      color-primary-05: '#240513'
+      color-primary-10: '#420A23'
+      color-primary-20: '#6E123B'
+      color-primary-30: '#981A51'
+      color-primary-40: '#BA2161'
+      color-primary-50: '#D6286C'
+      color-primary-60: '#E34E88'
+      color-primary-70: '#ED7BA7'
+      color-primary-80: '#F5A8C6'
+      color-primary-90: '#FAD4E3'
+      color-primary-95: '#FDE9F1'
+
+      ha-color-surface-default: '#F7F6FC'
+      ha-color-surface-lower: '#E9ECF6'
+      ha-color-surface-raised: '#FFFFFF'
+      ha-color-text-primary: 'rgba(16, 20, 42, 0.94)'
+      ha-color-text-secondary: 'rgba(16, 20, 42, 0.64)'
+      ha-color-text-disabled: 'rgba(16, 20, 42, 0.38)'
+      ha-color-border-neutral-quiet: 'rgba(25, 36, 76, 0.06)'
+      ha-color-border-neutral-normal: 'rgba(25, 36, 76, 0.11)'
+      ha-color-border-neutral-loud: 'rgba(25, 36, 76, 0.20)'
+
+      primary-text-color: 'rgba(16, 20, 42, 0.94)'
+      secondary-text-color: 'rgba(16, 20, 42, 0.64)'
+      text-primary-color: 'rgb(255, 255, 255)'
+      disabled-text-color: 'rgba(16, 20, 42, 0.38)'
+      text-light-primary-color: 'rgb(255, 255, 255)'
+      paper-item-icon-color: 'rgba(16, 20, 42, 0.78)'
+      state-inactive-color: 'rgba(16, 20, 42, 0.45)'
+      state-icon-color: 'rgba(16, 20, 42, 0.68)'
+      state-icon-active-color: 'rgb(214, 40, 108)'
+      state-active-color: 'rgb(214, 40, 108)'
+      state-on-color: 'rgb(29, 158, 136)'
+      state-off-color: 'rgb(214, 48, 78)'
+
+      # Semantic Entity States (Light — Rose × Violet × Cobalt)
+      state-light-active-color: 'rgb(216, 124, 52)'
+      state-switch-active-color: 'rgb(214, 40, 108)'
+      state-input_boolean-active-color: 'rgb(104, 76, 214)'
+      state-automation-active-color: 'rgb(104, 76, 214)'
+      state-climate-auto-color: 'rgb(29, 158, 136)'
+      state-climate-heat-color: 'rgb(214, 48, 78)'
+      state-climate-cool-color: 'rgb(43, 84, 184)'
+      state-climate-dry-color: 'rgb(216, 124, 52)'
+      state-fan-active-color: 'rgb(43, 84, 184)'
+      state-lock-locked-color: 'rgb(29, 158, 136)'
+      state-lock-unlocked-color: 'rgb(216, 124, 52)'
+      state-lock-jammed-color: 'rgb(214, 48, 78)'
+      state-person-home-color: 'rgb(29, 158, 136)'
+      state-person-not_home-color: 'rgb(106, 114, 140)'
+      state-cover-active-color: 'rgb(104, 76, 214)'
+      state-media_player-active-color: 'rgb(214, 40, 108)'
+      state-binary_sensor-active-color: 'rgb(216, 124, 52)'
+      state-binary_sensor-alerting-color: 'rgb(214, 48, 78)'
+      state-alarm_control_panel-armed_away-color: 'rgb(214, 48, 78)'
+      state-alarm_control_panel-disarmed-color: 'rgb(29, 158, 136)'
+
+      label-badge-background-color: 'rgba(255, 255, 255, 0.82)'
+      label-badge-text-color: 'rgba(16, 20, 42, 0.88)'
+      label-badge-red: 'rgb(214, 48, 78)'
+      label-badge-blue: 'rgb(54, 92, 198)'
+      label-badge-green: 'rgb(29, 158, 136)'
+      label-badge-yellow: 'rgb(216, 124, 52)'
+      label-badge-grey: 'rgb(106, 114, 140)'
+      ha-chip-text-color: 'rgba(16, 20, 42, 0.92)'
+
+      # Named Palette Tokens (Light)
+      primary-color: 'rgb(214, 40, 108)'
+      dark-primary-color: 'rgb(168, 28, 84)'
+      light-primary-color: 'rgb(237, 123, 167)'
+      accent-color: 'rgb(104, 76, 214)'
+      rgb-primary-color: '214, 40, 108'
+      rgb-accent-color: '104, 76, 214'
+      amber-color: '#D87C34'
+      orange-color: '#DA6636'
+      yellow-color: '#D69620'
+      lime-color: '#62A838'
+      green-color: '#1D9E88'
+      light-green-color: '#48A676'
+      teal-color: '#1D9E88'
+      cyan-color: '#2698BE'
+      blue-color: '#2B54B8'
+      indigo-color: '#365CC6'
+      purple-color: '#8238B0'
+      pink-color: '#D6286C'
+      red-color: '#D6304E'
+      grey-color: '#6A728C'
+      divider-color: 'rgba(25, 36, 76, 0.09)'
+      scrollbar-thumb-color: 'rgba(25, 36, 76, 0.18)'
+      disabled-color: 'rgb(152, 158, 180)'
+      info-color: 'rgb(54, 92, 198)'
+      success-color: 'rgb(29, 158, 136)'
+      warning-color: 'rgb(216, 124, 52)'
+      error-color: 'rgb(214, 48, 78)'
+
+      # Energy & Graphs
+      energy-grid-consumption-color: '#365CC6'
+      energy-grid-return-color: '#1D9E88'
+      energy-solar-color: '#D6286C'
+      energy-non-fossil-color: '#8238B0'
+      energy-battery-out-color: '#2698BE'
+      energy-battery-in-color: '#D87C34'
+      energy-gas-color: '#D6304E'
+      energy-water-color: '#2B54B8'
+      graph-color-1: '#D6286C'
+      graph-color-2: '#684CD6'
+      graph-color-3: '#2B54B8'
+      graph-color-4: '#1D9E88'
+      graph-color-5: '#D87C34'
+      graph-color-6: '#8238B0'
+
+      background-image: "radial-gradient(ellipse 48% 38% at 62% 10%, rgba(238, 54, 125, 0.22) 0%, rgba(138, 108, 245, 0.14) 44%, rgba(241, 242, 250, 0) 76%), radial-gradient(ellipse 46% 42% at 14% 88%, rgba(235, 60, 96, 0.18) 0%, rgba(115, 50, 124, 0.10) 46%, rgba(241, 242, 250, 0) 76%), radial-gradient(ellipse 52% 46% at 72% 68%, rgba(56, 104, 214, 0.18) 0%, rgba(241, 242, 250, 0) 74%), linear-gradient(155deg, #F6F4FA 0%, #EEF1FA 52%, #E8ECF8 100%) fixed"
+      lovelace-background: 'var(--background-image)'
+      primary-background-color: 'rgb(241, 242, 250)'
+      secondary-background-color: 'rgba(246, 244, 252, 0.85)'
+      clear-background-color: 'rgba(241, 242, 250, 0.85)'
+      card-background-color: 'var(--bevel-glass-menu-surface)'
+      ha-card-background: 'transparent'
+      ha-card-border-radius: '22px'
+      ha-card-border-color: 'rgba(255, 255, 255, 0.74)'
+      ha-card-border-width: '0.5px'
+      ha-card-border-style: 'solid'
+      ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
+      bevel-glass-card-depth-shadow: '0 12px 32px rgba(22, 24, 58, 0.09), 0 2px 8px rgba(22, 24, 58, 0.05)'
+      ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
+      bevel-glass-contrast: '1'
+      ha-view-sections-column-gap: '16px'
+      ha-view-sections-column-min-width: '320px'
+
+      ha-dialog-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-surface-background: 'var(--ha-dialog-surface-background)'
+      ha-bottom-sheet-surface-backdrop-filter: 'var(--ha-dialog-surface-backdrop-filter)'
+      ha-bottom-sheet-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-scrim-color: 'var(--mdc-dialog-scrim-color)'
+
+      bevel-glass-popup-surface: 'rgba(248, 247, 253, 0.78)'
+      bevel-glass-popup-backdrop-filter: 'blur(20px) saturate(1.3)'
+      bevel-glass-popup-scrim: 'rgba(16, 20, 42, 0.34)'
+
+      # Home Assistant 2026.8 form, shape and switch tokens
+      ha-color-form-background: 'rgba(25, 36, 76, 0.05)'
+      ha-color-form-background-hover: 'rgba(25, 36, 76, 0.09)'
+      ha-color-form-background-disabled: 'rgba(25, 36, 76, 0.03)'
+      mdc-text-field-fill-color: 'rgba(25, 36, 76, 0.05)'
+      mdc-select-fill-color: 'rgba(25, 36, 76, 0.05)'
+      ha-border-radius-square: '0px'
+      ha-border-radius-sm: '8px'
+      ha-border-radius-md: '14px'
+      ha-border-radius-lg: '20px'
+      ha-border-radius-xl: '22px'
+      ha-border-radius-2xl: '28px'
+      ha-border-radius-3xl: '32px'
+      ha-border-radius-4xl: '40px'
+      ha-border-radius-5xl: '44px'
+      ha-border-radius-6xl: '48px'
+      ha-border-radius-pill: '9999px'
+      ha-border-radius-circle: '50%'
+      ha-switch-size: '24px'
+      ha-switch-thumb-size: '18px'
+      ha-switch-width: '48px'
+      ha-switch-background-color: 'rgba(25, 36, 76, 0.14)'
+      ha-switch-background-color-hover: 'rgba(25, 36, 76, 0.22)'
+      ha-switch-thumb-background-color: 'rgb(255, 255, 255)'
+      ha-switch-thumb-background-color-hover: 'rgb(255, 255, 255)'
+      ha-switch-checked-background-color: 'rgba(214, 40, 108, 0.32)'
+      ha-switch-checked-background-color-hover: 'rgba(214, 40, 108, 0.44)'
+      ha-switch-checked-thumb-background-color: 'rgb(214, 40, 108)'
+      ha-switch-checked-thumb-background-color-hover: 'rgb(214, 40, 108)'
+      control-switch-border-radius: '9999px'
+      control-button-icon-color: 'rgba(16, 20, 42, 0.90)'
+      control-button-background-color: 'rgb(214, 40, 108)'
+      control-button-background-opacity: '0.16'
+
+      # Sliders, toggles, switches
+      paper-slider-knob-color: 'rgb(214, 40, 108)'
+      paper-slider-knob-start-color: 'rgb(214, 40, 108)'
+      paper-slider-pin-color: 'rgb(214, 40, 108)'
+      paper-slider-active-color: 'rgb(214, 40, 108)'
+      paper-slider-secondary-color: 'rgb(104, 76, 214)'
+      switch-checked-button-color: 'rgb(255, 255, 255)'
+      switch-checked-track-color: 'rgb(214, 40, 108)'
+      switch-unchecked-button-color: 'rgb(255, 255, 255)'
+      switch-unchecked-track-color: 'rgba(25, 36, 76, 0.18)'
+      paper-toggle-button-checked-button-color: 'rgb(255, 255, 255)'
+      paper-toggle-button-checked-bar-color: 'rgb(214, 40, 108)'
+      paper-toggle-button-unchecked-button-color: 'rgb(255, 255, 255)'
+      paper-toggle-button-unchecked-bar-color: 'rgba(25, 36, 76, 0.18)'
+      mdc-checkbox-unchecked-color: 'rgba(16, 20, 42, 0.56)'
+      mdc-radio-unchecked-color: 'rgba(16, 20, 42, 0.56)'
+      mdc-ripple-hover-opacity: '0.08'
+
+      # Inputs & Menus
+      input-background-color: 'rgba(25, 36, 76, 0.05)'
+      input-background-token-color-disabled: 'rgba(25, 36, 76, 0.03)'
+      input-fill-color: 'rgba(25, 36, 76, 0.05)'
+      input-ink-color: 'rgba(16, 20, 42, 0.94)'
+      input-label-ink-color: 'rgba(16, 20, 42, 0.64)'
+      input-disabled-fill-color: 'rgba(25, 36, 76, 0.03)'
+      input-disabled-ink-color: 'rgba(16, 20, 42, 0.38)'
+      input-disabled-label-ink-color: 'rgba(16, 20, 42, 0.38)'
+      input-idle-line-color: 'transparent'
+      input-dropdown-icon-color: 'rgba(16, 20, 42, 0.68)'
+      input-hover-line-color: 'rgb(214, 40, 108)'
+      mdc-select-idle-line-color: 'transparent'
+      mdc-text-field-idle-line-color: 'transparent'
+      mdc-theme-surface: 'var(--bevel-glass-menu-surface)'
+      md-menu-container-color: 'var(--bevel-glass-menu-surface)'
+      wa-color-surface-raised: 'var(--bevel-glass-menu-surface)'
+
+      # Code Editor & Misc
+      code-editor-background-color: 'rgb(247, 246, 252)'
+      codemirror-meta: 'rgba(16, 20, 42, 0.94)'
+      codemirror-property: 'rgb(43, 84, 184)'
+      codemirror-atom: 'rgb(104, 76, 214)'
+      codemirror-string: 'rgb(29, 158, 136)'
+      codemirror-keyword: 'rgb(214, 40, 108)'
+      codemirror-number: 'rgb(216, 124, 52)'
+      mcg-title-font-weight: '500'
+      mush-title-font-weight: '600'
+      mush-title-font-size: 'var(--ha-font-size-2xl)'
+      light-grey-color: 'rgb(106, 114, 140)'
+      mush-rgb-grey: '106, 114, 140'
+
+      paper-slider-height: '5px'
+      border-radius: '22px'
+
+    dark:
+      card-mod-theme: 'Bevel Glass Dark'
+      uix-theme: 'Bevel Glass Dark'
+
+      # =========================
+      # HEADER (Top Bar)
+      # =========================
+      app-header-backdrop-filter: 'blur(14px) saturate(1.30)'
+      app-header-background-color: 'rgba(8, 9, 18, 0.10)'
+      app-header-text-color: 'rgba(244, 243, 252, 0.96)'
+      app-header-edit-background-color: 'var(--app-header-background-color)'
+      app-header-edit-text-color: 'rgba(244, 243, 252, 0.98)'
+      app-header-selection-bar-color: 'rgb(238, 54, 125)'
+      app-theme-color: 'rgb(8, 9, 18)'
+
+      # =========================
+      # SIDEBAR / DRAWER
+      # =========================
+      sidebar-background-color: 'rgba(8, 9, 18, 0.10)'
+      sidebar-backdrop-filter: 'blur(22px) saturate(1.35)'
+      sidebar-border-color: 'rgba(232, 228, 255, 0.12)'
+      sidebar-icon-color: 'rgba(220, 222, 244, 0.58)'
+      sidebar-text-color: 'rgba(228, 230, 248, 0.80)'
+      sidebar-selected-background-color: 'rgba(238, 54, 125, 0.18)'
+      sidebar-selected-icon-color: 'rgb(246, 116, 166)'
+      sidebar-selected-text-color: 'rgba(244, 243, 252, 0.98)'
+
+      # =========================
+      # DIALOGS
+      # =========================
+      # Keep this surface unfiltered in legacy HACS iframes so fixed menus retain the viewport.
+      ha-dialog-surface-backdrop-filter: 'var(--bevel-glass-popup-backdrop-filter) blur(calc(0 * var(--ha-space-1)))'
+      ha-dialog-surface-background: 'color-mix(in srgb, var(--bevel-glass-popup-surface), var(--ha-color-neutral-50) 0%)'
+      ha-dialog-border-radius: '26px'
+      dialog-box-shadow: '0 24px 64px rgba(2, 3, 10, 0.62), 0 4px 18px rgba(2, 3, 10, 0.36)'
+      paper-dialog-background-color: 'rgb(15, 19, 36)'
+      mdc-dialog-scrim-color: 'var(--bevel-glass-popup-scrim)'
+
+      # =========================
+      # THIRD-PARTY CARD CONTRACTS
+      # =========================
+      bubble-border-radius: '22px'
+      bubble-main-background-color: 'transparent'
+      bubble-secondary-background-color: 'rgba(232, 228, 255, 0.08)'
+      bubble-accent-color: 'rgb(238, 54, 125)'
+      bubble-icon-border-radius: '14px'
+      bubble-icon-background-color: 'rgba(232, 228, 255, 0.10)'
+      bubble-sub-button-border-radius: '12px'
+      bubble-sub-button-background-color: 'rgba(232, 228, 255, 0.09)'
+      bubble-box-shadow: 'var(--bevel-glass-card-depth-shadow)'
+      bubble-border: '0.5px solid rgba(232, 228, 255, 0.16)'
+      bubble-pop-up-border-radius: '28px'
+      bubble-pop-up-main-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-pop-up-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-backdrop-background-color: 'rgba(2, 3, 10, 0.62)'
+      bubble-select-list-border-radius: '16px'
+      bubble-select-list-background-color: 'var(--bevel-glass-menu-surface)'
+      bubble-select-list-item-accent-color: 'rgba(238, 54, 125, 0.24)'
+      bubble-horizontal-buttons-stack-border-radius: '22px'
+      bubble-horizontal-buttons-stack-background-color: 'transparent'
+
+      navbar-background-color: 'transparent'
+      navbar-primary-color: 'rgb(238, 54, 125)'
+      navbar-border-radius: '22px'
+      navbar-box-shadow: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-desktop: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-mobile-floating: 'var(--ha-card-box-shadow)'
+      navbar-backdrop-filter: 'blur(22px) saturate(1.50)'
+
+      simple-swipe-card-pagination-background: 'transparent'
+      simple-swipe-card-pagination-dot-inactive-color: 'rgba(232, 228, 255, 0.30)'
+      simple-swipe-card-pagination-dot-active-color: 'rgb(238, 54, 125)'
+      simple-swipe-card-pagination-dot-active-box-shadow: '0 0 12px rgba(238, 54, 125, 0.44)'
+      btn-bg-color-off: 'rgba(232, 228, 255, 0.08)'
+      btn-bg-color-on: 'rgba(238, 54, 125, 0.24)'
+      slider-track-color: 'rgba(232, 228, 255, 0.15)'
+
+      # =========================
+      # CARDS / CARD-MOD
+      # =========================
+      card-mod-card: |
+        /* Keep fixed-position menus in the viewport coordinate system. */
+        ha-card {
+          background: transparent;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          position: relative;
+          isolation: isolate;
+          font-variant-numeric: tabular-nums;
+        }
+
+        /* Keep one crisp reflection on the blur layer, with depth on the card. */
+        :where(:host(:not(mushroom-template-card):not(navbar-card):not(.type-custom-navbar-card))) ha-card {
+          --ha-card-box-shadow: var(--bevel-glass-card-depth-shadow);
+        }
+
+        /* Low specificity lets per-card artwork override the glass layer. */
+        :where(:host(:not(mushroom-template-card):not(room-summary-card))) ha-card::before {
+          content: var(--bevel-glass-card-layer-content, '');
+          position: absolute;
+          inset: 0;
+          background: var(--ha-card-glass-tint);
+          box-shadow: var(--ha-card-glass-inset-shadow);
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+          z-index: -1;
+          pointer-events: none;
+          border-radius: inherit;
+        }
+
+        /* Containers and text-only cards leave their content's surface intact. */
+        :host(hui-heading-card) ha-card,
+        :host(.text-only) ha-card,
+        ha-card.text-only,
+        :host(.bevel-transparent) ha-card,
+        ha-card.bevel-transparent,
+        :host(mushroom-title-card) ha-card,
+        :host(mushroom-chips-card) ha-card {
+          --ha-card-background: transparent;
+          --ha-card-backdrop-filter: none;
+          --ha-card-box-shadow: none;
+          --bevel-glass-card-layer-content: none;
+          background: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          box-shadow: none !important;
+          border: none !important;
+        }
+        :host(hui-heading-card) ha-card::before,
+        :host(.text-only) ha-card::before,
+        ha-card.text-only::before,
+        :host(.bevel-transparent) ha-card::before,
+        ha-card.bevel-transparent::before,
+        :host(mushroom-title-card) ha-card::before,
+        :host(mushroom-chips-card) ha-card::before {
+          content: none !important;
+        }
+
+        /* Opt-in floating Liquid Glass pill style (card_mod: class: bevel-pill). */
+        ha-card.bevel-pill {
+          border-radius: 9999px !important;
+        }
+        ha-card.bevel-pill::before {
+          background: rgba(20, 24, 48, 0.52);
+          backdrop-filter: blur(26px) saturate(1.75);
+          -webkit-backdrop-filter: blur(26px) saturate(1.75);
+        }
+
+        /* Bubble owns its rounded surface. Its blur layer cannot trap fixed menus. */
+        :host(bubble-card) ha-card,
+        :host(.type-custom-bubble-card) ha-card,
+        ha-card:has(.bubble-container) {
+          background: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          border-radius: 0 !important;
+        }
+        :host(bubble-card) ha-card::before,
+        :host(.type-custom-bubble-card) ha-card::before,
+        ha-card:has(.bubble-container)::before {
+          content: none !important;
+        }
+        :where(:host(bubble-card), :host(.type-custom-bubble-card)) ha-card,
+        ha-card:where(:has(.bubble-container)) {
+          box-shadow: none;
+          border: none;
+        }
+        .bubble-container {
+          background: transparent !important;
+          box-shadow: var(--bubble-box-shadow);
+        }
+        .bubble-background {
+          background: transparent !important;
+          transition: none;
+        }
+        .bubble-container::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          background: var(--ha-card-glass-tint);
+          box-shadow: var(--ha-card-glass-inset-shadow);
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+        }
+
+        /* Transparent Hue surfaces need the theme's matching foreground. */
+        :host(hue-like-light-card) ha-card,
+        :host(.type-custom-hue-like-light-card) ha-card {
+          --hue-text-color: var(--primary-text-color);
+          background: transparent !important;
+          color: var(--primary-text-color) !important;
+        }
+
+        /* Navbar resolves its native background against card-background-color. */
+        :host(navbar-card),
+        :host(.type-custom-navbar-card) {
+          --card-background-color: var(--ha-card-background, transparent);
+          --material-shadow-elevation-2dp: var(--ha-card-box-shadow);
+        }
+        .navbar ha-card,
+        :host(navbar-card) ha-card,
+        :host(.type-custom-navbar-card) ha-card {
+          --bevel-glass-card-layer-content: none;
+          box-shadow: var(--navbar-box-shadow-desktop, var(--ha-card-box-shadow));
+          background: var(--navbar-background-color, transparent);
+          backdrop-filter: var(--navbar-backdrop-filter);
+          -webkit-backdrop-filter: var(--navbar-backdrop-filter);
+          border: var(--ha-card-border);
+        }
+        :host(navbar-card) .popup-item .button {
+          backdrop-filter: var(--navbar-backdrop-filter);
+          -webkit-backdrop-filter: var(--navbar-backdrop-filter);
+          border: var(--ha-card-border);
+        }
+
+        :host(:where(slider-button-card, .type-custom-slider-button-card)) {
+          --btn-bg-color-off: var(--bevel-glass-slider-button-off);
+          --btn-bg-color-on: var(--bevel-glass-slider-button-on);
+          --slider-track-color: var(--bevel-glass-slider-track);
+        }
+
+        /* Room Summary already paints its own corner reflections. */
+        :where(:host(room-summary-card)) ha-card {
+          --ha-card-box-shadow: var(--bevel-glass-card-depth-shadow);
+        }
+
+        /* Leave both pseudo-elements available for Mushroom template artwork. */
+        :host(mushroom-template-card) ha-card {
+          background: var(--ha-card-glass-tint) !important;
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+        }
+
+        /* Honor stack-in-card transparent child cards cleanly. */
+        ha-card[style*="background: transparent"] {
+          --ha-card-backdrop-filter: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          border: none;
+        }
+        ha-card[style*="background: transparent"]::before {
+          content: none !important;
+        }
+
+        .mdc-data-table {
+          background: none !important;
+        }
+        .mdc-data-table__header-cell {
+          background: var(--bevel-glass-control-surface);
+        }
+
+      # Global glass tokens inherited by dialogs, sidebar and custom cards.
+      ha-card-backdrop-filter: 'blur(18px) saturate(1.40) contrast(var(--bevel-glass-contrast, 1))'
+      ha-card-glass-tint: 'rgba(14, 19, 38, 0.46)'
+      ha-card-glass-inset-shadow: '3px 3px 0.5px -3.5px rgba(255, 224, 240, 0.30) inset, -2px -2px 0.5px -2px rgba(170, 192, 255, 0.20) inset, 0 0 8px 1px rgba(232, 228, 255, 0.06) inset, 0 0 2px 0 rgba(0, 0, 0, 0.24)'
+      bevel-glass-menu-surface: 'rgb(15, 19, 36)'
+      bevel-glass-control-surface: 'rgba(10, 14, 28, 0.46)'
+      bevel-glass-badge-shadow: 'var(--ha-card-glass-inset-shadow), 0 3px 10px rgba(2, 3, 10, 0.28)'
+      bevel-glass-slider-button-off: 'var(--btn-bg-color-off)'
+      bevel-glass-slider-button-on: 'var(--btn-bg-color-on)'
+      bevel-glass-slider-track: 'var(--slider-track-color)'
+
+      card-mod-badge: |
+        ha-badge,
+        .badge {
+          --ha-card-box-shadow: var(--bevel-glass-badge-shadow);
+        }
+
+      card-mod-sidebar: |
+        :host {
+          position: relative;
+          isolation: isolate;
+          background: transparent;
+        }
+        :host::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background: var(--sidebar-background-color);
+          backdrop-filter: var(--sidebar-backdrop-filter, none);
+          -webkit-backdrop-filter: var(--sidebar-backdrop-filter, none);
+          box-shadow: inset -1px 0 0 var(--sidebar-border-color);
+        }
+        .menu {
+          background: transparent;
+        }
+
+      card-mod-drawer: |
+        /* Put the same Midnight Cobalt/Rose wallpaper behind the sidebar's glass. */
+        .sidebar-shell,
+        .mdc-drawer {
+          background: var(--lovelace-background, var(--background-image));
+          border-inline-end: 0.5px solid var(--sidebar-border-color);
+        }
+        .mdc-drawer__content {
+          background: transparent;
+        }
+        wa-drawer::part(dialog) {
+          background: var(--lovelace-background, var(--background-image));
+          border-inline-end: 0.5px solid var(--sidebar-border-color);
+        }
+        :host {
+          --mdc-drawer-scrim-color: var(--mdc-dialog-scrim-color);
+        }
+
+      # =========================
+      # CARD-MOD-ROOT GLOBAL CSS
+      # =========================
+      card-mod-root: |
+        :host {
+          /* Midnight Cobalt × Royal Violet × Electric Rose tokens (Dark) */
+          --token-rgb-primary: 238, 54, 125;
+          --token-rgb-black: 8, 9, 18;
+          --token-rgb-white: 244, 243, 252;
+          --token-rgb-purple: 166, 82, 217;
+          --token-rgb-pink: 238, 54, 125;
+          --token-rgb-red: 235, 60, 96;
+          --token-rgb-deep-purple: 138, 108, 245;
+          --token-rgb-indigo: 82, 114, 232;
+          --token-rgb-blue: 62, 116, 230;
+          --token-rgb-light-blue: 92, 162, 248;
+          --token-rgb-cyan: 76, 198, 232;
+          --token-rgb-teal: 62, 209, 184;
+          --token-rgb-green: 62, 209, 184;
+          --token-rgb-light-green: 112, 214, 152;
+          --token-rgb-lime: 148, 214, 92;
+          --token-rgb-yellow: 246, 192, 92;
+          --token-rgb-amber: 245, 155, 92;
+          --token-rgb-orange: 242, 126, 88;
+          --token-rgb-deep-orange: 235, 86, 98;
+          --token-rgb-brown: 146, 106, 114;
+          --token-rgb-grey: 126, 134, 162;
+          --token-rgb-blue-grey: 98, 114, 152;
+          --token-rgb-disabled: 96, 104, 134;
+          --token-rgb-state-inactive: 150, 158, 188;
+
+          --token-color-primary: rgb(var(--token-rgb-primary));
+          --token-color-primary-light: rgb(246, 128, 174);
+          --token-color-accent: rgb(var(--token-rgb-deep-purple));
+          --token-color-disabled: rgb(96, 104, 134);
+          --token-color-feedback-info: rgb(82, 114, 232);
+          --token-color-feedback-warning: rgb(245, 155, 92);
+          --token-color-feedback-error: rgb(235, 60, 96);
+          --token-color-feedback-success: rgb(62, 209, 184);
+          --token-color-icon-primary: rgba(244, 243, 252, 0.96);
+          --token-color-icon-secondary: rgba(210, 214, 238, 0.72);
+          --token-color-icon-sidebar: rgba(220, 222, 244, 0.58);
+          --token-color-icon-sidebar-selected: rgb(246, 116, 166);
+          --token-color-text-primary: rgba(244, 243, 252, 0.98);
+          --token-color-text-secondary: rgba(182, 188, 216, 0.86);
+          --token-color-text-disabled: rgba(210, 214, 238, 0.38);
+          --token-color-text-sidebar-selected: var(--token-color-text-primary);
+          --token-color-text-sidebar: var(--token-color-text-secondary);
+          --token-color-text-label-badge: rgba(244, 243, 252, 0.92);
+          --token-color-text-chip: rgb(var(--token-rgb-white));
+          --token-color-background-base: rgb(8, 9, 18);
+          --token-color-background-secondary: rgba(17, 21, 40, 0.85);
+          --token-color-background-sidebar: var(--sidebar-background-color);
+          --token-color-background-input-base: rgba(232, 228, 255, 0.06);
+          --token-color-background-input-disabled: rgba(232, 228, 255, 0.03);
+          --token-color-background-label-badge: rgba(22, 28, 54, 0.86);
+          --token-color-background-card: var(--ha-card-glass-tint);
+          --token-color-background-skrim: rgba(2, 3, 10, 0.68);
+          --token-color-background-divider: rgba(232, 228, 255, 0.09);
+          --token-color-background-scrollbar-thumb: rgba(232, 228, 255, 0.18);
+          --token-color-border-card: rgba(232, 228, 255, 0.16);
+          --token-size-radius-small: 10px;
+          --token-size-radius-medium: 16px;
+          --token-size-radius-large: 22px;
+          --token-size-radius-card: var(--token-size-radius-large);
+          --token-size-width-border-card: 0.5px;
+          --token-size-height-slider: 5px;
+          --token-size-height-navbar: 60px;
+          --token-font-family-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Rounded', 'Inter', 'Segoe UI', Roboto, sans-serif;
+          --token-weight-font-title-card: 600;
+        }
+
+      # =========================
+      # TYPOGRAPHY
+      # =========================
+      primary-font-family: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", "Inter", "Segoe UI", Roboto, sans-serif'
+      ha-font-family-body: 'var(--primary-font-family)'
+      ha-font-family-heading: 'var(--primary-font-family)'
+      ha-font-family-code: '"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+      ha-font-family-longform: 'var(--primary-font-family)'
+      ha-card-header-font-family: 'var(--primary-font-family)'
+      mdc-typography-font-family: 'var(--primary-font-family)'
+      mdc-typography-button-font-family: 'var(--primary-font-family)'
+      mdc-typography-body1-font-family: 'var(--primary-font-family)'
+      md-list-item-label-text-font: 'var(--primary-font-family)'
+      paper-font-common-base_-_font-family: 'var(--primary-font-family)'
+      paper-font-common-code_-_font-family: 'var(--ha-font-family-code)'
+      paper-font-body1_-_font-family: 'var(--primary-font-family)'
+      paper-font-subhead_-_font-family: 'var(--primary-font-family)'
+      paper-font-headline_-_font-family: 'var(--primary-font-family)'
+      paper-font-caption_-_font-family: 'var(--primary-font-family)'
+      paper-font-title_-_font-family: 'var(--primary-font-family)'
+
+      ha-font-weight-normal: '400'
+      ha-font-weight-medium: '500'
+      ha-font-weight-bold: '700'
+      ha-font-weight-body: '400'
+      ha-font-weight-heading: '600'
+      ha-font-weight-action: '500'
+      mdc-typography-button-font-weight: '500'
+      title-font-weight: '600'
+
+      ha-font-size-xs: '10px'
+      ha-font-size-s: '12px'
+      ha-font-size-m: '14px'
+      ha-font-size-l: '16px'
+      ha-font-size-xl: '20px'
+      ha-font-size-2xl: '25px'
+      ha-font-size-3xl: '29px'
+      ha-font-size-4xl: '33px'
+      ha-font-size-5xl: '42px'
+      title-font-size: '20px'
+      ha-card-header-font-size: '17px'
+      ha-card-header-color: 'rgba(244, 243, 252, 0.98)'
+      ha-heading-card-title-font-size: 'var(--ha-font-size-l)'
+      ha-heading-card-title-font-weight: '600'
+      ha-font-smoothing: 'antialiased'
+
+      # =========================
+      # COLORS & MISCELLANEOUS
+      # =========================
+      # HA 2025.8+ / 2026.8+ primary color scale aligned to Electric Rose (#EE367D)
+      ha-color-primary-05: '#240614'
+      ha-color-primary-10: '#420B24'
+      ha-color-primary-20: '#70143D'
+      ha-color-primary-30: '#9E1D56'
+      ha-color-primary-40: '#C9286B'
+      ha-color-primary-50: '#EE367D'
+      ha-color-primary-60: '#F25E97'
+      ha-color-primary-70: '#F687B2'
+      ha-color-primary-80: '#F9B0CC'
+      ha-color-primary-90: '#FCD7E6'
+      ha-color-primary-95: '#FEEBF2'
+
+      color-primary-05: '#240614'
+      color-primary-10: '#420B24'
+      color-primary-20: '#70143D'
+      color-primary-30: '#9E1D56'
+      color-primary-40: '#C9286B'
+      color-primary-50: '#EE367D'
+      color-primary-60: '#F25E97'
+      color-primary-70: '#F687B2'
+      color-primary-80: '#F9B0CC'
+      color-primary-90: '#FCD7E6'
+      color-primary-95: '#FEEBF2'
+
+      ha-color-surface-default: '#111528'
+      ha-color-surface-lower: '#080912'
+      ha-color-surface-raised: '#18203D'
+      ha-color-text-primary: '#F4F3FC'
+      ha-color-text-secondary: '#B6BCD8'
+      ha-color-text-disabled: '#606886'
+      ha-color-border-neutral-quiet: 'rgba(232, 228, 255, 0.08)'
+      ha-color-border-neutral-normal: 'rgba(232, 228, 255, 0.14)'
+      ha-color-border-neutral-loud: 'rgba(232, 228, 255, 0.24)'
+
+      primary-text-color: 'rgba(244, 243, 252, 0.98)'
+      secondary-text-color: 'rgba(182, 188, 216, 0.86)'
+      text-primary-color: 'rgba(244, 243, 252, 0.98)'
+      disabled-text-color: 'rgba(210, 214, 238, 0.38)'
+      text-light-primary-color: 'rgb(244, 243, 252)'
+      paper-item-icon-color: 'rgba(244, 243, 252, 0.92)'
+      state-inactive-color: 'rgba(150, 158, 188, 0.72)'
+      state-icon-color: 'rgba(182, 188, 216, 0.90)'
+      state-icon-active-color: 'rgb(238, 54, 125)'
+      state-active-color: 'rgb(238, 54, 125)'
+      state-on-color: 'rgb(62, 209, 184)'
+      state-off-color: 'rgb(235, 60, 96)'
+
+      # Semantic Entity States (Dark — Midnight Cobalt × Violet × Electric Rose)
+      state-light-active-color: 'rgb(245, 155, 92)'
+      state-switch-active-color: 'rgb(238, 54, 125)'
+      state-input_boolean-active-color: 'rgb(138, 108, 245)'
+      state-automation-active-color: 'rgb(138, 108, 245)'
+      state-climate-auto-color: 'rgb(62, 209, 184)'
+      state-climate-heat-color: 'rgb(235, 60, 96)'
+      state-climate-cool-color: 'rgb(78, 148, 245)'
+      state-climate-dry-color: 'rgb(245, 155, 92)'
+      state-fan-active-color: 'rgb(78, 148, 245)'
+      state-lock-locked-color: 'rgb(62, 209, 184)'
+      state-lock-unlocked-color: 'rgb(245, 155, 92)'
+      state-lock-jammed-color: 'rgb(235, 60, 96)'
+      state-person-home-color: 'rgb(62, 209, 184)'
+      state-person-not_home-color: 'rgb(126, 134, 162)'
+      state-cover-active-color: 'rgb(138, 108, 245)'
+      state-media_player-active-color: 'rgb(238, 54, 125)'
+      state-binary_sensor-active-color: 'rgb(245, 155, 92)'
+      state-binary_sensor-alerting-color: 'rgb(235, 60, 96)'
+      state-alarm_control_panel-armed_away-color: 'rgb(235, 60, 96)'
+      state-alarm_control_panel-disarmed-color: 'rgb(62, 209, 184)'
+
+      label-badge-background-color: 'rgba(22, 28, 54, 0.86)'
+      label-badge-text-color: 'rgba(244, 243, 252, 0.92)'
+      label-badge-red: 'rgb(235, 60, 96)'
+      label-badge-blue: 'rgb(82, 114, 232)'
+      label-badge-green: 'rgb(62, 209, 184)'
+      label-badge-yellow: 'rgb(245, 155, 92)'
+      label-badge-grey: 'rgb(126, 134, 162)'
+      ha-chip-text-color: 'rgb(244, 243, 252)'
+
+      # Named Palette Tokens (Dark — calibrated to uploaded wallpaper)
+      primary-color: 'rgb(238, 54, 125)'
+      dark-primary-color: 'rgb(196, 36, 98)'
+      light-primary-color: 'rgb(246, 128, 174)'
+      accent-color: 'rgb(138, 108, 245)'
+      rgb-primary-color: '238, 54, 125'
+      rgb-accent-color: '138, 108, 245'
+      amber-color: '#F59B5C'
+      orange-color: '#F27E58'
+      yellow-color: '#F6C05C'
+      lime-color: '#94D65C'
+      green-color: '#3ED1B8'
+      light-green-color: '#70D698'
+      teal-color: '#3ED1B8'
+      cyan-color: '#4CC6E8'
+      blue-color: '#3E74E6'
+      indigo-color: '#5272E8'
+      purple-color: '#A652D9'
+      pink-color: '#EE367D'
+      red-color: '#EB3C60'
+      grey-color: '#7E86A2'
+      divider-color: 'rgba(232, 228, 255, 0.09)'
+      scrollbar-thumb-color: 'rgba(232, 228, 255, 0.18)'
+      disabled-color: 'rgb(96, 104, 134)'
+      info-color: 'rgb(82, 114, 232)'
+      success-color: 'rgb(62, 209, 184)'
+      warning-color: 'rgb(245, 155, 92)'
+      error-color: 'rgb(235, 60, 96)'
+
+      # Energy & Graphs
+      energy-grid-consumption-color: '#5272E8'
+      energy-grid-return-color: '#3ED1B8'
+      energy-solar-color: '#EE367D'
+      energy-non-fossil-color: '#A652D9'
+      energy-battery-out-color: '#4CC6E8'
+      energy-battery-in-color: '#F59B5C'
+      energy-gas-color: '#EB3C60'
+      energy-water-color: '#3E74E6'
+      graph-color-1: '#EE367D'
+      graph-color-2: '#8A6CF5'
+      graph-color-3: '#3E74E6'
+      graph-color-4: '#3ED1B8'
+      graph-color-5: '#F59B5C'
+      graph-color-6: '#A652D9'
+
+      # Uses /local/bevel-glass-dark-background.jpg when copied to /config/www/,
+      # with a seamless CSS color-matched ribbon gradient fallback underneath.
+      background-image: "center / cover no-repeat fixed url('/local/bevel-glass-dark-background.jpg'), radial-gradient(ellipse 46% 38% at 56% 12%, rgba(238, 54, 125, 0.44) 0%, rgba(115, 50, 124, 0.24) 42%, rgba(8, 9, 18, 0) 74%), radial-gradient(ellipse 44% 40% at 14% 86%, rgba(227, 52, 116, 0.38) 0%, rgba(92, 35, 82, 0.18) 45%, rgba(8, 9, 18, 0) 76%), radial-gradient(ellipse 52% 48% at 64% 62%, rgba(25, 51, 107, 0.50) 0%, rgba(16, 38, 75, 0.22) 48%, rgba(8, 9, 18, 0) 78%), linear-gradient(145deg, #080810 0%, #0E152B 52%, #04060B 100%) fixed"
+      lovelace-background: 'var(--background-image)'
+      primary-background-color: 'rgb(8, 9, 18)'
+      secondary-background-color: 'rgba(17, 21, 40, 0.72)'
+      clear-background-color: 'rgba(8, 9, 18, 0.78)'
+      card-background-color: 'var(--bevel-glass-menu-surface)'
+      ha-card-background: 'transparent'
+      ha-card-border-radius: '22px'
+      ha-card-border-color: 'rgba(232, 228, 255, 0.16)'
+      ha-card-border-width: '0.5px'
+      ha-card-border-style: 'solid'
+      ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
+      bevel-glass-card-depth-shadow: '0 14px 38px rgba(2, 3, 10, 0.46), 0 2px 10px rgba(2, 3, 10, 0.30)'
+      ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
+      bevel-glass-contrast: '1'
+      ha-view-sections-column-gap: '16px'
+      ha-view-sections-column-min-width: '320px'
+
+      ha-dialog-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-surface-background: 'var(--ha-dialog-surface-background)'
+      ha-bottom-sheet-surface-backdrop-filter: 'var(--ha-dialog-surface-backdrop-filter)'
+      ha-bottom-sheet-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-scrim-color: 'var(--mdc-dialog-scrim-color)'
+
+      bevel-glass-popup-surface: 'rgba(16, 20, 40, 0.56)'
+      bevel-glass-popup-backdrop-filter: 'blur(22px) saturate(1.30)'
+      bevel-glass-popup-scrim: 'rgba(2, 3, 10, 0.56)'
+
+      # Home Assistant 2026.8 form, shape and switch tokens
+      ha-color-form-background: 'rgba(22, 28, 54, 0.56)'
+      ha-color-form-background-hover: 'rgba(30, 38, 72, 0.68)'
+      ha-color-form-background-disabled: 'rgba(22, 28, 54, 0.30)'
+      mdc-text-field-fill-color: 'rgba(22, 28, 54, 0.56)'
+      mdc-select-fill-color: 'rgba(22, 28, 54, 0.56)'
+      ha-border-radius-square: '0px'
+      ha-border-radius-sm: '8px'
+      ha-border-radius-md: '14px'
+      ha-border-radius-lg: '20px'
+      ha-border-radius-xl: '22px'
+      ha-border-radius-2xl: '28px'
+      ha-border-radius-3xl: '32px'
+      ha-border-radius-4xl: '40px'
+      ha-border-radius-5xl: '44px'
+      ha-border-radius-6xl: '48px'
+      ha-border-radius-pill: '9999px'
+      ha-border-radius-circle: '50%'
+      ha-switch-size: '24px'
+      ha-switch-thumb-size: '18px'
+      ha-switch-width: '48px'
+      ha-switch-background-color: 'rgba(232, 228, 255, 0.14)'
+      ha-switch-background-color-hover: 'rgba(232, 228, 255, 0.22)'
+      ha-switch-thumb-background-color: 'rgba(244, 243, 252, 0.80)'
+      ha-switch-thumb-background-color-hover: 'rgba(244, 243, 252, 0.94)'
+      ha-switch-checked-background-color: 'rgba(238, 54, 125, 0.36)'
+      ha-switch-checked-background-color-hover: 'rgba(238, 54, 125, 0.48)'
+      ha-switch-checked-thumb-background-color: 'rgb(238, 54, 125)'
+      ha-switch-checked-thumb-background-color-hover: 'rgb(246, 116, 166)'
+      control-switch-border-radius: '9999px'
+      control-button-icon-color: 'rgba(244, 243, 252, 0.96)'
+      control-button-background-color: 'rgb(238, 54, 125)'
+      control-button-background-opacity: '0.26'
+
+      # Sliders, toggles, switches
+      paper-slider-knob-color: 'rgb(244, 243, 252)'
+      paper-slider-knob-start-color: 'rgb(244, 243, 252)'
+      paper-slider-pin-color: 'rgb(238, 54, 125)'
+      paper-slider-active-color: 'rgb(238, 54, 125)'
+      paper-slider-secondary-color: 'rgb(138, 108, 245)'
+      switch-checked-button-color: 'rgb(255, 255, 255)'
+      switch-checked-track-color: 'rgb(238, 54, 125)'
+      switch-unchecked-button-color: 'rgba(232, 228, 255, 0.46)'
+      switch-unchecked-track-color: 'rgba(232, 228, 255, 0.16)'
+      paper-toggle-button-checked-button-color: 'rgb(255, 255, 255)'
+      paper-toggle-button-checked-bar-color: 'rgb(238, 54, 125)'
+      paper-toggle-button-unchecked-button-color: 'rgba(232, 228, 255, 0.46)'
+      paper-toggle-button-unchecked-bar-color: 'rgba(232, 228, 255, 0.16)'
+      mdc-checkbox-unchecked-color: 'rgba(232, 228, 255, 0.68)'
+      mdc-radio-unchecked-color: 'rgba(232, 228, 255, 0.68)'
+      mdc-ripple-hover-opacity: '0.1'
+
+      # Inputs & Menus
+      input-background-color: 'rgba(232, 228, 255, 0.06)'
+      input-background-token-color-disabled: 'rgba(232, 228, 255, 0.03)'
+      input-fill-color: 'rgba(232, 228, 255, 0.06)'
+      input-ink-color: 'rgba(244, 243, 252, 0.98)'
+      input-label-ink-color: 'rgba(182, 188, 216, 0.86)'
+      input-disabled-fill-color: 'rgba(232, 228, 255, 0.03)'
+      input-disabled-ink-color: 'rgba(210, 214, 238, 0.38)'
+      input-disabled-label-ink-color: 'rgba(210, 214, 238, 0.38)'
+      input-idle-line-color: 'transparent'
+      input-dropdown-icon-color: 'rgba(232, 228, 255, 0.78)'
+      input-hover-line-color: 'rgb(238, 54, 125)'
+      mdc-select-idle-line-color: 'transparent'
+      mdc-text-field-idle-line-color: 'transparent'
+      mdc-theme-surface: 'var(--bevel-glass-menu-surface)'
+      md-menu-container-color: 'var(--bevel-glass-menu-surface)'
+      wa-color-surface-raised: 'var(--bevel-glass-menu-surface)'
+
+      # Code Editor & Misc
+      code-editor-background-color: 'rgb(8, 9, 18)'
+      codemirror-meta: 'rgba(244, 243, 252, 0.98)'
+      codemirror-property: 'rgb(92, 162, 248)'
+      codemirror-atom: 'rgb(138, 108, 245)'
+      codemirror-string: 'rgb(62, 209, 184)'
+      codemirror-keyword: 'rgb(238, 54, 125)'
+      codemirror-number: 'rgb(245, 155, 92)'
+      mcg-title-font-weight: '500'
+      mush-title-font-weight: '600'
+      mush-title-font-size: 'var(--ha-font-size-2xl)'
+      light-grey-color: 'rgb(126, 134, 162)'
+      mush-rgb-grey: '126, 134, 162'
+
+      paper-slider-height: '5px'
+      border-radius: '22px'

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bevel Glass — Midnight Rose &amp; Cobalt Preview</title>
+  <style>
+    /* ========================================================================
+       CSS variables mapped 1:1 to themes/Bevel Glass*.yaml
+       ======================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --primary-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", "Inter", "Segoe UI", Roboto, sans-serif;
+      --primary-background-color: rgb(8, 9, 18);
+      --lovelace-background:
+        center / cover no-repeat url('./themes/bevel-glass-dark-background.jpg'),
+        radial-gradient(ellipse 46% 38% at 56% 12%, rgba(238, 54, 125, 0.44) 0%, rgba(115, 50, 124, 0.24) 42%, rgba(8, 9, 18, 0) 74%),
+        radial-gradient(ellipse 44% 40% at 14% 86%, rgba(227, 52, 116, 0.38) 0%, rgba(92, 35, 82, 0.18) 45%, rgba(8, 9, 18, 0) 76%),
+        radial-gradient(ellipse 52% 48% at 64% 62%, rgba(25, 51, 107, 0.50) 0%, rgba(16, 38, 75, 0.22) 48%, rgba(8, 9, 18, 0) 78%),
+        linear-gradient(145deg, #080810 0%, #0E152B 52%, #04060B 100%);
+      --ha-card-glass-tint: rgba(14, 19, 38, 0.46);
+      --ha-card-backdrop-filter: blur(18px) saturate(1.40);
+      --ha-card-glass-inset-shadow:
+        3px 3px 0.5px -3.5px rgba(255, 224, 240, 0.30) inset,
+        -2px -2px 0.5px -2px rgba(170, 192, 255, 0.20) inset,
+        0 0 8px 1px rgba(232, 228, 255, 0.06) inset,
+        0 0 2px 0 rgba(0, 0, 0, 0.24);
+      --bevel-glass-card-depth-shadow: 0 14px 38px rgba(2, 3, 10, 0.46), 0 2px 10px rgba(2, 3, 10, 0.30);
+      --ha-card-border-radius: 22px;
+      --ha-card-border: 0.5px solid rgba(232, 228, 255, 0.16);
+
+      --app-header-background-color: rgba(8, 9, 18, 0.10);
+      --app-header-backdrop-filter: blur(14px) saturate(1.30);
+      --sidebar-background-color: rgba(8, 9, 18, 0.10);
+      --sidebar-backdrop-filter: blur(22px) saturate(1.35);
+      --sidebar-border-color: rgba(232, 228, 255, 0.12);
+
+      --primary-text-color: rgba(244, 243, 252, 0.98);
+      --secondary-text-color: rgba(182, 188, 216, 0.86);
+      --disabled-text-color: rgba(210, 214, 238, 0.42);
+      --divider-color: rgba(232, 228, 255, 0.09);
+      --surface-recessed: rgba(12, 16, 34, 0.62);
+      --track-subtle: rgba(232, 228, 255, 0.11);
+      --pill-bg: rgba(20, 24, 48, 0.52);
+      --pill-blur: blur(26px) saturate(1.75);
+      --page-bg: #04050A;
+      --body-copy: rgba(226, 228, 244, 0.84);
+
+      --primary-color: rgb(238, 54, 125);
+      --accent-violet: #8A6CF5;
+      --accent-cobalt: #3E74E6;
+      --amber-color: #F59B5C;
+      --yellow-color: #F6C05C;
+      --green-color: #3ED1B8;
+      --teal-color: #4CC6E8;
+      --red-color: #EB3C60;
+    }
+
+    [data-theme="dark-lite"] {
+      --ha-card-glass-tint: rgba(15, 20, 38, 0.80);
+      --ha-card-backdrop-filter: none;
+      --app-header-background-color: transparent;
+      --app-header-backdrop-filter: none;
+      --sidebar-background-color: transparent;
+      --sidebar-backdrop-filter: none;
+      --pill-bg: rgba(18, 22, 44, 0.90);
+      --pill-blur: none;
+    }
+
+    [data-theme="light"] {
+      --primary-background-color: rgb(241, 242, 250);
+      --lovelace-background:
+        radial-gradient(ellipse 48% 38% at 62% 10%, rgba(238, 54, 125, 0.24) 0%, rgba(138, 108, 245, 0.15) 44%, rgba(241, 242, 250, 0) 76%),
+        radial-gradient(ellipse 46% 42% at 14% 88%, rgba(235, 60, 96, 0.20) 0%, rgba(115, 50, 124, 0.10) 46%, rgba(241, 242, 250, 0) 76%),
+        radial-gradient(ellipse 52% 46% at 72% 68%, rgba(56, 104, 214, 0.20) 0%, rgba(241, 242, 250, 0) 74%),
+        linear-gradient(155deg, #F6F4FA 0%, #EEF1FA 52%, #E8ECF8 100%);
+      --ha-card-glass-tint: rgba(255, 255, 255, 0.60);
+      --ha-card-backdrop-filter: blur(18px) saturate(1.40);
+      --ha-card-glass-inset-shadow:
+        3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset,
+        -2px -2px 0.5px -2px rgba(255, 255, 255, 0.58) inset,
+        0 0 8px 1px rgba(255, 255, 255, 0.25) inset,
+        0 0 2px 0 rgba(16, 20, 42, 0.08);
+      --bevel-glass-card-depth-shadow: 0 12px 32px rgba(22, 24, 58, 0.09), 0 2px 8px rgba(22, 24, 58, 0.05);
+      --ha-card-border: 0.5px solid rgba(255, 255, 255, 0.74);
+
+      --app-header-background-color: rgba(246, 244, 250, 0.10);
+      --app-header-backdrop-filter: blur(12px) saturate(1.25);
+      --sidebar-background-color: rgba(246, 244, 250, 0.10);
+      --sidebar-backdrop-filter: blur(20px) saturate(1.35);
+      --sidebar-border-color: rgba(25, 36, 76, 0.10);
+
+      --primary-text-color: rgba(16, 20, 42, 0.94);
+      --secondary-text-color: rgba(16, 20, 42, 0.64);
+      --disabled-text-color: rgba(16, 20, 42, 0.42);
+      --divider-color: rgba(25, 36, 76, 0.09);
+      --surface-recessed: rgba(255, 255, 255, 0.72);
+      --track-subtle: rgba(25, 36, 76, 0.09);
+      --pill-bg: rgba(255, 255, 255, 0.66);
+      --pill-blur: blur(26px) saturate(1.65);
+      --page-bg: #DCE0EE;
+      --body-copy: rgba(16, 20, 42, 0.74);
+
+      --primary-color: rgb(214, 40, 108);
+      --accent-violet: #684CD6;
+      --accent-cobalt: #2B54B8;
+      --amber-color: #D87C34;
+      --yellow-color: #D69620;
+      --green-color: #1D9E88;
+      --teal-color: #2698BE;
+      --red-color: #D6304E;
+    }
+
+    [data-theme="light-lite"] {
+      --primary-background-color: rgb(241, 242, 250);
+      --lovelace-background:
+        radial-gradient(ellipse 48% 38% at 62% 10%, rgba(238, 54, 125, 0.24) 0%, rgba(138, 108, 245, 0.15) 44%, rgba(241, 242, 250, 0) 76%),
+        radial-gradient(ellipse 46% 42% at 14% 88%, rgba(235, 60, 96, 0.20) 0%, rgba(115, 50, 124, 0.10) 46%, rgba(241, 242, 250, 0) 76%),
+        radial-gradient(ellipse 52% 46% at 72% 68%, rgba(56, 104, 214, 0.20) 0%, rgba(241, 242, 250, 0) 74%),
+        linear-gradient(155deg, #F6F4FA 0%, #EEF1FA 52%, #E8ECF8 100%);
+      --ha-card-glass-tint: rgba(255, 255, 255, 0.86);
+      --ha-card-backdrop-filter: none;
+      --ha-card-glass-inset-shadow:
+        3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset,
+        -2px -2px 0.5px -2px rgba(255, 255, 255, 0.58) inset,
+        0 0 8px 1px rgba(255, 255, 255, 0.25) inset,
+        0 0 2px 0 rgba(16, 20, 42, 0.08);
+      --bevel-glass-card-depth-shadow: 0 12px 32px rgba(22, 24, 58, 0.09), 0 2px 8px rgba(22, 24, 58, 0.05);
+      --ha-card-border: 0.5px solid rgba(255, 255, 255, 0.80);
+
+      --app-header-background-color: transparent;
+      --app-header-backdrop-filter: none;
+      --sidebar-background-color: transparent;
+      --sidebar-backdrop-filter: none;
+      --sidebar-border-color: rgba(25, 36, 76, 0.10);
+
+      --primary-text-color: rgba(16, 20, 42, 0.94);
+      --secondary-text-color: rgba(16, 20, 42, 0.64);
+      --disabled-text-color: rgba(16, 20, 42, 0.42);
+      --divider-color: rgba(25, 36, 76, 0.09);
+      --surface-recessed: rgba(255, 255, 255, 0.88);
+      --track-subtle: rgba(25, 36, 76, 0.09);
+      --pill-bg: rgba(255, 255, 255, 0.90);
+      --pill-blur: none;
+      --page-bg: #DCE0EE;
+      --body-copy: rgba(16, 20, 42, 0.74);
+
+      --primary-color: rgb(214, 40, 108);
+      --accent-violet: #684CD6;
+      --accent-cobalt: #2B54B8;
+      --amber-color: #D87C34;
+      --yellow-color: #D69620;
+      --green-color: #1D9E88;
+      --teal-color: #2698BE;
+      --red-color: #D6304E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--primary-font-family);
+      background: var(--page-bg);
+      color: var(--primary-text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      transition: background 240ms ease, color 200ms ease;
+    }
+
+    .preview-bar {
+      width: 100%;
+      max-width: 1240px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--secondary-text-color);
+    }
+
+    .preview-brand strong { color: var(--primary-text-color); font-weight: 600; }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--ha-card-glass-tint);
+      border: var(--ha-card-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--secondary-text-color);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+
+    .theme-btn.active {
+      background: rgba(238, 54, 125, 0.24);
+      color: var(--primary-text-color);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Simulated Home Assistant Shell with shared wallpaper behind drawer + view */
+    .ha-frame {
+      width: 100%;
+      max-width: 1240px;
+      min-height: 760px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: var(--ha-card-border);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      display: flex;
+      background: var(--lovelace-background);
+      position: relative;
+    }
+
+    .ha-sidebar {
+      width: 214px;
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+      padding: 18px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ha-sidebar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--sidebar-background-color);
+      backdrop-filter: var(--sidebar-backdrop-filter);
+      -webkit-backdrop-filter: var(--sidebar-backdrop-filter);
+      box-shadow: inset -1px 0 0 var(--sidebar-border-color);
+    }
+
+    .ha-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .ha-logo-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #EE367D, #73327C 52%, #19336B);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--secondary-text-color);
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .nav-item:hover { background: var(--track-subtle); }
+
+    .nav-item.active {
+      background: rgba(238, 54, 125, 0.18);
+      color: var(--primary-text-color);
+      font-weight: 500;
+    }
+
+    .nav-item svg { width: 18px; height: 18px; opacity: 0.78; flex-shrink: 0; }
+    .nav-item.active svg { opacity: 1; color: var(--primary-color); }
+
+    .sidebar-spacer { flex: 1; }
+
+    .ha-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ha-header {
+      height: 54px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--app-header-background-color);
+      backdrop-filter: var(--app-header-backdrop-filter);
+      -webkit-backdrop-filter: var(--app-header-backdrop-filter);
+      border-bottom: 0.5px solid var(--divider-color);
+      z-index: 5;
+    }
+
+    .ha-tabs { display: flex; gap: 22px; height: 100%; }
+
+    .ha-tab {
+      display: flex;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--secondary-text-color);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .ha-tab.active {
+      color: var(--primary-text-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--secondary-text-color);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--track-subtle);
+      border: var(--ha-card-border);
+      font-size: 12px;
+      color: var(--primary-text-color);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-color);
+      box-shadow: 0 0 8px var(--green-color);
+    }
+
+    .dashboard-body {
+      flex: 1;
+      padding: 22px 84px 86px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 24px;
+      align-items: start;
+      position: relative;
+    }
+
+    .col { display: flex; flex-direction: column; gap: 14px; }
+
+    .greeting-block { padding: 4px 4px 8px; }
+    .date-sub { font-size: 12px; color: var(--secondary-text-color); margin-bottom: 2px; }
+    .date-main { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 5px; }
+    .greeting-title { font-size: 27px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .weather-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--secondary-text-color); }
+    .weather-sun { color: var(--amber-color); }
+
+    /* Isolated ::before Frosted Glass Card */
+    .ha-card {
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+      border-radius: var(--ha-card-border-radius);
+      border: var(--ha-card-border);
+      box-shadow: var(--bevel-glass-card-depth-shadow);
+      padding: 18px;
+      transition: transform 180ms ease;
+    }
+
+    .ha-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background: var(--ha-card-glass-tint);
+      box-shadow: var(--ha-card-glass-inset-shadow);
+      backdrop-filter: var(--ha-card-backdrop-filter);
+      -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+    }
+
+    .section-heading {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--primary-text-color);
+      padding: 4px 4px 0;
+      letter-spacing: -0.01em;
+    }
+
+    /* 3 Ring Gauges tuned to Rose × Violet × Cobalt */
+    .rings-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 6px; }
+    .ring-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+    .ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--surface-recessed);
+      backdrop-filter: var(--ha-card-backdrop-filter);
+      -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+      border: var(--ha-card-border);
+      box-shadow: var(--ha-card-glass-inset-shadow);
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap svg { width: 96px; height: 96px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--track-subtle); stroke-width: 7.5; }
+    .ring-arc { fill: none; stroke-width: 7.5; stroke-linecap: round; }
+    .ring-value { position: absolute; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .ring-value span { font-size: 13px; font-weight: 500; color: var(--secondary-text-color); }
+    .ring-label { font-size: 12.5px; color: var(--secondary-text-color); font-weight: 500; }
+
+    /* Insight Cards */
+    .insight-card { display: flex; flex-direction: column; gap: 8px; }
+    .insight-header { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; }
+    .orb { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+    .orb-rose { background: radial-gradient(circle at 35% 30%, #FF82B0, #EE367D 62%, #8F1545); box-shadow: 0 0 12px rgba(238, 54, 125, 0.55); }
+    .orb-violet { background: radial-gradient(circle at 35% 30%, #C4AEFF, #8A6CF5 62%, #4732A8); box-shadow: 0 0 12px rgba(138, 108, 245, 0.45); }
+    .insight-body { font-size: 13px; line-height: 1.5; color: var(--body-copy); }
+    .insight-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 11.5px; color: var(--disabled-text-color); }
+    .insight-arrow { color: var(--secondary-text-color); font-size: 15px; }
+
+    /* Energy Card */
+    .energy-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .energy-left { flex: 1; }
+    .energy-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .energy-sub { font-size: 11.5px; color: var(--disabled-text-color); margin-bottom: 14px; }
+    .stats-triplet { display: flex; gap: 26px; }
+    .stat-num { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    .stat-lbl { font-size: 11.5px; color: var(--secondary-text-color); margin-top: 3px; }
+
+    .mini-dial {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--surface-recessed);
+      border: var(--ha-card-border);
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mini-dial svg { width: 72px; height: 72px; transform: rotate(-90deg); }
+    .mini-dial-center { position: absolute; text-align: center; line-height: 1.1; }
+    .mini-dial-val { font-size: 18px; font-weight: 600; }
+    .mini-dial-tag { font-size: 10.5px; color: var(--primary-color); font-weight: 600; }
+
+    /* Segmented LED Battery Bar */
+    .battery-card { padding: 13px 16px; border-radius: 18px; display: flex; align-items: center; gap: 12px; }
+    .bolt-icon { color: var(--primary-color); font-size: 15px; }
+    .ticks { flex: 1; display: grid; grid-template-columns: repeat(36, 1fr); gap: 3px; height: 16px; align-items: center; }
+    .tick { height: 100%; border-radius: 2px; background: var(--track-subtle); }
+    .tick.lit { background: linear-gradient(180deg, #FF6BA3, #EE367D 58%, #9A38A8); box-shadow: 0 0 7px rgba(238, 54, 125, 0.45); }
+    .battery-pct { font-size: 13.5px; font-weight: 600; min-width: 36px; text-align: right; }
+
+    /* Interactive HA Tiles */
+    .tiles-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ha-tile { padding: 14px 16px; border-radius: 20px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; user-select: none; }
+    .tile-top { display: flex; align-items: center; gap: 11px; }
+    .tile-icon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; transition: all 180ms ease; }
+    .ha-tile.on-rose .tile-icon { background: rgba(238, 54, 125, 0.24); color: var(--primary-color); box-shadow: 0 0 14px rgba(238, 54, 125, 0.28); }
+    .ha-tile.on-cobalt .tile-icon { background: rgba(62, 116, 230, 0.24); color: var(--accent-cobalt); }
+    .tile-name { font-size: 13.5px; font-weight: 600; }
+    .tile-state { font-size: 12px; color: var(--secondary-text-color); margin-top: 1px; }
+    .tile-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 999px; background: var(--track-subtle); outline: none; }
+    .tile-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--primary-color); box-shadow: 0 2px 8px rgba(238, 54, 125, 0.55); cursor: pointer; }
+
+    /* Compact Monitor Tiles */
+    .monitor-card { padding: 14px 16px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .monitor-label { font-size: 12px; color: var(--secondary-text-color); display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+    .monitor-value { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    .monitor-value span { font-size: 12px; font-weight: 500; color: var(--secondary-text-color); margin-left: 3px; }
+    .normal-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--green-color); margin-top: 6px; }
+    .capsule-gauge { width: 8px; height: 56px; border-radius: 999px; background: var(--track-subtle); position: relative; overflow: hidden; flex-shrink: 0; }
+    .capsule-fill { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 999px; background: linear-gradient(180deg, #EE367D, #73327C 52%, #2952B2); }
+    .capsule-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
+
+    /* Floating Navbar Card Rail */
+    .floating-rail { position: absolute; right: 18px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 6; }
+
+    .glass-pill-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      backdrop-filter: var(--pill-blur);
+      -webkit-backdrop-filter: var(--pill-blur);
+      border: var(--ha-card-border);
+      box-shadow: var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow);
+    }
+
+    .rail-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--secondary-text-color);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .rail-btn.active,
+    .rail-btn:hover { background: rgba(238, 54, 125, 0.24); color: var(--primary-text-color); }
+
+    .rail-fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: var(--ha-card-border);
+      background: var(--pill-bg);
+      backdrop-filter: var(--pill-blur);
+      -webkit-backdrop-filter: var(--pill-blur);
+      color: var(--primary-text-color);
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow);
+    }
+
+    /* Bottom Floating Liquid-Glass Assist Pill */
+    .assist-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-54%);
+      width: 310px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      backdrop-filter: var(--pill-blur);
+      -webkit-backdrop-filter: var(--pill-blur);
+      border: var(--ha-card-border);
+      box-shadow: var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--secondary-text-color);
+      z-index: 6;
+    }
+
+    .assist-orb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FF82B0, #EE367D 52%, #3E74E6);
+      box-shadow: 0 0 14px rgba(238, 54, 125, 0.55);
+      flex-shrink: 0;
+    }
+
+    /* Palette Strip */
+    .palette-strip {
+      width: 100%;
+      max-width: 1240px;
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ha-card-glass-tint);
+      border: var(--ha-card-border);
+      font-size: 12px;
+      color: var(--secondary-text-color);
+    }
+
+    .swatch-dot { width: 11px; height: 11px; border-radius: 50%; }
+
+    @media (max-width: 980px) {
+      .ha-sidebar { display: none; }
+      .dashboard-body { grid-template-columns: 1fr; padding: 18px 18px 86px; }
+      .floating-rail { display: none; }
+      .assist-pill { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="preview-bar">
+    <div class="preview-brand">
+      <strong>Bevel Glass</strong> · Midnight Cobalt × Royal Violet × Electric Rose
+    </div>
+    <div class="theme-switcher">
+      <button class="theme-btn active" onclick="setTheme('dark', this)">Dark (Full)</button>
+      <button class="theme-btn" onclick="setTheme('dark-lite', this)">Dark Lite</button>
+      <button class="theme-btn" onclick="setTheme('light', this)">Light (Full)</button>
+      <button class="theme-btn" onclick="setTheme('light-lite', this)">Light Lite</button>
+    </div>
+  </div>
+
+  <div class="ha-frame">
+    <aside class="ha-sidebar">
+      <div class="ha-logo">
+        <div class="ha-logo-badge">⌂</div>
+        <span>Home Assistant</span>
+      </div>
+      <div class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Přehled
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
+        Energie
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z"/></svg>
+        Světla
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4z"/></svg>
+        Klima
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Zabezpečení
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96a7.03 7.03 0 00-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 00-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>
+        Nastavení
+      </div>
+    </aside>
+
+    <main class="ha-main">
+      <header class="ha-header">
+        <div class="ha-tabs">
+          <div class="ha-tab active">Přehled</div>
+          <div class="ha-tab">Místnosti</div>
+          <div class="ha-tab">Solární FVE</div>
+          <div class="ha-tab">Kamery</div>
+        </div>
+        <div class="header-meta">
+          <span class="status-chip"><span class="status-dot"></span> Domov zajištěn</span>
+          <span>19:08</span>
+        </div>
+      </header>
+
+      <div class="dashboard-body">
+        <section class="col">
+          <div class="greeting-block">
+            <div class="date-sub">Dnes</div>
+            <div class="date-main">10. pro ▾</div>
+            <h1 class="greeting-title">Dobrý večer, Dominiku!</h1>
+            <div class="weather-row">
+              <span>Praha, CZ</span>
+              <span>·</span>
+              <span class="weather-sun">☀</span>
+              <span>21 °C</span>
+            </div>
+          </div>
+
+          <div class="rings-row">
+            <div class="ring-item">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 100 100">
+                  <defs>
+                    <linearGradient id="gRose" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FF6BA3"/>
+                      <stop offset="100%" stop-color="#EB3C60"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="50" cy="50" r="41"/>
+                  <circle class="ring-arc" cx="50" cy="50" r="41" stroke="url(#gRose)" stroke-dasharray="257.6" stroke-dashoffset="141.7"/>
+                </svg>
+                <div class="ring-value">45<span>%</span></div>
+              </div>
+              <div class="ring-label">Zátěž</div>
+            </div>
+
+            <div class="ring-item">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 100 100">
+                  <defs>
+                    <linearGradient id="gViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#C278F5"/>
+                      <stop offset="100%" stop-color="#6A5CF2"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="50" cy="50" r="41"/>
+                  <circle class="ring-arc" cx="50" cy="50" r="41" stroke="url(#gViolet)" stroke-dasharray="257.6" stroke-dashoffset="154.5"/>
+                </svg>
+                <div class="ring-value">40<span>%</span></div>
+              </div>
+              <div class="ring-label">Baterie</div>
+            </div>
+
+            <div class="ring-item">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 100 100">
+                  <defs>
+                    <linearGradient id="gCobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#68B0FF"/>
+                      <stop offset="100%" stop-color="#2B5AD6"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="50" cy="50" r="41"/>
+                  <circle class="ring-arc" cx="50" cy="50" r="41" stroke="url(#gCobalt)" stroke-dasharray="257.6" stroke-dashoffset="95.3"/>
+                </svg>
+                <div class="ring-value">63<span>%</span></div>
+              </div>
+              <div class="ring-label">Komfort</div>
+            </div>
+          </div>
+
+          <article class="ha-card insight-card">
+            <div class="insight-header">
+              <span class="orb orb-rose"></span>
+              <span>Vysoký odběr během špičky</span>
+            </div>
+            <p class="insight-body">
+              Aktuální zátěž dosáhla 45 % (3,4 kW) a baterie klesá rychleji než obvykle.
+              Doporučeno odložit spuštění sušičky a nabíjení auta až na levný noční tarif od 22:00.
+            </p>
+            <div class="insight-footer">
+              <span>18:22</span>
+              <span class="insight-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="ha-card insight-card">
+            <div class="insight-header">
+              <span class="orb orb-violet"></span>
+              <span>Otevřené okno v ložnici</span>
+            </div>
+            <p class="insight-body">
+              Senzor okna hlásí otevření již 18 minut při aktivním vytápění.
+              Automatizace dočasně přepnula termostat na útlumový režim 17 °C.
+            </p>
+            <div class="insight-footer">
+              <span>18:04</span>
+              <span class="insight-arrow">→</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="col">
+          <div class="section-heading">Energie &amp; Výkon</div>
+
+          <article class="ha-card energy-card">
+            <div class="energy-left">
+              <div class="energy-title">
+                <span class="status-dot"></span>
+                <span>Dnešní zatížení sítě</span>
+              </div>
+              <div class="energy-sub">Aktualizováno v 19:05</div>
+              <div class="stats-triplet">
+                <div>
+                  <div class="stat-num" style="color: var(--primary-color);">4.9</div>
+                  <div class="stat-lbl">Maximum kW</div>
+                </div>
+                <div>
+                  <div class="stat-num" style="color: var(--teal-color);">0.3</div>
+                  <div class="stat-lbl">Minimum kW</div>
+                </div>
+                <div>
+                  <div class="stat-num" style="color: var(--accent-violet);">1.6</div>
+                  <div class="stat-lbl">Průměr kW</div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-dial">
+              <svg viewBox="0 0 100 100">
+                <circle class="ring-track" cx="50" cy="50" r="40"/>
+                <circle class="ring-arc" cx="50" cy="50" r="40" stroke="url(#gRose)" stroke-dasharray="251.3" stroke-dashoffset="148"/>
+              </svg>
+              <div class="mini-dial-center">
+                <div class="mini-dial-val">41</div>
+                <div class="mini-dial-tag">Střed</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="ha-card battery-card">
+            <span class="bolt-icon">⚡</span>
+            <div class="ticks" id="batteryTicks"></div>
+            <span class="battery-pct">28%</span>
+          </article>
+
+          <div class="section-heading">Rychlé ovládání</div>
+
+          <div class="tiles-2col">
+            <div class="ha-card ha-tile on-rose" id="lightTile" onclick="toggleLight()">
+              <div class="tile-top">
+                <div class="tile-icon">☀</div>
+                <div>
+                  <div class="tile-name">Obývák · Světla</div>
+                  <div class="tile-state" id="lightState">Zapnuto · 72%</div>
+                </div>
+              </div>
+              <input class="tile-slider" type="range" min="0" max="100" value="72"
+                     onclick="event.stopPropagation()" oninput="updateLight(this.value)" />
+            </div>
+
+            <div class="ha-card ha-tile on-cobalt" id="climateTile" onclick="toggleClimate()">
+              <div class="tile-top">
+                <div class="tile-icon">❄</div>
+                <div>
+                  <div class="tile-name">Termostat</div>
+                  <div class="tile-state" id="climateState">Auto · 21.5 °C</div>
+                </div>
+              </div>
+              <div style="font-size: 11.5px; color: var(--green-color); display: flex; justify-content: space-between;">
+                <span>● Optimální</span>
+                <span style="color: var(--secondary-text-color);">Cíl 22.0 °C</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">Monitoring domova</div>
+
+          <div class="tiles-2col">
+            <article class="ha-card monitor-card">
+              <div>
+                <div class="monitor-label">🌡 Teplota · Obývák</div>
+                <div class="monitor-value">21.6<span>°C</span></div>
+                <div class="normal-pill">● Normální</div>
+              </div>
+              <div class="capsule-gauge">
+                <div class="capsule-fill" style="height: 62%;"></div>
+                <div class="capsule-dot" style="bottom: 58%;"></div>
+              </div>
+            </article>
+
+            <article class="ha-card monitor-card">
+              <div>
+                <div class="monitor-label">💧 Vlhkost · Byt</div>
+                <div class="monitor-value">48.0<span>%</span></div>
+                <div class="normal-pill">● Normální</div>
+              </div>
+              <div class="capsule-gauge">
+                <div class="capsule-fill" style="height: 52%;"></div>
+                <div class="capsule-dot" style="bottom: 48%;"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="floating-rail" aria-label="Navbar Card náhled">
+          <div class="glass-pill-stack">
+            <button class="rail-btn active" title="Domů">⌂</button>
+            <button class="rail-btn" title="Energie">⚡</button>
+            <button class="rail-btn" title="Klima">🌡</button>
+            <button class="rail-btn" title="Zabezpečení">♥</button>
+          </div>
+          <button class="rail-fab" title="Rychlá akce">+</button>
+        </div>
+
+        <div class="assist-pill">
+          <span class="assist-orb"></span>
+          <span>Zeptej se Home Assistant Assist…</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="palette-strip">
+    <div class="swatch"><span class="swatch-dot" style="background:#080912;border:1px solid #444"></span> Void #080912</div>
+    <div class="swatch"><span class="swatch-dot" style="background:#19336B"></span> Cobalt #19336B</div>
+    <div class="swatch"><span class="swatch-dot" style="background:#3E74E6"></span> Royal Blue #3E74E6</div>
+    <div class="swatch"><span class="swatch-dot" style="background:#8A6CF5"></span> Violet #8A6CF5</div>
+    <div class="swatch"><span class="swatch-dot" style="background:#EE367D"></span> Electric Rose #EE367D</div>
+    <div class="swatch"><span class="swatch-dot" style="background:#EB3C60"></span> Coral Red #EB3C60</div>
+    <div class="swatch"><span class="swatch-dot" style="background:#3ED1B8"></span> Mint #3ED1B8</div>
+  </div>
+
+  <script>
+    const ticksEl = document.getElementById('batteryTicks');
+    const totalTicks = 36;
+    const litCount = Math.round(0.28 * totalTicks);
+    for (let i = 0; i < totalTicks; i++) {
+      const d = document.createElement('div');
+      d.className = 'tick' + (i < litCount ? ' lit' : '');
+      ticksEl.appendChild(d);
+    }
+
+    function setTheme(name, btn) {
+      document.body.setAttribute('data-theme', name);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    let lightOn = true;
+    let lightVal = 72;
+    function updateLight(val) {
+      lightVal = Number(val);
+      lightOn = lightVal > 0;
+      document.getElementById('lightTile').classList.toggle('on-rose', lightOn);
+      document.getElementById('lightState').textContent = lightOn ? `Zapnuto · ${lightVal}%` : 'Vypnuto';
+    }
+
+    function toggleLight() {
+      const slider = document.querySelector('#lightTile .tile-slider');
+      slider.value = lightOn ? 0 : (lightVal || 72);
+      updateLight(slider.value);
+    }
+
+    let climateOn = true;
+    function toggleClimate() {
+      climateOn = !climateOn;
+      document.getElementById('climateTile').classList.toggle('on-cobalt', climateOn);
+      document.getElementById('climateState').textContent = climateOn ? 'Auto · 21.5 °C' : 'Vypnuto';
+    }
+  </script>
+</body>
+</html>
