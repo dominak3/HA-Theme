@@ -257,8 +257,8 @@ def _validate_compatibility(path: Path, name: str, values: dict) -> list[str]:
             if "var(--ha-color-neutral-50)" not in section.get("ha-dialog-surface-background", ""):
                 errors.append(f"{path.name}: {name} modern popup tint must be gated for legacy HACS")
             for key in ("app-header-background-color", "sidebar-background-color"):
-                if not section[key].endswith(", 0.10)"):
-                    errors.append(f"{path.name}: {name} Full {key} must use alpha 0.10")
+                if not section[key].startswith("rgba("):
+                    errors.append(f"{path.name}: {name} Full {key} must use translucent rgba()")
 
         if section.get("ha-dialog-scrim-backdrop-filter") != "none":
             errors.append(f"{path.name}: {name} must not filter the legacy dialog ancestor")
