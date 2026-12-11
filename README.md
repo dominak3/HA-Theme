@@ -40,7 +40,10 @@ Kolekce **5 automatických (Light / Dark) skleněných témat** pro Home Assista
   - **Opravené pozadí postranního panelu (PC i mobil)**: na PC je tapeta ukotvena na statickém kontejneru `.layout` (při otevírání, zavírání či sbalování menu se neroztahuje ani neposkakuje); na mobilu a úzkých oknech se vysouvací panel (`wa-drawer`) vykresluje jako čisté matné sklo přímo nad obsahem bez zdvojené tapety.
   - Harmonické zaoblení karet `18px` na telefonech, kompaktnější rozestupy mřížky (`10px`), čistá horní šipka záložek bez tmavého čtverce, lehčí blur (`16px`) a mode-aware mobilní stíny, plynule posuvná hodinová předpověď počasí a kompaktnější popisky v Glance kartě.
 
-- **Funguje ihned po nakopírování**: Každý YAML soubor má přímo v sobě vloženou optimalizovanou HD WebP tapetu (7–10 KB) i nativní `ha-card-background` + `ha-card-backdrop-filter` — skleněné karty i tapeta fungují ihned i bez kopírování souborů do `/config/www/`.
+- **Ostré Full HD tapety a čisté podstránky**:
+  - Každý YAML soubor obsahuje přímo vloženou ostrou **Full HD (`1920×1080`) WebP** tapetu s vyhlazením JPEG artefaktů (bez rozmazané mazanice a bez nutnosti kopírovat soubory do `/config/www/`).
+  - Podstránky nastavení (`Aplikace`, `Zařízení`, `Automatizace`, `Historie`…) mají ztmavené kouřové pozadí (`--bevel-glass-subpage-scrim`) pro perfektní čitelnost, zatímco hlavní dashboard si ponechává plnou živou tapetu.
+  - Horní lišta, vyhledávací lišta (`--ha-panel-toolbar-background`) i boční panel jsou barevně sjednocené bez rušivého přechodu.
 - **Automatický Light / Dark režim**: Jedno téma se samo přizpůsobí nastavení profilu / systému.
 - **Podpora UIX & card-mod**: Každé téma definuje `card-mod-theme` i `uix-theme` samo na sebe, přesouvá blur na `ha-card::before` (oprava pozice `fixed` dropdownů), styluje sidebar/drawer i odznaky a drží čisté statické CSS bez Jinja šablon.
 - **Nativní kontrakty pro HACS karty**: Bubble Card, Navbar Card, Mushroom, stack-in-card, room-summary-card, Hue-Like Light Card, Slider Button Card a Simple Swipe Card.
