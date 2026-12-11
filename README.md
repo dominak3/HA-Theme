@@ -30,13 +30,13 @@ Kolekce **5 automatických (Light / Dark) skleněných témat** pro Home Assista
 
 ## ✨ Vlastnosti
 
-- **Minimalistické animace na desktopu (čisté CSS, bez zátěže)**:
-  - Aktivní pouze na zařízeních s myší (`(hover: hover) and (pointer: fine)`) — decentní nadlehčení (`-1.5px`) a rozjasnění skleněného okraje při najetí, pružné zvětšení ikon (`1.07×`) a jemné sklouznutí položek v bočním menu (`2px`).
-  - **Doménové mikro-animace ikon**: zapnutá světla a aktivní odznaky klidně „dýchají“ (`4.8 s`), aktivní ventilátory se pomalu otáčejí (`4.5 s`), aktivní klima/senzory jemně pulzují (`3.8 s`) a přehrávač/počasí se zlehka vznášejí.
-  - Respektuje systémové nastavení `prefers-reduced-motion: reduce`.
+- **Profesionální GPU-akcelerované VisionOS animace (čisté CSS, 60/120fps)**:
+  - **Všechny animace používají výhradně GPU kompozitor (`transform3d` & `opacity`)** — nulové překreslování `backdrop-filter` ani stínů, žádné poskakování při skrolování.
+  - **VisionOS optický odlesk skla & podsvícení aktivních dlaždic**: na desktopu se při najetí myší po horní hraně skla plynule rozsvítí jemný optický odlesk (`ha-card::after`), karta se pružně nadzvedne (`-2px`) a aktivní dlaždice (`ha-card.active`) zevnitř jemně probarví skutečnou barvou entity (`--tile-color`).
+  - **Fyzikální doménové animace ikon** (plynulé na PC i mobilu): světla klidně dýchají, ventilátory se plynule otáčejí, topení lehce stoupá, chlazení krystalicky kolísá, aktivní senzory vysílají dvojitý radarový puls, přehrávač jemně pulzuje v rytmu, vysavač lehce přejíždí, odemčený zámek diskrétně upozorní nakloněním a ikona počasí se plynule vznáší.
+  - **Plynulost na telefonech**: samotné karty a odznaky zůstávají na dotykových displejích (`max-width: 768px`, `pointer: coarse`) bez animací polohy (žádné skákání při skrolování), zatímco lehké GPU animace ikon běží plynule. Plně respektuje `prefers-reduced-motion: reduce`.
 
 - **Optimalizace pro telefon (iOS & Android Companion App) & stabilní postranní panel**:
-  - **Bez poskakujících animací na telefonu**: na displejích do `768px` a dotykových zařízeních (`hover: none` / `pointer: coarse`) jsou animace i `transform` přechody plně vypnuté pro hladké 60/120Hz skrolování.
   - **Opravené pozadí postranního panelu (PC i mobil)**: na PC je tapeta ukotvena na statickém kontejneru `.layout` (při otevírání, zavírání či sbalování menu se neroztahuje ani neposkakuje); na mobilu a úzkých oknech se vysouvací panel (`wa-drawer`) vykresluje jako čisté matné sklo přímo nad obsahem bez zdvojené tapety.
   - Harmonické zaoblení karet `18px` na telefonech, kompaktnější rozestupy mřížky (`10px`), čistá horní šipka záložek bez tmavého čtverce, lehčí blur (`16px`) a mode-aware mobilní stíny, plynule posuvná hodinová předpověď počasí a kompaktnější popisky v Glance kartě.
 

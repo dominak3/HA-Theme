@@ -18,7 +18,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_DIR = ROOT / "themes"
 MODE_NAMES = {"light", "dark"}
-EXPECTED_VERSION = "2.4.0"
+EXPECTED_VERSION = "2.5.0"
 EXPECTED_RELEASE_DATE = "2026-12-11"
 
 REQUIRED_TOP_LEVEL_KEYS = {
@@ -49,6 +49,7 @@ REQUIRED_MODE_KEYS = {
     "bevel-glass-drawer-surface",
     "bevel-glass-drawer-blur",
     "bevel-glass-subpage-scrim",
+    "bevel-glass-hover-sheen",
     "ha-panel-toolbar-background",
     "ha-color-on-primary-loud",
     "ha-color-text-link",

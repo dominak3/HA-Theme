@@ -337,17 +337,22 @@
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes bevel-breathe {
-      0%, 100% { opacity: 0.88; filter: drop-shadow(0 0 2px currentColor); }
-      50% { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
+    /* Pro GPU-composited micro-animations mirroring v2.5.0 themes (transform3d & opacity only) */
+    @keyframes bevel-light-glow {
+      0%, 100% { opacity: 0.84; transform: scale3d(1, 1, 1); }
+      50% { opacity: 1; transform: scale3d(1.06, 1.06, 1); }
     }
-    @keyframes bevel-pulse-soft {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.07); opacity: 1; }
+    @keyframes bevel-radar-ping {
+      0%, 100% { opacity: 0.90; transform: scale3d(1, 1, 1); }
+      18% { opacity: 1; transform: scale3d(1.12, 1.12, 1); }
+      34% { opacity: 0.92; transform: scale3d(1, 1, 1); }
+      48% { opacity: 1; transform: scale3d(1.06, 1.06, 1); }
+      66% { opacity: 0.90; transform: scale3d(1, 1, 1); }
     }
-    @keyframes bevel-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
+    @keyframes bevel-weather-float {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      35% { transform: translate3d(1.5px, -2.5px, 0); }
+      70% { transform: translate3d(-1px, -1px, 0); }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -469,7 +474,8 @@
     }
 
     .ha-tabs { display: flex; gap: 22px; height: 100%; align-items: center; font-size: 16px; color: var(--secondary-text-color); }
-    .ha-tab-icon { height: 100%; display: grid; place-items: center; padding: 0 6px; border-bottom: 2px solid transparent; }
+    .ha-tab-icon { height: 100%; display: grid; place-items: center; padding: 0 6px; border-bottom: 2px solid transparent; transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease; cursor: pointer; }
+    .ha-tab-icon:hover { transform: translate3d(0, -1px, 0) scale3d(1.08, 1.08, 1); color: var(--primary-text-color); }
     .ha-tab-icon.active { color: var(--primary-text-color); border-bottom-color: var(--primary-color); }
 
     .ha-card {
@@ -480,17 +486,17 @@
       border: var(--ha-card-border);
       box-shadow: var(--bevel-glass-card-depth-shadow);
       padding: 16px 18px;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
     }
 
     .ha-card:hover {
-      transform: translateY(-1.5px);
-      border-color: color-mix(in srgb, var(--primary-text-color) 24%, transparent);
+      transform: translate3d(0, -2px, 0);
+      border-color: color-mix(in srgb, var(--primary-text-color) 26%, transparent);
     }
 
     .ha-card:active {
-      transform: scale(0.992);
-      transition-duration: 110ms;
+      transform: scale3d(0.988, 0.988, 1);
+      transition-duration: 100ms;
     }
 
     .ha-card::before {
@@ -505,6 +511,27 @@
       backdrop-filter: var(--ha-card-backdrop-filter);
       -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
     }
+
+    .ha-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 30%, rgba(255, 255, 255, 0) 58%);
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-mode="light"] .ha-card::after {
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0) 60%);
+    }
+    .ha-card:hover::after { opacity: 1; }
+    .ha-card.tile-active::after {
+      opacity: 0.78;
+      background: radial-gradient(115% 100% at 14% 22%, color-mix(in srgb, var(--primary-color) 16%, transparent) 0%, transparent 62%);
+    }
+    .ha-card.tile-active:hover::after { opacity: 1; }
 
     .native-view { padding: 18px 22px 26px; display: flex; flex-direction: column; gap: 14px; }
     .hero-welcome { text-align: center; font-size: 22px; font-weight: 600; margin-top: 2px; }
@@ -556,10 +583,10 @@
     .tile-row { display: flex; align-items: center; gap: 11px; }
     .tile-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
     .ha-card:hover .tile-circle { transform: scale(1.08); }
-    .tile-circle.teal { background: color-mix(in srgb, var(--green-color) 20%, transparent); color: var(--green-color); animation: bevel-pulse-soft 3.8s ease-in-out infinite; }
-    .tile-circle.primary { background: color-mix(in srgb, var(--primary-color) 24%, transparent); color: var(--primary-color); animation: bevel-breathe 4.8s ease-in-out infinite; }
-    .tile-circle.amber { background: color-mix(in srgb, var(--amber-color) 22%, transparent); color: var(--amber-color); animation: bevel-breathe 4.8s ease-in-out infinite; }
-    .weather-float { display: inline-block; animation: bevel-float 6s ease-in-out infinite; }
+    .tile-circle.teal { background: color-mix(in srgb, var(--green-color) 20%, transparent); color: var(--green-color); animation: bevel-radar-ping 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .tile-circle.primary { background: color-mix(in srgb, var(--primary-color) 24%, transparent); color: var(--primary-color); animation: bevel-light-glow 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .tile-circle.amber { background: color-mix(in srgb, var(--amber-color) 22%, transparent); color: var(--amber-color); animation: bevel-light-glow 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .weather-float { display: inline-block; animation: bevel-weather-float 6.5s ease-in-out infinite; }
     .tile-name { font-size: 13.5px; font-weight: 600; }
     .tile-sub { font-size: 12px; color: var(--secondary-text-color); }
 
@@ -589,9 +616,7 @@
       --ha-card-backdrop-filter: blur(16px) saturate(1.20);
     }
     body[data-device="mobile"] .ha-card,
-    body[data-device="mobile"] .ha-badge,
-    body[data-device="mobile"] .tile-circle,
-    body[data-device="mobile"] .weather-float {
+    body[data-device="mobile"] .ha-badge {
       animation: none !important;
       transition: none !important;
       transform: none !important;
@@ -806,7 +831,7 @@
             </div>
             <div class="sub-title">· Stůl</div>
             <div class="grid-2">
-              <div class="ha-card tile-card">
+              <div class="ha-card tile-card tile-active">
                 <div class="tile-row">
                   <div class="tile-circle primary">💡</div>
                   <div><div class="tile-name">LED Pásek</div><div class="tile-sub">27 %</div></div>

@@ -1,5 +1,5 @@
 # Bevel Glass Amethyst — Ultraviolet Canyon (Auto Light/Dark)
-# ver. 2.4.0 - (2026-12-11)
+# ver. 2.5.0 - (2026-12-11)
 
 Bevel Glass Amethyst:
   card-mod-theme: 'Bevel Glass Amethyst'
@@ -82,41 +82,114 @@ Bevel Glass Amethyst:
   # SHARED ENGINE HOOKS (UIX & card-mod)
   # =========================
   card-mod-card: |
-    /* Minimalist keyframes — active only on desktop pointer devices */
-    @keyframes bevel-breathe {
+    /* Pro GPU-composited keyframes — strictly transform3d & opacity (zero backdrop repaint!) */
+    @keyframes bevel-light-glow {
       0%, 100% {
-        opacity: 0.90;
-        filter: drop-shadow(0 0 2px currentColor);
+        opacity: 0.84;
+        transform: scale3d(1, 1, 1);
       }
       50% {
         opacity: 1;
-        filter: drop-shadow(0 0 6px currentColor);
+        transform: scale3d(1.06, 1.06, 1);
       }
     }
-    @keyframes bevel-pulse-soft {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 0.92;
-      }
-      50% {
-        transform: scale(1.06);
-        opacity: 1;
-      }
-    }
-    @keyframes bevel-float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-2px);
-      }
-    }
-    @keyframes bevel-spin {
+    @keyframes bevel-fan-spin {
       from {
         transform: rotate(0deg);
       }
       to {
         transform: rotate(360deg);
+      }
+    }
+    @keyframes bevel-heat-rise {
+      0%, 100% {
+        opacity: 0.88;
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+      50% {
+        opacity: 1;
+        transform: translate3d(0, -1.8px, 0) scale3d(1.06, 1.06, 1);
+      }
+    }
+    @keyframes bevel-cool-drift {
+      0%, 100% {
+        opacity: 0.90;
+        transform: rotate(-7deg) scale3d(1, 1, 1);
+      }
+      50% {
+        opacity: 1;
+        transform: rotate(7deg) scale3d(1.05, 1.05, 1);
+      }
+    }
+    @keyframes bevel-radar-ping {
+      0%, 100% {
+        opacity: 0.90;
+        transform: scale3d(1, 1, 1);
+      }
+      18% {
+        opacity: 1;
+        transform: scale3d(1.12, 1.12, 1);
+      }
+      34% {
+        opacity: 0.92;
+        transform: scale3d(1, 1, 1);
+      }
+      48% {
+        opacity: 1;
+        transform: scale3d(1.06, 1.06, 1);
+      }
+      66% {
+        opacity: 0.90;
+        transform: scale3d(1, 1, 1);
+      }
+    }
+    @keyframes bevel-audio-bob {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+      50% {
+        transform: translate3d(0, -2px, 0) scale3d(1.05, 1.05, 1);
+      }
+    }
+    @keyframes bevel-vacuum-sweep {
+      0%, 100% {
+        transform: translate3d(-1.8px, 0, 0);
+      }
+      50% {
+        transform: translate3d(1.8px, 0, 0);
+      }
+    }
+    @keyframes bevel-lock-nudge {
+      0%, 72%, 100% {
+        transform: rotate(0deg);
+      }
+      78% {
+        transform: rotate(-9deg);
+      }
+      85% {
+        transform: rotate(7deg);
+      }
+      92% {
+        transform: rotate(-3deg);
+      }
+    }
+    @keyframes bevel-active-breathe {
+      0%, 100% {
+        opacity: 0.86;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+    @keyframes bevel-weather-float {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+      }
+      35% {
+        transform: translate3d(1.5px, -2.5px, 0);
+      }
+      70% {
+        transform: translate3d(-1px, -1px, 0);
       }
     }
 
@@ -150,55 +223,113 @@ Bevel Glass Amethyst:
       border-radius: inherit;
     }
 
-    /* Desktop-only subtle hover lift & calm domain icon animations */
+    /* VisionOS live backlit color refraction on active Tile cards (static GPU layer, safe on mobile too) */
+    :host(hui-tile-card) ha-card.active::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.78;
+      background: radial-gradient(
+        115% 100% at 14% 22%,
+        color-mix(in srgb, var(--tile-color, var(--primary-color)) 16%, transparent) 0%,
+        transparent 62%
+      );
+    }
+
+    /* Pure GPU-composited domain icon animations (silky 60/120fps on desktop & mobile, zero card jump!) */
+    ha-tile-icon[data-domain="light"][data-state="on"] ha-state-icon,
+    ha-state-icon[data-domain="light"][data-state="on"] {
+      animation: bevel-light-glow 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    ha-tile-icon[data-domain="fan"][data-state="on"] ha-state-icon,
+    ha-state-icon[data-domain="fan"][data-state="on"],
+    ha-tile-icon[data-domain="climate"][data-state="fan_only"] ha-state-icon,
+    ha-state-icon[data-domain="climate"][data-state="fan_only"] {
+      animation: bevel-fan-spin 2.6s linear infinite;
+    }
+    ha-tile-icon[data-domain="climate"][data-state="heating"] ha-state-icon,
+    ha-state-icon[data-domain="climate"][data-state="heating"] {
+      animation: bevel-heat-rise 3.0s ease-in-out infinite;
+    }
+    ha-tile-icon[data-domain="climate"][data-state="cooling"] ha-state-icon,
+    ha-state-icon[data-domain="climate"][data-state="cooling"] {
+      animation: bevel-cool-drift 4.8s ease-in-out infinite;
+    }
+    ha-tile-icon[data-domain="binary_sensor"][data-state="on"] ha-state-icon,
+    ha-state-icon[data-domain="binary_sensor"][data-state="on"] {
+      animation: bevel-radar-ping 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    ha-tile-icon[data-domain="media_player"][data-state="playing"] ha-state-icon,
+    ha-state-icon[data-domain="media_player"][data-state="playing"] {
+      animation: bevel-audio-bob 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    ha-tile-icon[data-domain="vacuum"][data-state="cleaning"] ha-state-icon,
+    ha-state-icon[data-domain="vacuum"][data-state="cleaning"] {
+      animation: bevel-vacuum-sweep 2.6s ease-in-out infinite;
+    }
+    ha-tile-icon[data-domain="lock"][data-state="unlocked"] ha-state-icon,
+    ha-state-icon[data-domain="lock"][data-state="unlocked"] {
+      animation: bevel-lock-nudge 4.8s ease-in-out infinite;
+    }
+    ha-tile-icon[data-domain="switch"][data-state="on"] ha-state-icon,
+    ha-tile-icon[data-domain="automation"][data-state="on"] ha-state-icon,
+    ha-tile-icon[data-domain="input_boolean"][data-state="on"] ha-state-icon {
+      animation: bevel-active-breathe 4.8s ease-in-out infinite;
+    }
+    :host(hui-weather-forecast-card) .icon-image,
+    :host(hui-weather-forecast-card) .weather-icon {
+      animation: bevel-weather-float 6.5s ease-in-out infinite;
+    }
+
+    /* Desktop-only VisionOS optical glass sheen, spring elevation & tactile press */
     @media (hover: hover) and (pointer: fine) {
       ha-card {
         transition:
-          transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 200ms ease,
-          box-shadow 220ms ease;
+          transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 220ms ease;
       }
-      :where(:host(:not(hui-heading-card):not(.text-only):not(.bevel-transparent):not(mushroom-title-card):not(mushroom-chips-card):not(navbar-card):not(.type-custom-navbar-card):not(bubble-card):not(.type-custom-bubble-card))) ha-card:hover {
-        transform: translateY(-1.5px);
-        border-color: var(--ha-color-border-neutral-loud, rgba(255, 255, 255, 0.24));
+      :where(:host(:not(hui-heading-card):not(.text-only):not(.bevel-transparent):not(mushroom-title-card):not(mushroom-chips-card):not(mushroom-template-card):not(room-summary-card):not(navbar-card):not(.type-custom-navbar-card):not(bubble-card):not(.type-custom-bubble-card))) ha-card::after {
+        content: var(--bevel-glass-card-layer-content, '');
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0;
+        background: var(--bevel-glass-hover-sheen);
+        transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      :where(:host(hui-tile-card)) ha-card:active {
-        transform: scale(0.992);
-        transition-duration: 110ms;
+      :host(hui-tile-card) ha-card.active::after {
+        transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      ha-tile-icon ha-state-icon,
+      :where(:host(:not(hui-heading-card):not(.text-only):not(.bevel-transparent):not(mushroom-title-card):not(mushroom-chips-card):not(mushroom-template-card):not(room-summary-card):not(navbar-card):not(.type-custom-navbar-card):not(bubble-card):not(.type-custom-bubble-card))) ha-card:hover {
+        transform: translate3d(0, -2px, 0);
+        border-color: var(--ha-color-border-neutral-loud, rgba(255, 255, 255, 0.26));
+      }
+      :where(:host(:not(hui-heading-card):not(.text-only):not(.bevel-transparent):not(mushroom-title-card):not(mushroom-chips-card):not(mushroom-template-card):not(room-summary-card):not(navbar-card):not(.type-custom-navbar-card):not(bubble-card):not(.type-custom-bubble-card))) ha-card:hover::after {
+        opacity: 1;
+      }
+      :host(hui-tile-card) ha-card.active:hover::after {
+        opacity: 1;
+      }
+      :where(:host(hui-tile-card), :host(hui-button-card)) ha-card:active {
+        transform: scale3d(0.988, 0.988, 1);
+        transition-duration: 100ms;
+      }
+      ha-tile-icon,
       state-badge {
-        transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 240ms ease;
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-      ha-card:hover ha-tile-icon ha-state-icon,
+      ha-card:hover ha-tile-icon,
       ha-card:hover state-badge {
-        transform: scale(1.07);
+        transform: scale3d(1.08, 1.08, 1);
       }
-      ha-tile-icon[data-domain="light"][data-state="on"] ha-state-icon,
-      ha-state-icon[data-domain="light"][data-state="on"] {
-        animation: bevel-breathe 4.8s ease-in-out infinite;
-      }
-      ha-tile-icon[data-domain="fan"][data-state="on"] ha-state-icon,
-      ha-state-icon[data-domain="fan"][data-state="on"],
-      ha-tile-icon[data-domain="climate"][data-state="fan_only"] ha-state-icon,
-      ha-state-icon[data-domain="climate"][data-state="fan_only"] {
-        animation: bevel-spin 4.5s linear infinite;
-      }
-      ha-tile-icon[data-domain="climate"][data-state="heating"] ha-state-icon,
-      ha-tile-icon[data-domain="climate"][data-state="cooling"] ha-state-icon,
-      ha-state-icon[data-domain="climate"][data-state="heating"],
-      ha-state-icon[data-domain="climate"][data-state="cooling"],
-      ha-tile-icon[data-domain="binary_sensor"][data-state="on"] ha-state-icon,
-      ha-state-icon[data-domain="binary_sensor"][data-state="on"] {
-        animation: bevel-pulse-soft 3.8s ease-in-out infinite;
-      }
-      ha-tile-icon[data-domain="media_player"][data-state="playing"] ha-state-icon,
-      ha-state-icon[data-domain="media_player"][data-state="playing"] {
-        animation: bevel-float 3s ease-in-out infinite;
-      }
-      :host(hui-weather-forecast-card) .icon-image,
-      :host(hui-weather-forecast-card) .weather-icon {
-        animation: bevel-float 6s ease-in-out infinite;
+      :where(:host(hui-tile-card)) ha-card:active ha-tile-icon {
+        transform: scale3d(0.95, 0.95, 1);
+        transition-duration: 90ms;
       }
     }
 
@@ -227,7 +358,14 @@ Bevel Glass Amethyst:
     :host(.bevel-transparent) ha-card::before,
     ha-card.bevel-transparent::before,
     :host(mushroom-title-card) ha-card::before,
-    :host(mushroom-chips-card) ha-card::before {
+    :host(mushroom-chips-card) ha-card::before,
+    :host(hui-heading-card) ha-card::after,
+    :host(.text-only) ha-card::after,
+    ha-card.text-only::after,
+    :host(.bevel-transparent) ha-card::after,
+    ha-card.bevel-transparent::after,
+    :host(mushroom-title-card) ha-card::after,
+    :host(mushroom-chips-card) ha-card::after {
       content: none !important;
     }
 
@@ -253,7 +391,10 @@ Bevel Glass Amethyst:
     }
     :host(bubble-card) ha-card::before,
     :host(.type-custom-bubble-card) ha-card::before,
-    ha-card:has(.bubble-container)::before {
+    ha-card:has(.bubble-container)::before,
+    :host(bubble-card) ha-card::after,
+    :host(.type-custom-bubble-card) ha-card::after,
+    ha-card:has(.bubble-container)::after {
       content: none !important;
     }
     :where(:host(bubble-card), :host(.type-custom-bubble-card)) ha-card,
@@ -340,7 +481,8 @@ Bevel Glass Amethyst:
       border: none;
       animation: none !important;
     }
-    ha-card[style*="background: transparent"]::before {
+    ha-card[style*="background: transparent"]::before,
+    ha-card[style*="background: transparent"]::after {
       content: none !important;
     }
 
@@ -389,9 +531,21 @@ Bevel Glass Amethyst:
       }
     }
 
-    /* Disable animations & transform transitions on phones / touch devices for smooth 60/120fps scrolling */
-    @media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    /* On touch / phones: keep cards 100% rock-solid during scroll (zero card jump!),
+       while lightweight GPU-only icon animations stay silky at 60/120fps. */
+    @media (max-width: 768px), (hover: none), (pointer: coarse) {
       ha-card,
+      .bubble-container {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ha-card,
+      ha-card::after,
+      ha-tile-icon,
       ha-tile-icon ha-state-icon,
       ha-state-icon,
       state-badge,
@@ -405,14 +559,14 @@ Bevel Glass Amethyst:
     }
 
   card-mod-badge: |
-    @keyframes bevel-badge-breathe {
+    @keyframes bevel-badge-pulse {
       0%, 100% {
-        opacity: 0.90;
-        filter: drop-shadow(0 0 1px currentColor);
+        opacity: 0.86;
+        transform: scale3d(1, 1, 1);
       }
       50% {
         opacity: 1;
-        filter: drop-shadow(0 0 5px currentColor);
+        transform: scale3d(1.07, 1.07, 1);
       }
     }
     ha-badge,
@@ -420,17 +574,17 @@ Bevel Glass Amethyst:
       --ha-card-box-shadow: var(--bevel-glass-badge-shadow);
       -webkit-tap-highlight-color: transparent;
     }
+    ha-badge.active ha-state-icon {
+      animation: bevel-badge-pulse 4.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
     @media (hover: hover) and (pointer: fine) {
       ha-badge,
       .badge {
-        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       ha-badge:hover,
       .badge:hover {
-        transform: translateY(-1.5px);
-      }
-      ha-badge.active ha-state-icon {
-        animation: bevel-badge-breathe 4.8s ease-in-out infinite;
+        transform: translate3d(0, -2px, 0) scale3d(1.02, 1.02, 1);
       }
     }
     @media (max-width: 600px) {
@@ -441,7 +595,14 @@ Bevel Glass Amethyst:
         -webkit-backdrop-filter: blur(14px) saturate(1.20);
       }
     }
-    @media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    @media (max-width: 768px), (hover: none), (pointer: coarse) {
+      ha-badge,
+      .badge {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
       ha-badge,
       .badge,
       ha-badge.active ha-state-icon {
@@ -472,18 +633,24 @@ Bevel Glass Amethyst:
       background: transparent;
     }
     @media (hover: hover) and (pointer: fine) {
+      a,
+      ha-md-list-item {
+        transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
       ha-icon,
       ha-svg-icon {
-        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+        transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease;
       }
       a:hover ha-icon,
       a:hover ha-svg-icon,
       ha-md-list-item:hover ha-icon,
       ha-md-list-item:hover ha-svg-icon {
-        transform: translateX(2px) scale(1.06);
+        transform: translate3d(3px, 0, 0) scale3d(1.08, 1.08, 1);
       }
     }
     @media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      a,
+      ha-md-list-item,
       ha-icon,
       ha-svg-icon {
         transition: none !important;
@@ -505,6 +672,18 @@ Bevel Glass Amethyst:
       background: transparent !important;
       background-color: transparent !important;
       box-shadow: none !important;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      ha-tab-group ha-icon,
+      ha-tab-group ha-svg-icon {
+        transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease;
+      }
+      ha-tab-group ha-tab:hover ha-icon,
+      ha-tab-group ha-tab:hover ha-svg-icon,
+      ha-tab-group sl-tab:hover ha-icon,
+      ha-tab-group sl-tab:hover ha-svg-icon {
+        transform: translate3d(0, -1px, 0) scale3d(1.08, 1.08, 1);
+      }
     }
     @media (max-width: 600px) {
       :host {
@@ -634,6 +813,7 @@ Bevel Glass Amethyst:
       bevel-glass-drawer-surface: 'rgba(245, 240, 252, 0.84)'
       bevel-glass-drawer-blur: 'blur(20px) saturate(1.24)'
       bevel-glass-subpage-scrim: 'rgba(242, 236, 252, 0.76)'
+      bevel-glass-hover-sheen: 'linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0) 60%)'
       ha-panel-toolbar-background: 'var(--app-header-background-color)'
       data-table-background-color: 'var(--secondary-background-color)'
       ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
@@ -941,6 +1121,7 @@ Bevel Glass Amethyst:
       bevel-glass-drawer-surface: 'rgba(20, 12, 40, 0.82)'
       bevel-glass-drawer-blur: 'blur(20px) saturate(1.20)'
       bevel-glass-subpage-scrim: 'rgba(8, 3, 20, 0.80)'
+      bevel-glass-hover-sheen: 'linear-gradient(125deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 30%, rgba(255, 255, 255, 0) 58%)'
       ha-panel-toolbar-background: 'var(--app-header-background-color)'
       data-table-background-color: 'var(--secondary-background-color)'
       ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
