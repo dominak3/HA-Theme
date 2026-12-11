@@ -3,141 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bevel Glass — Realistický náhled Home Assistant tématu</title>
+  <title>Bevel Glass Collection — Home Assistant Theme Preview</title>
   <style>
     /* ========================================================================
-       CSS variables mapped 1:1 to themes/Bevel Glass*.yaml
+       3 Automatic Light/Dark Themes mapped 1:1 to themes/*.yaml
        ======================================================================== */
-    :root,
-    [data-theme="dark"] {
+    :root {
       --primary-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", "Inter", "Segoe UI", Roboto, sans-serif;
-      --primary-background-color: rgb(8, 9, 18);
+      --ha-card-border-radius: 22px;
+    }
+
+    /* 1. Bevel Glass (Midnight Rose & Cobalt) */
+    [data-palette="rose"][data-mode="dark"] {
       --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-dark-background.jpg');
       --ha-card-glass-tint: rgba(42, 40, 50, 0.72);
       --ha-card-backdrop-filter: blur(28px) saturate(1.15);
-      --ha-card-glass-inset-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-        3px 3px 0.5px -3.5px rgba(255, 236, 246, 0.28) inset,
-        -2px -2px 0.5px -2px rgba(220, 222, 240, 0.16) inset,
-        0 0 8px 1px rgba(255, 255, 255, 0.04) inset;
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 3px 3px 0.5px -3.5px rgba(255, 236, 246, 0.28) inset, -2px -2px 0.5px -2px rgba(220, 222, 240, 0.16) inset;
       --bevel-glass-card-depth-shadow: 0 14px 38px rgba(2, 3, 10, 0.46), 0 2px 10px rgba(2, 3, 10, 0.30);
-      --ha-card-border-radius: 22px;
       --ha-card-border: 1px solid rgba(255, 255, 255, 0.12);
-
       --app-header-background-color: rgba(14, 14, 22, 0.48);
       --app-header-backdrop-filter: blur(20px) saturate(1.20);
       --sidebar-background-color: rgba(14, 14, 22, 0.52);
       --sidebar-backdrop-filter: blur(26px) saturate(1.20);
       --sidebar-border-color: rgba(255, 255, 255, 0.10);
-
+      --sidebar-selected-bg: rgba(238, 54, 125, 0.18);
       --primary-text-color: rgba(244, 243, 252, 0.98);
-      --secondary-text-color: rgba(182, 188, 216, 0.88);
-      --disabled-text-color: rgba(210, 214, 238, 0.44);
-      --divider-color: rgba(232, 228, 255, 0.10);
-      --surface-recessed: rgba(12, 16, 34, 0.52);
-      --track-subtle: rgba(232, 228, 255, 0.13);
-      --page-bg: #04050A;
+      --secondary-text-color: rgba(182, 188, 216, 0.86);
+      --disabled-text-color: rgba(210, 214, 238, 0.42);
+      --divider-color: rgba(255, 255, 255, 0.09);
+      --surface-recessed: rgba(22, 20, 32, 0.62);
+      --track-subtle: rgba(255, 255, 255, 0.13);
+      --page-bg: #05060C;
       --body-copy: rgba(230, 232, 248, 0.86);
-
       --primary-color: rgb(238, 54, 125);
-      --accent-violet: #8A6CF5;
-      --accent-cobalt: #3E74E6;
+      --accent-color: rgb(138, 108, 245);
+      --cool-color: rgb(62, 116, 230);
       --amber-color: #F59B5C;
       --green-color: #3ED1B8;
       --teal-color: #4CC6E8;
-      --red-color: #EB3C60;
+      --slider-grad-1: linear-gradient(90deg, #EE367D, #F687B2);
+      --slider-grad-2: linear-gradient(90deg, #F59B5C, #FFE1C2);
     }
 
-    [data-theme="dark-lite"] {
-      --ha-card-glass-tint: rgba(38, 36, 46, 0.88);
-      --ha-card-backdrop-filter: none;
-      --ha-card-border: 1px solid rgba(255, 255, 255, 0.11);
-      --app-header-background-color: transparent;
-      --app-header-backdrop-filter: none;
-      --sidebar-background-color: transparent;
-      --sidebar-backdrop-filter: none;
-    }
-
-    [data-theme="light"] {
-      --primary-background-color: rgb(241, 242, 250);
+    [data-palette="rose"][data-mode="light"] {
       --lovelace-background:
-        radial-gradient(ellipse 48% 38% at 62% 10%, rgba(238, 54, 125, 0.24) 0%, rgba(138, 108, 245, 0.15) 44%, rgba(241, 242, 250, 0) 76%),
+        radial-gradient(ellipse 48% 38% at 62% 10%, rgba(238, 54, 125, 0.24) 0%, rgba(138, 108, 245, 0.14) 44%, rgba(241, 242, 250, 0) 76%),
         radial-gradient(ellipse 46% 42% at 14% 88%, rgba(235, 60, 96, 0.20) 0%, rgba(115, 50, 124, 0.10) 46%, rgba(241, 242, 250, 0) 76%),
         radial-gradient(ellipse 52% 46% at 72% 68%, rgba(56, 104, 214, 0.20) 0%, rgba(241, 242, 250, 0) 74%),
         linear-gradient(155deg, #F6F4FA 0%, #EEF1FA 52%, #E8ECF8 100%);
-      --ha-card-glass-tint: rgba(255, 255, 255, 0.60);
-      --ha-card-backdrop-filter: blur(18px) saturate(1.40);
-      --ha-card-glass-inset-shadow:
-        3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset,
-        -2px -2px 0.5px -2px rgba(255, 255, 255, 0.58) inset,
-        0 0 8px 1px rgba(255, 255, 255, 0.25) inset,
-        0 0 2px 0 rgba(16, 20, 42, 0.08);
+      --ha-card-glass-tint: rgba(255, 255, 255, 0.64);
+      --ha-card-backdrop-filter: blur(24px) saturate(1.30);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.90), 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(255, 255, 255, 0.55) inset;
       --bevel-glass-card-depth-shadow: 0 12px 32px rgba(22, 24, 58, 0.09), 0 2px 8px rgba(22, 24, 58, 0.05);
-      --ha-card-border: 0.5px solid rgba(255, 255, 255, 0.74);
-
-      --app-header-background-color: rgba(246, 244, 250, 0.10);
-      --app-header-backdrop-filter: blur(12px) saturate(1.25);
-      --sidebar-background-color: rgba(246, 244, 250, 0.10);
-      --sidebar-backdrop-filter: blur(20px) saturate(1.35);
+      --ha-card-border: 1px solid rgba(255, 255, 255, 0.74);
+      --app-header-background-color: rgba(246, 244, 250, 0.42);
+      --app-header-backdrop-filter: blur(16px) saturate(1.25);
+      --sidebar-background-color: rgba(246, 244, 250, 0.48);
+      --sidebar-backdrop-filter: blur(24px) saturate(1.30);
       --sidebar-border-color: rgba(25, 36, 76, 0.10);
-
+      --sidebar-selected-bg: rgba(214, 40, 108, 0.14);
       --primary-text-color: rgba(16, 20, 42, 0.94);
       --secondary-text-color: rgba(16, 20, 42, 0.64);
       --disabled-text-color: rgba(16, 20, 42, 0.42);
       --divider-color: rgba(25, 36, 76, 0.09);
       --surface-recessed: rgba(255, 255, 255, 0.72);
-      --track-subtle: rgba(25, 36, 76, 0.09);
+      --track-subtle: rgba(25, 36, 76, 0.10);
       --page-bg: #DCE0EE;
       --body-copy: rgba(16, 20, 42, 0.74);
-
       --primary-color: rgb(214, 40, 108);
-      --accent-violet: #684CD6;
-      --accent-cobalt: #2B54B8;
+      --accent-color: rgb(104, 76, 214);
+      --cool-color: rgb(43, 84, 184);
       --amber-color: #D87C34;
       --green-color: #1D9E88;
       --teal-color: #2698BE;
-      --red-color: #D6304E;
+      --slider-grad-1: linear-gradient(90deg, #D6286C, #ED7BA7);
+      --slider-grad-2: linear-gradient(90deg, #D87C34, #F5C38A);
     }
 
-    [data-theme="light-lite"] {
-      --primary-background-color: rgb(241, 242, 250);
-      --lovelace-background:
-        radial-gradient(ellipse 48% 38% at 62% 10%, rgba(238, 54, 125, 0.24) 0%, rgba(138, 108, 245, 0.15) 44%, rgba(241, 242, 250, 0) 76%),
-        radial-gradient(ellipse 46% 42% at 14% 88%, rgba(235, 60, 96, 0.20) 0%, rgba(115, 50, 124, 0.10) 46%, rgba(241, 242, 250, 0) 76%),
-        radial-gradient(ellipse 52% 46% at 72% 68%, rgba(56, 104, 214, 0.20) 0%, rgba(241, 242, 250, 0) 74%),
-        linear-gradient(155deg, #F6F4FA 0%, #EEF1FA 52%, #E8ECF8 100%);
-      --ha-card-glass-tint: rgba(255, 255, 255, 0.86);
-      --ha-card-backdrop-filter: none;
-      --ha-card-glass-inset-shadow:
-        3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset,
-        -2px -2px 0.5px -2px rgba(255, 255, 255, 0.58) inset,
-        0 0 8px 1px rgba(255, 255, 255, 0.25) inset,
-        0 0 2px 0 rgba(16, 20, 42, 0.08);
-      --bevel-glass-card-depth-shadow: 0 12px 32px rgba(22, 24, 58, 0.09), 0 2px 8px rgba(22, 24, 58, 0.05);
-      --ha-card-border: 0.5px solid rgba(255, 255, 255, 0.80);
+    /* 2. Bevel Glass Amethyst (Ultraviolet Canyon — Image 1) */
+    [data-palette="amethyst"][data-mode="dark"] {
+      --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-amethyst-background.jpg');
+      --ha-card-glass-tint: rgba(34, 24, 56, 0.70);
+      --ha-card-backdrop-filter: blur(28px) saturate(1.18);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(235, 220, 255, 0.18), 3px 3px 0.5px -3.5px rgba(230, 210, 255, 0.30) inset, -2px -2px 0.5px -2px rgba(188, 164, 255, 0.18) inset;
+      --bevel-glass-card-depth-shadow: 0 14px 38px rgba(8, 2, 24, 0.50), 0 2px 10px rgba(8, 2, 24, 0.32);
+      --ha-card-border: 1px solid rgba(226, 210, 255, 0.16);
+      --app-header-background-color: rgba(16, 10, 34, 0.48);
+      --app-header-backdrop-filter: blur(22px) saturate(1.22);
+      --sidebar-background-color: rgba(16, 10, 34, 0.54);
+      --sidebar-backdrop-filter: blur(26px) saturate(1.22);
+      --sidebar-border-color: rgba(226, 210, 255, 0.12);
+      --sidebar-selected-bg: rgba(184, 125, 255, 0.20);
+      --primary-text-color: rgba(246, 242, 255, 0.98);
+      --secondary-text-color: rgba(196, 186, 228, 0.86);
+      --disabled-text-color: rgba(206, 196, 238, 0.42);
+      --divider-color: rgba(226, 210, 255, 0.10);
+      --surface-recessed: rgba(24, 15, 48, 0.64);
+      --track-subtle: rgba(226, 210, 255, 0.14);
+      --page-bg: #08031A;
+      --body-copy: rgba(232, 224, 252, 0.86);
+      --primary-color: rgb(184, 125, 255);
+      --accent-color: rgb(224, 108, 232);
+      --cool-color: rgb(99, 164, 255);
+      --amber-color: #F7A96B;
+      --green-color: #46E0BE;
+      --teal-color: #5CD4F0;
+      --slider-grad-1: linear-gradient(90deg, #9558F5, #D7B4FF);
+      --slider-grad-2: linear-gradient(90deg, #E06CE8, #F7B6FF);
+    }
 
-      --app-header-background-color: transparent;
-      --app-header-backdrop-filter: none;
-      --sidebar-background-color: transparent;
-      --sidebar-backdrop-filter: none;
-      --sidebar-border-color: rgba(25, 36, 76, 0.10);
+    [data-palette="amethyst"][data-mode="light"] {
+      --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-amethyst-light-background.jpg');
+      --ha-card-glass-tint: rgba(255, 253, 255, 0.68);
+      --ha-card-backdrop-filter: blur(24px) saturate(1.25);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(240, 230, 255, 0.55) inset;
+      --bevel-glass-card-depth-shadow: 0 12px 32px rgba(42, 18, 92, 0.10), 0 2px 8px rgba(42, 18, 92, 0.06);
+      --ha-card-border: 1px solid rgba(255, 255, 255, 0.76);
+      --app-header-background-color: rgba(244, 240, 252, 0.44);
+      --app-header-backdrop-filter: blur(18px) saturate(1.25);
+      --sidebar-background-color: rgba(244, 240, 252, 0.50);
+      --sidebar-backdrop-filter: blur(24px) saturate(1.30);
+      --sidebar-border-color: rgba(48, 24, 96, 0.10);
+      --sidebar-selected-bg: rgba(110, 60, 230, 0.14);
+      --primary-text-color: rgba(24, 14, 48, 0.94);
+      --secondary-text-color: rgba(42, 28, 76, 0.68);
+      --disabled-text-color: rgba(42, 28, 76, 0.42);
+      --divider-color: rgba(48, 24, 96, 0.09);
+      --surface-recessed: rgba(255, 253, 255, 0.76);
+      --track-subtle: rgba(48, 24, 96, 0.11);
+      --page-bg: #DFD6F0;
+      --body-copy: rgba(34, 22, 62, 0.76);
+      --primary-color: rgb(110, 60, 230);
+      --accent-color: rgb(184, 62, 196);
+      --cool-color: rgb(54, 108, 224);
+      --amber-color: #DC842E;
+      --green-color: #1C9E88;
+      --teal-color: #269CC4;
+      --slider-grad-1: linear-gradient(90deg, #6E3CE6, #A98AF2);
+      --slider-grad-2: linear-gradient(90deg, #B83EC4, #E392EC);
+    }
 
-      --primary-text-color: rgba(16, 20, 42, 0.94);
-      --secondary-text-color: rgba(16, 20, 42, 0.64);
-      --disabled-text-color: rgba(16, 20, 42, 0.42);
-      --divider-color: rgba(25, 36, 76, 0.09);
-      --surface-recessed: rgba(255, 255, 255, 0.88);
-      --track-subtle: rgba(25, 36, 76, 0.09);
-      --page-bg: #DCE0EE;
-      --body-copy: rgba(16, 20, 42, 0.74);
+    /* 3. Bevel Glass Canyon (Sunset Coral & Nordic Mist — Image 2) */
+    [data-palette="canyon"][data-mode="dark"] {
+      --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-canyon-dark-background.jpg');
+      --ha-card-glass-tint: rgba(38, 32, 36, 0.74);
+      --ha-card-backdrop-filter: blur(28px) saturate(1.15);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(255, 238, 230, 0.14), 3px 3px 0.5px -3.5px rgba(255, 226, 212, 0.26) inset, -2px -2px 0.5px -2px rgba(210, 216, 240, 0.15) inset;
+      --bevel-glass-card-depth-shadow: 0 14px 38px rgba(6, 4, 10, 0.48), 0 2px 10px rgba(6, 4, 10, 0.30);
+      --ha-card-border: 1px solid rgba(255, 236, 228, 0.14);
+      --app-header-background-color: rgba(20, 17, 22, 0.50);
+      --app-header-backdrop-filter: blur(20px) saturate(1.18);
+      --sidebar-background-color: rgba(20, 17, 22, 0.54);
+      --sidebar-backdrop-filter: blur(26px) saturate(1.18);
+      --sidebar-border-color: rgba(255, 236, 228, 0.11);
+      --sidebar-selected-bg: rgba(255, 107, 74, 0.20);
+      --primary-text-color: rgba(250, 245, 246, 0.98);
+      --secondary-text-color: rgba(202, 192, 200, 0.86);
+      --disabled-text-color: rgba(206, 196, 204, 0.42);
+      --divider-color: rgba(255, 236, 228, 0.09);
+      --surface-recessed: rgba(26, 22, 28, 0.66);
+      --track-subtle: rgba(255, 238, 230, 0.14);
+      --page-bg: #0B090F;
+      --body-copy: rgba(238, 230, 234, 0.86);
+      --primary-color: rgb(255, 107, 74);
+      --accent-color: rgb(126, 164, 214);
+      --cool-color: rgb(126, 164, 214);
+      --amber-color: #F7B458;
+      --green-color: #42CFAF;
+      --teal-color: #6AC6DE;
+      --slider-grad-1: linear-gradient(90deg, #FF6B4A, #FFA692);
+      --slider-grad-2: linear-gradient(90deg, #F7B458, #FFE2B4);
+    }
 
-      --primary-color: rgb(214, 40, 108);
-      --accent-violet: #684CD6;
-      --accent-cobalt: #2B54B8;
-      --amber-color: #D87C34;
-      --green-color: #1D9E88;
-      --teal-color: #2698BE;
-      --red-color: #D6304E;
+    [data-palette="canyon"][data-mode="light"] {
+      --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-canyon-background.jpg');
+      --ha-card-glass-tint: rgba(255, 252, 252, 0.70);
+      --ha-card-backdrop-filter: blur(26px) saturate(1.22);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.94), 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(255, 238, 232, 0.55) inset;
+      --bevel-glass-card-depth-shadow: 0 12px 32px rgba(32, 20, 28, 0.11), 0 2px 8px rgba(32, 20, 28, 0.06);
+      --ha-card-border: 1px solid rgba(255, 255, 255, 0.74);
+      --app-header-background-color: rgba(250, 246, 248, 0.48);
+      --app-header-backdrop-filter: blur(18px) saturate(1.22);
+      --sidebar-background-color: rgba(250, 246, 248, 0.54);
+      --sidebar-backdrop-filter: blur(24px) saturate(1.25);
+      --sidebar-border-color: rgba(30, 24, 38, 0.10);
+      --sidebar-selected-bg: rgba(229, 78, 50, 0.14);
+      --primary-text-color: rgba(22, 20, 32, 0.94);
+      --secondary-text-color: rgba(46, 40, 56, 0.68);
+      --disabled-text-color: rgba(46, 40, 56, 0.42);
+      --divider-color: rgba(30, 24, 38, 0.09);
+      --surface-recessed: rgba(255, 252, 252, 0.78);
+      --track-subtle: rgba(30, 24, 38, 0.11);
+      --page-bg: #DFD8E0;
+      --body-copy: rgba(36, 30, 44, 0.76);
+      --primary-color: rgb(229, 78, 50);
+      --accent-color: rgb(90, 100, 142);
+      --cool-color: rgb(68, 114, 178);
+      --amber-color: #E08624;
+      --green-color: #1E9B84;
+      --teal-color: #2E96B8;
+      --slider-grad-1: linear-gradient(90deg, #E54E32, #F49684);
+      --slider-grad-2: linear-gradient(90deg, #E08624, #F7C980);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -153,6 +219,7 @@
       padding: 18px;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
+      transition: background 240ms ease, color 180ms ease;
     }
 
     .preview-bar {
@@ -166,12 +233,7 @@
       flex-wrap: wrap;
     }
 
-    .controls-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .controls-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .switcher {
       display: inline-flex;
@@ -192,13 +254,19 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 150ms ease;
     }
 
     .sw-btn.active {
-      background: rgba(238, 54, 125, 0.28);
+      background: var(--sidebar-selected-bg);
       color: var(--primary-text-color);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
     .ha-frame {
       width: 100%;
@@ -207,7 +275,7 @@
       border-radius: 26px;
       overflow: hidden;
       border: var(--ha-card-border);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
       display: flex;
       background: var(--lovelace-background);
       position: relative;
@@ -236,31 +304,9 @@
       box-shadow: inset -1px 0 0 var(--sidebar-border-color);
     }
 
-    .ha-logo {
-      padding: 6px 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      color: var(--secondary-text-color);
-    }
-
-    .nav-item.active {
-      background: rgba(238, 54, 125, 0.20);
-      color: var(--primary-text-color);
-      font-weight: 500;
-    }
-
+    .ha-logo { padding: 6px 12px 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; color: var(--secondary-text-color); }
+    .nav-item.active { background: var(--sidebar-selected-bg); color: var(--primary-text-color); font-weight: 500; }
     .sidebar-spacer { flex: 1; }
 
     .ha-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -281,7 +327,6 @@
     .ha-tab-icon { height: 100%; display: grid; place-items: center; padding: 0 6px; border-bottom: 2px solid transparent; }
     .ha-tab-icon.active { color: var(--primary-text-color); border-bottom-color: var(--primary-color); }
 
-    /* Shared HA Card Glass Component (1:1 with Bevel Glass.yaml) */
     .ha-card {
       position: relative;
       isolation: isolate;
@@ -305,22 +350,9 @@
       -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
     }
 
-    /* VIEW 1: Native HA Dashboard (matching user's real screenshot!) */
-    .native-view {
-      padding: 18px 22px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .native-view { padding: 18px 22px 26px; display: flex; flex-direction: column; gap: 14px; }
     .hero-welcome { text-align: center; font-size: 22px; font-weight: 600; margin-top: 2px; }
-
-    .badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
+    .badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
     .ha-badge {
       position: relative;
@@ -334,7 +366,6 @@
       font-size: 12px;
       box-shadow: var(--bevel-glass-card-depth-shadow);
     }
-
     .ha-badge::before {
       content: '';
       position: absolute;
@@ -348,12 +379,10 @@
     }
 
     .clock-card { text-align: center; font-size: 28px; font-weight: 600; padding: 10px; letter-spacing: 0.02em; }
-
     .weather-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .weather-hours { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; text-align: center; font-size: 12px; }
     .weather-hours .hr { color: var(--secondary-text-color); font-size: 11px; margin-bottom: 4px; }
     .weather-hours .ic { font-size: 17px; margin: 4px 0; }
-
     .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 12px; padding: 14px; }
     .stats-3 .lbl { font-size: 12px; color: var(--secondary-text-color); margin-bottom: 8px; }
     .stats-3 .val { font-size: 15px; font-weight: 600; margin-top: 4px; }
@@ -361,59 +390,27 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stack { display: flex; flex-direction: column; gap: 12px; }
-
     .sec-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px; padding-left: 4px; }
     .sub-title { font-size: 12px; color: var(--secondary-text-color); padding-left: 6px; margin-top: 2px; }
 
-    .tile-card { padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+    .tile-card { padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; }
     .tile-row { display: flex; align-items: center; gap: 11px; }
-    .tile-circle {
-      width: 36px; height: 36px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 16px;
-      background: var(--track-subtle); color: var(--secondary-text-color);
-      flex-shrink: 0;
-    }
-    .tile-circle.teal { background: rgba(62, 209, 184, 0.20); color: var(--green-color); }
-    .tile-circle.rose { background: rgba(238, 54, 125, 0.24); color: var(--primary-color); }
-    .tile-circle.amber { background: rgba(245, 155, 92, 0.22); color: var(--amber-color); }
+    .tile-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; }
+    .tile-circle.teal { background: color-mix(in srgb, var(--green-color) 20%, transparent); color: var(--green-color); }
+    .tile-circle.primary { background: color-mix(in srgb, var(--primary-color) 24%, transparent); color: var(--primary-color); }
+    .tile-circle.amber { background: color-mix(in srgb, var(--amber-color) 22%, transparent); color: var(--amber-color); }
     .tile-name { font-size: 13.5px; font-weight: 600; }
     .tile-sub { font-size: 12px; color: var(--secondary-text-color); }
 
-    .ha-slider-pill {
-      height: 30px;
-      border-radius: 12px;
-      background: var(--track-subtle);
-      position: relative;
-      overflow: hidden;
-    }
-    .ha-slider-fill {
-      position: absolute; inset: 0 auto 0 0;
-      border-radius: 12px;
-    }
+    .ha-slider-pill { height: 30px; border-radius: 12px; background: var(--track-subtle); position: relative; overflow: hidden; }
+    .ha-slider-fill { position: absolute; inset: 0 auto 0 0; border-radius: 12px; }
 
-    .entity-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 0; font-size: 13px;
-      border-bottom: 0.5px solid var(--divider-color);
-    }
+    .entity-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 13px; border-bottom: 0.5px solid var(--divider-color); }
     .entity-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-    /* VIEW 2: Bevel Example Dashboard */
-    .bevel-view {
-      display: none;
-      padding: 22px 26px;
-      grid-template-columns: 1fr 1.08fr;
-      gap: 24px;
-      align-items: start;
-    }
-
+    .bevel-view { display: none; padding: 22px 26px; grid-template-columns: 1fr 1.08fr; gap: 24px; align-items: start; }
     .rings-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .ring-wrap {
-      position: relative; width: 108px; height: 108px; border-radius: 50%; margin: 0 auto 6px;
-      background: var(--surface-recessed); backdrop-filter: var(--ha-card-backdrop-filter);
-      border: var(--ha-card-border); box-shadow: var(--ha-card-glass-inset-shadow);
-      display: grid; place-items: center;
-    }
+    .ring-wrap { position: relative; width: 108px; height: 108px; border-radius: 50%; margin: 0 auto 6px; background: var(--surface-recessed); backdrop-filter: var(--ha-card-backdrop-filter); border: var(--ha-card-border); box-shadow: var(--ha-card-glass-inset-shadow); display: grid; place-items: center; }
     .ring-wrap svg { width: 92px; height: 92px; transform: rotate(-90deg); }
     .ring-track { fill: none; stroke: var(--track-subtle); stroke-width: 7.5; }
     .ring-arc { fill: none; stroke-width: 7.5; stroke-linecap: round; }
@@ -429,21 +426,24 @@
     }
   </style>
 </head>
-<body data-theme="dark">
+<body data-palette="rose" data-mode="dark">
   <div class="preview-bar">
     <div style="font-size:13.5px; color:var(--secondary-text-color);">
-      <strong style="color:var(--primary-text-color);">Bevel Glass</strong> · Přesný náhled nativních HA karet i Bevel rozložení
+      <strong style="color:var(--primary-text-color);">Bevel Glass</strong> · 3 automatická témata (Auto Light / Dark)
     </div>
     <div class="controls-group">
       <div class="switcher">
-        <button class="sw-btn active" onclick="setLayout('native', this)">Tvůj HA dashboard</button>
-        <button class="sw-btn" onclick="setLayout('bevel', this)">Bevel layout</button>
+        <button class="sw-btn active" onclick="setPalette('rose', this)"><span class="dot" style="background:#EE367D"></span>Bevel Glass</button>
+        <button class="sw-btn" onclick="setPalette('amethyst', this)"><span class="dot" style="background:#B87DFF"></span>Amethyst</button>
+        <button class="sw-btn" onclick="setPalette('canyon', this)"><span class="dot" style="background:#FF6B4A"></span>Canyon</button>
       </div>
       <div class="switcher">
-        <button class="sw-btn active" onclick="setTheme('dark', this)">Dark (Full)</button>
-        <button class="sw-btn" onclick="setTheme('dark-lite', this)">Dark Lite</button>
-        <button class="sw-btn" onclick="setTheme('light', this)">Light (Full)</button>
-        <button class="sw-btn" onclick="setTheme('light-lite', this)">Light Lite</button>
+        <button class="sw-btn active" id="btnDark" onclick="setMode('dark', this)">🌙 Dark</button>
+        <button class="sw-btn" id="btnLight" onclick="setMode('light', this)">☀ Light</button>
+      </div>
+      <div class="switcher">
+        <button class="sw-btn active" onclick="setLayout('native', this)">Tvůj HA</button>
+        <button class="sw-btn" onclick="setLayout('bevel', this)">Bevel</button>
       </div>
     </div>
   </div>
@@ -478,23 +478,23 @@
         </div>
       </header>
 
-      <!-- VIEW 1: Real Native HA Dashboard matching user's screenshot -->
+      <!-- VIEW 1: Native HA Dashboard -->
       <div class="native-view" id="viewNative">
         <h1 class="hero-welcome">Vítejte, Dominik!</h1>
 
         <div class="badges-row">
           <span class="ha-badge">🖥 Aktuální</span>
           <span class="ha-badge"><span style="color:var(--green-color)">●</span> OK</span>
-          <span class="ha-badge">🌡 48,7 °C</span>
+          <span class="ha-badge">🌡 49,2 °C</span>
           <span class="ha-badge">☀ Světelnost <strong>0 lx</strong></span>
-          <span class="ha-badge">🌡 Teplota <strong>20,2 °C</strong></span>
-          <span class="ha-badge">💧 Vlhkost <strong>57 %</strong></span>
+          <span class="ha-badge">🌡 Teplota <strong>20,1 °C</strong></span>
+          <span class="ha-badge">💧 Vlhkost <strong>58 %</strong></span>
           <span class="ha-badge">🖥 Počítač</span>
           <span class="ha-badge">⌂ Prostor</span>
           <span class="ha-badge">🛏 Spaní</span>
         </div>
 
-        <div class="ha-card clock-card">20:09</div>
+        <div class="ha-card clock-card">17:53</div>
 
         <div class="ha-card">
           <div class="weather-top">
@@ -506,7 +506,7 @@
               </div>
             </div>
             <div style="text-align:right;">
-              <div style="font-size:20px; font-weight:600;">4,4 °C</div>
+              <div style="font-size:20px; font-weight:600;">4,5 °C</div>
               <div style="font-size:12px; color:var(--secondary-text-color);">💧 93 %</div>
             </div>
           </div>
@@ -525,9 +525,9 @@
         </div>
 
         <div class="ha-card stats-3">
-          <div><div class="lbl">Pravděpodobnost srážek</div><div>🌧</div><div class="val">95 %</div></div>
-          <div><div class="lbl">Zdánlivá teplota</div><div>🌡</div><div class="val">0,0 °C</div></div>
-          <div><div class="lbl">Pravděpodobnost bouřek</div><div>🌩</div><div class="val">10 %</div></div>
+          <div><div class="lbl">Pravděpodobnost srážek</div><div>🌧</div><div class="val">84 %</div></div>
+          <div><div class="lbl">Zdánlivá teplota</div><div>🌡</div><div class="val">0,3 °C</div></div>
+          <div><div class="lbl">Pravděpodobnost bouřek</div><div>🌩</div><div class="val">7 %</div></div>
         </div>
 
         <div class="grid-2">
@@ -546,7 +546,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Světla -->
           <div class="stack">
             <div class="sec-title">💡 Světla</div>
             <div class="sub-title">· Pokoj</div>
@@ -570,11 +569,11 @@
             <div class="grid-2">
               <div class="ha-card tile-card">
                 <div class="tile-row">
-                  <div class="tile-circle rose">💡</div>
+                  <div class="tile-circle primary">💡</div>
                   <div><div class="tile-name">LED Pásek</div><div class="tile-sub">27 %</div></div>
                 </div>
                 <div class="ha-slider-pill">
-                  <div class="ha-slider-fill" style="width:27%; background:linear-gradient(90deg, #EE367D, #F687B2);"></div>
+                  <div class="ha-slider-fill" style="width:27%; background:var(--slider-grad-1);"></div>
                 </div>
               </div>
               <div class="ha-card tile-card">
@@ -583,81 +582,62 @@
                   <div><div class="tile-name">Stůl</div><div class="tile-sub">55 %</div></div>
                 </div>
                 <div class="ha-slider-pill">
-                  <div class="ha-slider-fill" style="width:55%; background:linear-gradient(90deg, #F59B5C, #FFE1C2);"></div>
+                  <div class="ha-slider-fill" style="width:55%; background:var(--slider-grad-2);"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Automatizace + Status aktivity -->
           <div class="stack">
             <div class="sec-title">⚙ Automatizace</div>
             <div class="grid-3">
               <div class="ha-card tile-card">
-                <div class="tile-row">
-                  <div class="tile-circle teal">🖥</div>
-                  <div><div class="tile-name">Počítač</div><div class="tile-sub">Zapnuto</div></div>
-                </div>
+                <div class="tile-row"><div class="tile-circle teal">🖥</div><div><div class="tile-name">Počítač</div><div class="tile-sub">Zapnuto</div></div></div>
               </div>
               <div class="ha-card tile-card">
-                <div class="tile-row">
-                  <div class="tile-circle teal">⌂</div>
-                  <div><div class="tile-name">Prostor</div><div class="tile-sub">Zapnuto</div></div>
-                </div>
+                <div class="tile-row"><div class="tile-circle teal">⌂</div><div><div class="tile-name">Prostor</div><div class="tile-sub">Zapnuto</div></div></div>
               </div>
               <div class="ha-card tile-card">
-                <div class="tile-row">
-                  <div class="tile-circle teal">🛏</div>
-                  <div><div class="tile-name">Spánek</div><div class="tile-sub">Zapnuto</div></div>
-                </div>
+                <div class="tile-row"><div class="tile-circle teal">🛏</div><div><div class="tile-name">Spánek</div><div class="tile-sub">Zapnuto</div></div></div>
               </div>
             </div>
 
             <div class="ha-card">
               <div style="font-size:15px; font-weight:600; margin-bottom:8px;">Status aktivity:</div>
-              <div class="entity-row">
-                <span><span style="color:var(--green-color)">⌂</span> &nbsp;Celý pokoj</span>
-                <span style="color:var(--secondary-text-color)">Detekováno</span>
-              </div>
-              <div class="entity-row">
-                <span><span style="color:var(--green-color)">🖥</span> &nbsp;Počítač <span style="font-size:11px;color:var(--disabled-text-color)">· Před 5 minutami</span></span>
-                <span style="color:var(--secondary-text-color)">Detekováno</span>
-              </div>
-              <div class="entity-row">
-                <span><span>🛏</span> &nbsp;Postel <span style="font-size:11px;color:var(--disabled-text-color)">· Před 37 minutami</span></span>
-                <span style="color:var(--secondary-text-color)">Nedetekováno</span>
-              </div>
+              <div class="entity-row"><span><span style="color:var(--green-color)">⌂</span> &nbsp;Celý pokoj</span><span style="color:var(--secondary-text-color)">Detekováno</span></div>
+              <div class="entity-row"><span><span style="color:var(--green-color)">🖥</span> &nbsp;Počítač <span style="font-size:11px;color:var(--disabled-text-color)">· Před 14 minutami</span></span><span style="color:var(--secondary-text-color)">Detekováno</span></div>
+              <div class="entity-row"><span><span>🛏</span> &nbsp;Postel <span style="font-size:11px;color:var(--disabled-text-color)">· Před 57 minutami</span></span><span style="color:var(--secondary-text-color)">Nedetekováno</span></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- VIEW 2: Optional Bevel Layout -->
+      <!-- VIEW 2: Bevel Layout -->
       <div class="bevel-view" id="viewBevel">
         <div class="stack">
           <div style="padding:4px;">
-            <div style="font-size:12px; color:var(--secondary-text-color);">Dnes · 10. pro</div>
+            <div style="font-size:12px; color:var(--secondary-text-color);">Dnes · 11. pro</div>
             <h1 style="font-size:26px; font-weight:600; margin:6px 0;">Dobrý večer, Dominiku!</h1>
-            <div style="font-size:13px; color:var(--secondary-text-color);">Domov · 🌨 4,4 °C</div>
+            <div style="font-size:13px; color:var(--secondary-text-color);">Domov · 🌨 4,5 °C</div>
           </div>
           <div class="rings-row">
             <div style="text-align:center;">
               <div class="ring-wrap">
-                <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="41"/><circle class="ring-arc" cx="50" cy="50" r="41" stroke="#EE367D" stroke-dasharray="257.6" stroke-dashoffset="141.7"/></svg>
+                <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="41"/><circle class="ring-arc" cx="50" cy="50" r="41" stroke="var(--primary-color)" stroke-dasharray="257.6" stroke-dashoffset="141.7"/></svg>
                 <div class="ring-val">45%</div>
               </div>
               <div style="font-size:12px; color:var(--secondary-text-color);">Zátěž</div>
             </div>
             <div style="text-align:center;">
               <div class="ring-wrap">
-                <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="41"/><circle class="ring-arc" cx="50" cy="50" r="41" stroke="#8A6CF5" stroke-dasharray="257.6" stroke-dashoffset="154.5"/></svg>
+                <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="41"/><circle class="ring-arc" cx="50" cy="50" r="41" stroke="var(--accent-color)" stroke-dasharray="257.6" stroke-dashoffset="154.5"/></svg>
                 <div class="ring-val">40%</div>
               </div>
               <div style="font-size:12px; color:var(--secondary-text-color);">Baterie</div>
             </div>
             <div style="text-align:center;">
               <div class="ring-wrap">
-                <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="41"/><circle class="ring-arc" cx="50" cy="50" r="41" stroke="#3E74E6" stroke-dasharray="257.6" stroke-dashoffset="95.3"/></svg>
+                <svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="41"/><circle class="ring-arc" cx="50" cy="50" r="41" stroke="var(--cool-color)" stroke-dasharray="257.6" stroke-dashoffset="95.3"/></svg>
                 <div class="ring-val">63%</div>
               </div>
               <div style="font-size:12px; color:var(--secondary-text-color);">Komfort</div>
@@ -665,7 +645,7 @@
           </div>
           <div class="ha-card">
             <div style="font-weight:600; margin-bottom:6px;"><span style="color:var(--primary-color)">●</span> Vysoká vlhkost venku (93 %)</div>
-            <div style="font-size:13px; color:var(--body-copy); line-height:1.5;">Venkovní teplota klesla na 4,4 °C při dešti se sněhem. Doporučeno krátké nárazové větrání.</div>
+            <div style="font-size:13px; color:var(--body-copy); line-height:1.5;">Venkovní teplota klesla na 4,5 °C při dešti se sněhem. Doporučeno krátké nárazové větrání.</div>
           </div>
         </div>
         <div class="stack">
@@ -675,12 +655,12 @@
             <div style="display:flex; gap:28px;">
               <div><div style="font-size:22px; font-weight:600; color:var(--primary-color);">4.9 kW</div><div style="font-size:11.5px; color:var(--secondary-text-color);">Maximum</div></div>
               <div><div style="font-size:22px; font-weight:600; color:var(--teal-color);">0.3 kW</div><div style="font-size:11.5px; color:var(--secondary-text-color);">Minimum</div></div>
-              <div><div style="font-size:22px; font-weight:600; color:var(--accent-violet);">1.6 kW</div><div style="font-size:11.5px; color:var(--secondary-text-color);">Průměr</div></div>
+              <div><div style="font-size:22px; font-weight:600; color:var(--accent-color);">1.6 kW</div><div style="font-size:11.5px; color:var(--secondary-text-color);">Průměr</div></div>
             </div>
           </div>
           <div class="grid-2">
-            <div class="ha-card tile-card"><div class="tile-row"><div class="tile-circle rose">💡</div><div><div class="tile-name">LED Pásek</div><div class="tile-sub">27 %</div></div></div></div>
-            <div class="ha-card tile-card"><div class="tile-row"><div class="tile-circle teal">🌡</div><div><div class="tile-name">Teplota</div><div class="tile-sub">20,2 °C · Normální</div></div></div></div>
+            <div class="ha-card tile-card"><div class="tile-row"><div class="tile-circle primary">💡</div><div><div class="tile-name">LED Pásek</div><div class="tile-sub">27 %</div></div></div></div>
+            <div class="ha-card tile-card"><div class="tile-row"><div class="tile-circle teal">🌡</div><div><div class="tile-name">Teplota</div><div class="tile-sub">20,1 °C · Normální</div></div></div></div>
           </div>
         </div>
       </div>
@@ -688,8 +668,21 @@
   </div>
 
   <script>
-    function setTheme(name, btn) {
-      document.body.setAttribute('data-theme', name);
+    function setPalette(name, btn) {
+      document.body.setAttribute('data-palette', name);
+      btn.parentElement.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // For Canyon, default nicely to Light so user immediately sees their sunlit canyon image,
+      // while still letting them toggle Dark/Light freely!
+      if (name === 'canyon') {
+        setMode('light', document.getElementById('btnLight'));
+      } else {
+        setMode('dark', document.getElementById('btnDark'));
+      }
+    }
+
+    function setMode(mode, btn) {
+      document.body.setAttribute('data-mode', mode);
       btn.parentElement.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }

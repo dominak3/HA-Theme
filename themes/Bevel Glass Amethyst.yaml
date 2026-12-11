@@ -1,0 +1,896 @@
+# Bevel Glass Amethyst — Ultraviolet Canyon (Auto Light/Dark)
+# ver. 2.0.0 - (2026-12-11)
+
+Bevel Glass Amethyst:
+  card-mod-theme: 'Bevel Glass Amethyst'
+  uix-theme: 'Bevel Glass Amethyst'
+
+  # =========================
+  # SHARED TYPOGRAPHY & SHAPE
+  # =========================
+  primary-font-family: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Rounded", "Inter", "Segoe UI", Roboto, sans-serif'
+  ha-font-family-body: 'var(--primary-font-family)'
+  ha-font-family-heading: 'var(--primary-font-family)'
+  ha-font-family-code: '"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+  ha-font-family-longform: 'var(--primary-font-family)'
+  ha-card-header-font-family: 'var(--primary-font-family)'
+  mdc-typography-font-family: 'var(--primary-font-family)'
+  mdc-typography-button-font-family: 'var(--primary-font-family)'
+  mdc-typography-body1-font-family: 'var(--primary-font-family)'
+  md-list-item-label-text-font: 'var(--primary-font-family)'
+  paper-font-common-base_-_font-family: 'var(--primary-font-family)'
+  paper-font-common-code_-_font-family: 'var(--ha-font-family-code)'
+  paper-font-body1_-_font-family: 'var(--primary-font-family)'
+  paper-font-subhead_-_font-family: 'var(--primary-font-family)'
+  paper-font-headline_-_font-family: 'var(--primary-font-family)'
+  paper-font-caption_-_font-family: 'var(--primary-font-family)'
+  paper-font-title_-_font-family: 'var(--primary-font-family)'
+
+  ha-font-weight-normal: '400'
+  ha-font-weight-medium: '500'
+  ha-font-weight-bold: '700'
+  ha-font-weight-body: '400'
+  ha-font-weight-heading: '600'
+  ha-font-weight-action: '500'
+  mdc-typography-button-font-weight: '500'
+  title-font-weight: '600'
+  mcg-title-font-weight: '500'
+  mush-title-font-weight: '600'
+  mush-title-font-size: 'var(--ha-font-size-2xl)'
+
+  ha-font-size-xs: '10px'
+  ha-font-size-s: '12px'
+  ha-font-size-m: '14px'
+  ha-font-size-l: '16px'
+  ha-font-size-xl: '20px'
+  ha-font-size-2xl: '25px'
+  ha-font-size-3xl: '29px'
+  ha-font-size-4xl: '33px'
+  ha-font-size-5xl: '42px'
+  title-font-size: '20px'
+  ha-card-header-font-size: '17px'
+  ha-heading-card-title-font-size: 'var(--ha-font-size-l)'
+  ha-heading-card-title-font-weight: '600'
+  ha-font-smoothing: 'antialiased'
+
+  ha-card-border-radius: '22px'
+  ha-dialog-border-radius: '26px'
+  border-radius: '22px'
+  ha-view-sections-column-gap: '16px'
+  ha-view-sections-column-min-width: '320px'
+  ha-border-radius-square: '0px'
+  ha-border-radius-sm: '8px'
+  ha-border-radius-md: '14px'
+  ha-border-radius-lg: '20px'
+  ha-border-radius-xl: '22px'
+  ha-border-radius-2xl: '28px'
+  ha-border-radius-3xl: '32px'
+  ha-border-radius-4xl: '40px'
+  ha-border-radius-5xl: '44px'
+  ha-border-radius-6xl: '48px'
+  ha-border-radius-pill: '9999px'
+  ha-border-radius-circle: '50%'
+  ha-switch-size: '24px'
+  ha-switch-thumb-size: '18px'
+  ha-switch-width: '48px'
+  control-switch-border-radius: '9999px'
+  paper-slider-height: '5px'
+
+  # =========================
+  # SHARED ENGINE HOOKS (UIX & card-mod)
+  # =========================
+  card-mod-card: |
+    /* Keep fixed-position menus in the viewport coordinate system. */
+    ha-card {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      position: relative;
+      isolation: isolate;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 180ms ease;
+    }
+
+    /* Keep one crisp reflection on the blur layer, with depth on the card. */
+    :where(:host(:not(mushroom-template-card):not(navbar-card):not(.type-custom-navbar-card))) ha-card {
+      --ha-card-box-shadow: var(--bevel-glass-card-depth-shadow);
+    }
+
+    /* Low specificity lets per-card artwork override the glass layer. */
+    :where(:host(:not(mushroom-template-card):not(room-summary-card))) ha-card::before {
+      content: var(--bevel-glass-card-layer-content, '');
+      position: absolute;
+      inset: 0;
+      background: var(--ha-card-glass-tint);
+      box-shadow: var(--ha-card-glass-inset-shadow);
+      backdrop-filter: var(--ha-card-backdrop-filter);
+      -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Containers and text-only cards leave their content's surface intact. */
+    :host(hui-heading-card) ha-card,
+    :host(.text-only) ha-card,
+    ha-card.text-only,
+    :host(.bevel-transparent) ha-card,
+    ha-card.bevel-transparent,
+    :host(mushroom-title-card) ha-card,
+    :host(mushroom-chips-card) ha-card {
+      --ha-card-background: transparent;
+      --ha-card-backdrop-filter: none;
+      --ha-card-box-shadow: none;
+      --bevel-glass-card-layer-content: none;
+      background: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+    :host(hui-heading-card) ha-card::before,
+    :host(.text-only) ha-card::before,
+    ha-card.text-only::before,
+    :host(.bevel-transparent) ha-card::before,
+    ha-card.bevel-transparent::before,
+    :host(mushroom-title-card) ha-card::before,
+    :host(mushroom-chips-card) ha-card::before {
+      content: none !important;
+    }
+
+    /* Opt-in floating Liquid Glass pill style (card_mod: class: bevel-pill). */
+    ha-card.bevel-pill {
+      border-radius: 9999px !important;
+    }
+    ha-card.bevel-pill::before {
+      background: var(--bevel-glass-pill-surface);
+      backdrop-filter: blur(28px) saturate(1.55);
+      -webkit-backdrop-filter: blur(28px) saturate(1.55);
+    }
+
+    /* Bubble Card owns its rounded surface. Its blur layer cannot trap fixed menus. */
+    :host(bubble-card) ha-card,
+    :host(.type-custom-bubble-card) ha-card,
+    ha-card:has(.bubble-container) {
+      background: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-radius: 0 !important;
+    }
+    :host(bubble-card) ha-card::before,
+    :host(.type-custom-bubble-card) ha-card::before,
+    ha-card:has(.bubble-container)::before {
+      content: none !important;
+    }
+    :where(:host(bubble-card), :host(.type-custom-bubble-card)) ha-card,
+    ha-card:where(:has(.bubble-container)) {
+      box-shadow: none;
+      border: none;
+    }
+    .bubble-container {
+      background: transparent !important;
+      box-shadow: var(--bubble-box-shadow);
+    }
+    .bubble-background {
+      background: transparent !important;
+      transition: none;
+    }
+    .bubble-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: var(--ha-card-glass-tint);
+      box-shadow: var(--ha-card-glass-inset-shadow);
+      backdrop-filter: var(--ha-card-backdrop-filter);
+      -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+    }
+
+    /* Transparent Hue surfaces need the theme's matching foreground. */
+    :host(hue-like-light-card) ha-card,
+    :host(.type-custom-hue-like-light-card) ha-card {
+      --hue-text-color: var(--primary-text-color);
+      background: transparent !important;
+      color: var(--primary-text-color) !important;
+    }
+
+    /* Navbar Card uses its official surface variables without double-tinting. */
+    :host(navbar-card),
+    :host(.type-custom-navbar-card) {
+      --card-background-color: transparent;
+      --ha-card-background: transparent;
+      --material-shadow-elevation-2dp: var(--ha-card-box-shadow);
+    }
+    .navbar ha-card,
+    :host(navbar-card) ha-card,
+    :host(.type-custom-navbar-card) ha-card {
+      --bevel-glass-card-layer-content: none;
+      box-shadow: var(--navbar-box-shadow-desktop, var(--ha-card-box-shadow));
+      background: var(--navbar-background-color, transparent);
+      backdrop-filter: var(--navbar-backdrop-filter);
+      -webkit-backdrop-filter: var(--navbar-backdrop-filter);
+      border: var(--ha-card-border);
+    }
+    :host(navbar-card) .popup-item .button {
+      backdrop-filter: var(--navbar-backdrop-filter);
+      -webkit-backdrop-filter: var(--navbar-backdrop-filter);
+      border: var(--ha-card-border);
+    }
+
+    :host(:where(slider-button-card, .type-custom-slider-button-card)) {
+      --btn-bg-color-off: var(--bevel-glass-slider-button-off);
+      --btn-bg-color-on: var(--bevel-glass-slider-button-on);
+      --slider-track-color: var(--bevel-glass-slider-track);
+    }
+
+    /* Room Summary already paints its own corner reflections. */
+    :where(:host(room-summary-card)) ha-card {
+      --ha-card-box-shadow: var(--bevel-glass-card-depth-shadow);
+    }
+
+    /* Leave both pseudo-elements available for Mushroom template artwork. */
+    :host(mushroom-template-card) ha-card {
+      background: var(--ha-card-glass-tint) !important;
+      backdrop-filter: var(--ha-card-backdrop-filter);
+      -webkit-backdrop-filter: var(--ha-card-backdrop-filter);
+    }
+
+    /* Honor stack-in-card transparent child cards cleanly. */
+    ha-card[style*="background: transparent"] {
+      --ha-card-backdrop-filter: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+    }
+    ha-card[style*="background: transparent"]::before {
+      content: none !important;
+    }
+
+    .mdc-data-table {
+      background: none !important;
+    }
+    .mdc-data-table__header-cell {
+      background: var(--bevel-glass-control-surface);
+    }
+
+  card-mod-badge: |
+    ha-badge,
+    .badge {
+      --ha-card-box-shadow: var(--bevel-glass-badge-shadow);
+    }
+
+  card-mod-sidebar: |
+    :host {
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+    }
+    :host::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--sidebar-background-color);
+      backdrop-filter: var(--sidebar-backdrop-filter, none);
+      -webkit-backdrop-filter: var(--sidebar-backdrop-filter, none);
+      box-shadow: inset -1px 0 0 var(--sidebar-border-color);
+    }
+    .menu {
+      background: transparent;
+    }
+
+  card-mod-drawer: |
+    .sidebar-shell,
+    .mdc-drawer {
+      background: var(--lovelace-background, var(--background-image));
+      border-inline-end: 0.5px solid var(--sidebar-border-color);
+    }
+    .mdc-drawer__content {
+      background: transparent;
+    }
+    wa-drawer::part(dialog) {
+      background: var(--lovelace-background, var(--background-image));
+      border-inline-end: 0.5px solid var(--sidebar-border-color);
+    }
+    :host {
+      --mdc-drawer-scrim-color: var(--mdc-dialog-scrim-color);
+    }
+
+  modes:
+    light:
+      # =========================
+      # HEADER (Top Bar)
+      # =========================
+      app-header-backdrop-filter: 'blur(18px) saturate(1.25)'
+      app-header-background-color: 'rgba(244, 240, 252, 0.44)'
+      app-header-text-color: 'rgba(24, 14, 48, 0.94)'
+      app-header-edit-background-color: 'var(--app-header-background-color)'
+      app-header-edit-text-color: 'rgba(24, 14, 48, 0.94)'
+      app-header-selection-bar-color: 'rgb(110, 60, 230)'
+      app-theme-color: 'rgb(236, 230, 248)'
+
+      # =========================
+      # SIDEBAR / DRAWER
+      # =========================
+      sidebar-background-color: 'rgba(244, 240, 252, 0.50)'
+      sidebar-backdrop-filter: 'blur(24px) saturate(1.30)'
+      sidebar-border-color: 'rgba(48, 24, 96, 0.10)'
+      sidebar-icon-color: 'rgba(28, 16, 56, 0.56)'
+      sidebar-text-color: 'rgba(28, 16, 56, 0.82)'
+      sidebar-selected-background-color: 'rgba(110, 60, 230, 0.14)'
+      sidebar-selected-icon-color: 'rgb(110, 60, 230)'
+      sidebar-selected-text-color: 'rgba(24, 14, 48, 0.94)'
+
+      # =========================
+      # DIALOGS & POPUPS
+      # =========================
+      ha-dialog-surface-backdrop-filter: 'var(--bevel-glass-popup-backdrop-filter) blur(calc(0 * var(--ha-space-1)))'
+      ha-dialog-surface-background: 'color-mix(in srgb, var(--bevel-glass-popup-surface), var(--ha-color-neutral-50) 0%)'
+      dialog-box-shadow: '0 24px 64px rgba(32, 16, 72, 0.18), 0 4px 18px rgba(32, 16, 72, 0.09)'
+      paper-dialog-background-color: 'rgb(248, 245, 255)'
+      mdc-dialog-scrim-color: 'var(--bevel-glass-popup-scrim)'
+      ha-dialog-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-surface-background: 'var(--ha-dialog-surface-background)'
+      ha-bottom-sheet-surface-backdrop-filter: 'var(--ha-dialog-surface-backdrop-filter)'
+      ha-bottom-sheet-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-scrim-color: 'var(--mdc-dialog-scrim-color)'
+      bevel-glass-popup-surface: 'rgba(248, 245, 255, 0.84)'
+      bevel-glass-popup-backdrop-filter: 'blur(22px) saturate(1.25)'
+      bevel-glass-popup-scrim: 'rgba(24, 12, 54, 0.34)'
+
+      # =========================
+      # GLASS SURFACES & BACKGROUND
+      # =========================
+      background-image: "center / cover no-repeat fixed url('data:image/webp;base64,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')"
+      lovelace-background: 'var(--background-image)'
+      primary-background-color: 'rgb(236, 230, 248)'
+      secondary-background-color: 'rgba(244, 240, 252, 0.85)'
+      clear-background-color: 'rgba(236, 230, 248, 0.85)'
+      card-background-color: 'var(--bevel-glass-menu-surface)'
+      ha-card-background: 'var(--ha-card-glass-tint)'
+      ha-card-glass-tint: 'rgba(255, 253, 255, 0.68)'
+      ha-card-backdrop-filter: 'blur(24px) saturate(1.25) contrast(var(--bevel-glass-contrast, 1))'
+      ha-card-glass-inset-shadow: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.92), 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(240, 230, 255, 0.55) inset'
+      ha-card-border-color: 'rgba(255, 255, 255, 0.76)'
+      ha-card-border-width: '1px'
+      ha-card-border-style: 'solid'
+      ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
+      bevel-glass-card-depth-shadow: '0 12px 32px rgba(42, 18, 92, 0.10), 0 2px 8px rgba(42, 18, 92, 0.06)'
+      ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
+      bevel-glass-menu-surface: 'rgb(248, 245, 255)'
+      bevel-glass-control-surface: 'rgba(48, 24, 96, 0.06)'
+      bevel-glass-pill-surface: 'rgba(255, 253, 255, 0.76)'
+      bevel-glass-badge-shadow: 'var(--ha-card-glass-inset-shadow), 0 3px 10px rgba(32, 16, 72, 0.10)'
+      bevel-glass-contrast: '1'
+
+      # =========================
+      # THIRD-PARTY CARD CONTRACTS
+      # =========================
+      bubble-border-radius: '22px'
+      bubble-main-background-color: 'transparent'
+      bubble-secondary-background-color: 'rgba(48, 24, 96, 0.06)'
+      bubble-accent-color: 'rgb(110, 60, 230)'
+      bubble-icon-border-radius: '14px'
+      bubble-icon-background-color: 'rgba(48, 24, 96, 0.10)'
+      bubble-sub-button-border-radius: '12px'
+      bubble-sub-button-background-color: 'rgba(48, 24, 96, 0.06)'
+      bubble-box-shadow: 'var(--bevel-glass-card-depth-shadow)'
+      bubble-border: 'var(--ha-card-border)'
+      bubble-pop-up-border-radius: '28px'
+      bubble-pop-up-main-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-pop-up-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-backdrop-background-color: 'rgba(24, 12, 54, 0.34)'
+      bubble-select-list-border-radius: '16px'
+      bubble-select-list-background-color: 'var(--bevel-glass-menu-surface)'
+      bubble-select-list-item-accent-color: 'rgba(110, 60, 230, 0.16)'
+      bubble-horizontal-buttons-stack-border-radius: '22px'
+      bubble-horizontal-buttons-stack-background-color: 'transparent'
+
+      navbar-background-color: 'transparent'
+      navbar-primary-color: 'rgb(110, 60, 230)'
+      navbar-border-radius: '22px'
+      navbar-box-shadow: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-desktop: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-mobile-floating: 'var(--ha-card-box-shadow)'
+      navbar-backdrop-filter: 'blur(24px) saturate(1.35)'
+
+      simple-swipe-card-pagination-background: 'transparent'
+      simple-swipe-card-pagination-dot-inactive-color: 'rgba(42, 28, 76, 0.40)'
+      simple-swipe-card-pagination-dot-active-color: 'rgb(110, 60, 230)'
+      simple-swipe-card-pagination-dot-active-box-shadow: '0 0 12px rgba(110, 60, 230, 0.36)'
+      btn-bg-color-off: 'rgba(48, 24, 96, 0.06)'
+      btn-bg-color-on: 'rgba(110, 60, 230, 0.20)'
+      slider-track-color: 'rgba(48, 24, 96, 0.13)'
+      bevel-glass-slider-button-off: 'var(--btn-bg-color-off)'
+      bevel-glass-slider-button-on: 'var(--btn-bg-color-on)'
+      bevel-glass-slider-track: 'var(--slider-track-color)'
+
+      # =========================
+      # HA 2026.8+ PRIMARY SCALE & SEMANTIC TOKENS
+      # =========================
+      ha-color-primary-05: '#140833'
+      ha-color-primary-10: '#250F5E'
+      ha-color-primary-20: '#3D1996'
+      ha-color-primary-30: '#5525C7'
+      ha-color-primary-40: '#6330DA'
+      ha-color-primary-50: '#6E3CE6'
+      ha-color-primary-60: '#8B62EC'
+      ha-color-primary-70: '#A98AF2'
+      ha-color-primary-80: '#C8B4F7'
+      ha-color-primary-90: '#E5DCFB'
+      ha-color-primary-95: '#F3EEFD'
+      color-primary-05: '#140833'
+      color-primary-10: '#250F5E'
+      color-primary-20: '#3D1996'
+      color-primary-30: '#5525C7'
+      color-primary-40: '#6330DA'
+      color-primary-50: '#6E3CE6'
+      color-primary-60: '#8B62EC'
+      color-primary-70: '#A98AF2'
+      color-primary-80: '#C8B4F7'
+      color-primary-90: '#E5DCFB'
+      color-primary-95: '#F3EEFD'
+      ha-color-surface-default: '#F8F5FF'
+      ha-color-surface-lower: '#EAE3F8'
+      ha-color-surface-raised: '#FFFFFF'
+      ha-color-text-primary: 'rgba(24, 14, 48, 0.94)'
+      ha-color-text-secondary: 'rgba(42, 28, 76, 0.68)'
+      ha-color-text-disabled: 'rgba(42, 28, 76, 0.40)'
+      ha-color-border-neutral-quiet: 'rgba(48, 24, 96, 0.07)'
+      ha-color-border-neutral-normal: 'rgba(48, 24, 96, 0.12)'
+      ha-color-border-neutral-loud: 'rgba(48, 24, 96, 0.22)'
+
+      # =========================
+      # PALETTE, TEXT & ENTITY STATES
+      # =========================
+      primary-text-color: 'rgba(24, 14, 48, 0.94)'
+      secondary-text-color: 'rgba(42, 28, 76, 0.68)'
+      text-primary-color: 'rgb(255, 255, 255)'
+      disabled-text-color: 'rgba(42, 28, 76, 0.40)'
+      text-light-primary-color: 'rgb(255, 255, 255)'
+      ha-card-header-color: 'rgba(24, 14, 48, 0.94)'
+      paper-item-icon-color: 'rgba(28, 16, 56, 0.74)'
+      state-inactive-color: 'rgba(42, 28, 76, 0.45)'
+      state-icon-color: 'rgba(28, 16, 56, 0.74)'
+      state-icon-active-color: 'rgb(110, 60, 230)'
+      state-active-color: 'rgb(110, 60, 230)'
+      state-on-color: 'rgb(28, 158, 136)'
+      state-off-color: 'rgb(212, 54, 94)'
+
+      state-light-active-color: 'rgb(220, 132, 46)'
+      state-switch-active-color: 'rgb(110, 60, 230)'
+      state-input_boolean-active-color: 'rgb(184, 62, 196)'
+      state-automation-active-color: 'rgb(184, 62, 196)'
+      state-climate-auto-color: 'rgb(28, 158, 136)'
+      state-climate-heat-color: 'rgb(212, 54, 94)'
+      state-climate-cool-color: 'rgb(54, 108, 224)'
+      state-climate-dry-color: 'rgb(220, 132, 46)'
+      state-fan-active-color: 'rgb(54, 108, 224)'
+      state-lock-locked-color: 'rgb(28, 158, 136)'
+      state-lock-unlocked-color: 'rgb(220, 132, 46)'
+      state-lock-jammed-color: 'rgb(212, 54, 94)'
+      state-person-home-color: 'rgb(28, 158, 136)'
+      state-person-not_home-color: '#726A8C'
+      state-cover-active-color: 'rgb(184, 62, 196)'
+      state-media_player-active-color: 'rgb(110, 60, 230)'
+      state-binary_sensor-active-color: 'rgb(220, 132, 46)'
+      state-binary_sensor-alerting-color: 'rgb(212, 54, 94)'
+      state-alarm_control_panel-armed_away-color: 'rgb(212, 54, 94)'
+      state-alarm_control_panel-disarmed-color: 'rgb(28, 158, 136)'
+
+      primary-color: 'rgb(110, 60, 230)'
+      dark-primary-color: 'rgb(85, 37, 199)'
+      light-primary-color: 'rgb(169, 138, 242)'
+      accent-color: 'rgb(184, 62, 196)'
+      rgb-primary-color: '110, 60, 230'
+      rgb-accent-color: '184, 62, 196'
+      amber-color: '#DC842E'
+      orange-color: '#DA6A38'
+      yellow-color: '#D69C24'
+      lime-color: '#62A838'
+      green-color: 'rgb(28, 158, 136)'
+      light-green-color: '#62A838'
+      teal-color: 'rgb(28, 158, 136)'
+      cyan-color: '#269CC4'
+      blue-color: 'rgb(54, 108, 224)'
+      indigo-color: '#5838D8'
+      purple-color: '#B83EC4'
+      pink-color: '#C8469C'
+      red-color: 'rgb(212, 54, 94)'
+      grey-color: '#726A8C'
+      light-grey-color: '#726A8C'
+      mush-rgb-grey: '114, 106, 140'
+      divider-color: 'rgba(48, 24, 96, 0.09)'
+      scrollbar-thumb-color: 'rgba(48, 24, 96, 0.20)'
+      disabled-color: 'rgb(156, 148, 182)'
+      info-color: 'rgb(54, 108, 224)'
+      success-color: 'rgb(28, 158, 136)'
+      warning-color: 'rgb(220, 132, 46)'
+      error-color: 'rgb(212, 54, 94)'
+
+      label-badge-background-color: 'rgba(255, 253, 255, 0.84)'
+      label-badge-text-color: 'rgba(24, 14, 48, 0.94)'
+      label-badge-red: 'rgb(212, 54, 94)'
+      label-badge-blue: 'rgb(54, 108, 224)'
+      label-badge-green: 'rgb(28, 158, 136)'
+      label-badge-yellow: 'rgb(220, 132, 46)'
+      label-badge-grey: '#726A8C'
+      ha-chip-text-color: 'rgba(24, 14, 48, 0.94)'
+
+      # Energy & Graphs
+      energy-grid-consumption-color: '#5838D8'
+      energy-grid-return-color: 'rgb(28, 158, 136)'
+      energy-solar-color: 'rgb(110, 60, 230)'
+      energy-non-fossil-color: '#B83EC4'
+      energy-battery-out-color: '#269CC4'
+      energy-battery-in-color: '#DC842E'
+      energy-gas-color: 'rgb(212, 54, 94)'
+      energy-water-color: 'rgb(54, 108, 224)'
+      graph-color-1: 'rgb(110, 60, 230)'
+      graph-color-2: 'rgb(184, 62, 196)'
+      graph-color-3: 'rgb(54, 108, 224)'
+      graph-color-4: 'rgb(28, 158, 136)'
+      graph-color-5: '#DC842E'
+      graph-color-6: '#B83EC4'
+
+      # =========================
+      # FORMS, SWITCHES, SLIDERS & MENUS
+      # =========================
+      ha-color-form-background: 'rgba(48, 24, 96, 0.05)'
+      ha-color-form-background-hover: 'rgba(48, 24, 96, 0.09)'
+      ha-color-form-background-disabled: 'rgba(48, 24, 96, 0.03)'
+      mdc-text-field-fill-color: 'rgba(48, 24, 96, 0.05)'
+      mdc-select-fill-color: 'rgba(48, 24, 96, 0.05)'
+      ha-switch-background-color: 'rgba(48, 24, 96, 0.16)'
+      ha-switch-background-color-hover: 'rgba(48, 24, 96, 0.24)'
+      ha-switch-thumb-background-color: 'rgb(255, 255, 255)'
+      ha-switch-thumb-background-color-hover: 'rgb(255, 255, 255)'
+      ha-switch-checked-background-color: 'rgba(110, 60, 230, 0.32)'
+      ha-switch-checked-background-color-hover: 'rgba(110, 60, 230, 0.44)'
+      ha-switch-checked-thumb-background-color: 'rgb(110, 60, 230)'
+      ha-switch-checked-thumb-background-color-hover: 'rgb(169, 138, 242)'
+      control-button-icon-color: 'rgba(24, 14, 48, 0.94)'
+      control-button-background-color: 'rgb(110, 60, 230)'
+      control-button-background-opacity: '0.16'
+
+      paper-slider-knob-color: 'rgb(110, 60, 230)'
+      paper-slider-knob-start-color: 'rgb(110, 60, 230)'
+      paper-slider-pin-color: 'rgb(110, 60, 230)'
+      paper-slider-active-color: 'rgb(110, 60, 230)'
+      paper-slider-secondary-color: 'rgb(184, 62, 196)'
+      switch-checked-button-color: 'rgb(255, 255, 255)'
+      switch-checked-track-color: 'rgb(110, 60, 230)'
+      switch-unchecked-button-color: 'rgb(255, 255, 255)'
+      switch-unchecked-track-color: 'rgba(48, 24, 96, 0.16)'
+      paper-toggle-button-checked-button-color: 'rgb(255, 255, 255)'
+      paper-toggle-button-checked-bar-color: 'rgb(110, 60, 230)'
+      paper-toggle-button-unchecked-button-color: 'rgb(255, 255, 255)'
+      paper-toggle-button-unchecked-bar-color: 'rgba(48, 24, 96, 0.16)'
+      mdc-checkbox-unchecked-color: 'rgba(42, 28, 76, 0.68)'
+      mdc-radio-unchecked-color: 'rgba(42, 28, 76, 0.68)'
+      mdc-ripple-hover-opacity: '0.1'
+
+      input-background-color: 'rgba(48, 24, 96, 0.05)'
+      input-background-token-color-disabled: 'rgba(48, 24, 96, 0.03)'
+      input-fill-color: 'rgba(48, 24, 96, 0.05)'
+      input-ink-color: 'rgba(24, 14, 48, 0.94)'
+      input-label-ink-color: 'rgba(42, 28, 76, 0.68)'
+      input-disabled-fill-color: 'rgba(48, 24, 96, 0.03)'
+      input-disabled-ink-color: 'rgba(42, 28, 76, 0.40)'
+      input-disabled-label-ink-color: 'rgba(42, 28, 76, 0.40)'
+      input-idle-line-color: 'transparent'
+      input-dropdown-icon-color: 'rgba(42, 28, 76, 0.68)'
+      input-hover-line-color: 'rgb(110, 60, 230)'
+      mdc-select-idle-line-color: 'transparent'
+      mdc-text-field-idle-line-color: 'transparent'
+      mdc-theme-surface: 'var(--bevel-glass-menu-surface)'
+      md-menu-container-color: 'var(--bevel-glass-menu-surface)'
+      wa-color-surface-raised: 'var(--bevel-glass-menu-surface)'
+
+      code-editor-background-color: 'rgb(236, 230, 248)'
+      codemirror-meta: 'rgba(24, 14, 48, 0.94)'
+      codemirror-property: 'rgb(54, 108, 224)'
+      codemirror-atom: 'rgb(184, 62, 196)'
+      codemirror-string: 'rgb(28, 158, 136)'
+      codemirror-keyword: 'rgb(110, 60, 230)'
+      codemirror-number: '#DC842E'
+
+    dark:
+      # =========================
+      # HEADER (Top Bar)
+      # =========================
+      app-header-backdrop-filter: 'blur(22px) saturate(1.22)'
+      app-header-background-color: 'rgba(16, 10, 34, 0.48)'
+      app-header-text-color: 'rgba(246, 242, 255, 0.98)'
+      app-header-edit-background-color: 'var(--app-header-background-color)'
+      app-header-edit-text-color: 'rgba(246, 242, 255, 0.98)'
+      app-header-selection-bar-color: 'rgb(184, 125, 255)'
+      app-theme-color: 'rgb(15, 7, 40)'
+
+      # =========================
+      # SIDEBAR / DRAWER
+      # =========================
+      sidebar-background-color: 'rgba(16, 10, 34, 0.54)'
+      sidebar-backdrop-filter: 'blur(26px) saturate(1.22)'
+      sidebar-border-color: 'rgba(226, 210, 255, 0.12)'
+      sidebar-icon-color: 'rgba(218, 206, 248, 0.60)'
+      sidebar-text-color: 'rgba(232, 224, 252, 0.82)'
+      sidebar-selected-background-color: 'rgba(184, 125, 255, 0.20)'
+      sidebar-selected-icon-color: 'rgb(206, 166, 255)'
+      sidebar-selected-text-color: 'rgba(246, 242, 255, 0.98)'
+
+      # =========================
+      # DIALOGS & POPUPS
+      # =========================
+      ha-dialog-surface-backdrop-filter: 'var(--bevel-glass-popup-backdrop-filter) blur(calc(0 * var(--ha-space-1)))'
+      ha-dialog-surface-background: 'color-mix(in srgb, var(--bevel-glass-popup-surface), var(--ha-color-neutral-50) 0%)'
+      dialog-box-shadow: '0 24px 64px rgba(8, 2, 24, 0.66), 0 4px 18px rgba(8, 2, 24, 0.38)'
+      paper-dialog-background-color: 'rgb(22, 14, 46)'
+      mdc-dialog-scrim-color: 'var(--bevel-glass-popup-scrim)'
+      ha-dialog-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-surface-background: 'var(--ha-dialog-surface-background)'
+      ha-bottom-sheet-surface-backdrop-filter: 'var(--ha-dialog-surface-backdrop-filter)'
+      ha-bottom-sheet-scrim-backdrop-filter: 'none'
+      ha-bottom-sheet-scrim-color: 'var(--mdc-dialog-scrim-color)'
+      bevel-glass-popup-surface: 'rgba(28, 18, 52, 0.80)'
+      bevel-glass-popup-backdrop-filter: 'blur(26px) saturate(1.20)'
+      bevel-glass-popup-scrim: 'rgba(8, 2, 24, 0.58)'
+
+      # =========================
+      # GLASS SURFACES & BACKGROUND
+      # =========================
+      background-image: "center / cover no-repeat fixed url('data:image/webp;base64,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')"
+      lovelace-background: 'var(--background-image)'
+      primary-background-color: 'rgb(15, 7, 40)'
+      secondary-background-color: 'rgba(24, 14, 54, 0.76)'
+      clear-background-color: 'rgba(15, 7, 40, 0.80)'
+      card-background-color: 'var(--bevel-glass-menu-surface)'
+      ha-card-background: 'var(--ha-card-glass-tint)'
+      ha-card-glass-tint: 'rgba(34, 24, 56, 0.70)'
+      ha-card-backdrop-filter: 'blur(28px) saturate(1.18) contrast(var(--bevel-glass-contrast, 1))'
+      ha-card-glass-inset-shadow: 'inset 0 1px 0 0 rgba(235, 220, 255, 0.18), 3px 3px 0.5px -3.5px rgba(230, 210, 255, 0.30) inset, -2px -2px 0.5px -2px rgba(188, 164, 255, 0.18) inset, 0 0 10px 1px rgba(210, 186, 255, 0.05) inset'
+      ha-card-border-color: 'rgba(226, 210, 255, 0.16)'
+      ha-card-border-width: '1px'
+      ha-card-border-style: 'solid'
+      ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
+      bevel-glass-card-depth-shadow: '0 14px 38px rgba(8, 2, 24, 0.50), 0 2px 10px rgba(8, 2, 24, 0.32)'
+      ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
+      bevel-glass-menu-surface: 'rgb(22, 14, 46)'
+      bevel-glass-control-surface: 'rgba(16, 10, 36, 0.50)'
+      bevel-glass-pill-surface: 'rgba(38, 26, 66, 0.66)'
+      bevel-glass-badge-shadow: 'var(--ha-card-glass-inset-shadow), 0 3px 10px rgba(8, 2, 24, 0.32)'
+      bevel-glass-contrast: '1'
+
+      # =========================
+      # THIRD-PARTY CARD CONTRACTS
+      # =========================
+      bubble-border-radius: '22px'
+      bubble-main-background-color: 'transparent'
+      bubble-secondary-background-color: 'rgba(226, 210, 255, 0.09)'
+      bubble-accent-color: 'rgb(184, 125, 255)'
+      bubble-icon-border-radius: '14px'
+      bubble-icon-background-color: 'rgba(226, 210, 255, 0.13)'
+      bubble-sub-button-border-radius: '12px'
+      bubble-sub-button-background-color: 'rgba(226, 210, 255, 0.09)'
+      bubble-box-shadow: 'var(--bevel-glass-card-depth-shadow)'
+      bubble-border: 'var(--ha-card-border)'
+      bubble-pop-up-border-radius: '28px'
+      bubble-pop-up-main-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-pop-up-background-color: 'var(--bevel-glass-popup-surface)'
+      bubble-backdrop-background-color: 'rgba(8, 2, 24, 0.58)'
+      bubble-select-list-border-radius: '16px'
+      bubble-select-list-background-color: 'var(--bevel-glass-menu-surface)'
+      bubble-select-list-item-accent-color: 'rgba(184, 125, 255, 0.20)'
+      bubble-horizontal-buttons-stack-border-radius: '22px'
+      bubble-horizontal-buttons-stack-background-color: 'transparent'
+
+      navbar-background-color: 'transparent'
+      navbar-primary-color: 'rgb(184, 125, 255)'
+      navbar-border-radius: '22px'
+      navbar-box-shadow: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-desktop: 'var(--ha-card-box-shadow)'
+      navbar-box-shadow-mobile-floating: 'var(--ha-card-box-shadow)'
+      navbar-backdrop-filter: 'blur(24px) saturate(1.35)'
+
+      simple-swipe-card-pagination-background: 'transparent'
+      simple-swipe-card-pagination-dot-inactive-color: 'rgba(206, 196, 238, 0.38)'
+      simple-swipe-card-pagination-dot-active-color: 'rgb(184, 125, 255)'
+      simple-swipe-card-pagination-dot-active-box-shadow: '0 0 12px rgba(184, 125, 255, 0.44)'
+      btn-bg-color-off: 'rgba(226, 210, 255, 0.09)'
+      btn-bg-color-on: 'rgba(184, 125, 255, 0.26)'
+      slider-track-color: 'rgba(226, 210, 255, 0.16)'
+      bevel-glass-slider-button-off: 'var(--btn-bg-color-off)'
+      bevel-glass-slider-button-on: 'var(--btn-bg-color-on)'
+      bevel-glass-slider-track: 'var(--slider-track-color)'
+
+      # =========================
+      # HA 2026.8+ PRIMARY SCALE & SEMANTIC TOKENS
+      # =========================
+      ha-color-primary-05: '#1B0B36'
+      ha-color-primary-10: '#311461'
+      ha-color-primary-20: '#51249E'
+      ha-color-primary-30: '#7239D4'
+      ha-color-primary-40: '#9558F5'
+      ha-color-primary-50: '#B87DFF'
+      ha-color-primary-60: '#C898FF'
+      ha-color-primary-70: '#D7B4FF'
+      ha-color-primary-80: '#E5CEFF'
+      ha-color-primary-90: '#F2E6FF'
+      ha-color-primary-95: '#F9F3FF'
+      color-primary-05: '#1B0B36'
+      color-primary-10: '#311461'
+      color-primary-20: '#51249E'
+      color-primary-30: '#7239D4'
+      color-primary-40: '#9558F5'
+      color-primary-50: '#B87DFF'
+      color-primary-60: '#C898FF'
+      color-primary-70: '#D7B4FF'
+      color-primary-80: '#E5CEFF'
+      color-primary-90: '#F2E6FF'
+      color-primary-95: '#F9F3FF'
+      ha-color-surface-default: '#1B1236'
+      ha-color-surface-lower: '#0F0728'
+      ha-color-surface-raised: '#291D4D'
+      ha-color-text-primary: 'rgba(246, 242, 255, 0.98)'
+      ha-color-text-secondary: 'rgba(196, 186, 228, 0.86)'
+      ha-color-text-disabled: 'rgba(206, 196, 238, 0.38)'
+      ha-color-border-neutral-quiet: 'rgba(226, 210, 255, 0.08)'
+      ha-color-border-neutral-normal: 'rgba(226, 210, 255, 0.16)'
+      ha-color-border-neutral-loud: 'rgba(226, 210, 255, 0.26)'
+
+      # =========================
+      # PALETTE, TEXT & ENTITY STATES
+      # =========================
+      primary-text-color: 'rgba(246, 242, 255, 0.98)'
+      secondary-text-color: 'rgba(196, 186, 228, 0.86)'
+      text-primary-color: 'rgb(246, 242, 255)'
+      disabled-text-color: 'rgba(206, 196, 238, 0.38)'
+      text-light-primary-color: 'rgb(246, 242, 255)'
+      ha-card-header-color: 'rgba(246, 242, 255, 0.98)'
+      paper-item-icon-color: 'rgba(222, 212, 248, 0.90)'
+      state-inactive-color: 'rgba(164, 152, 202, 0.72)'
+      state-icon-color: 'rgba(222, 212, 248, 0.90)'
+      state-icon-active-color: 'rgb(184, 125, 255)'
+      state-active-color: 'rgb(184, 125, 255)'
+      state-on-color: 'rgb(70, 224, 190)'
+      state-off-color: 'rgb(242, 90, 124)'
+
+      state-light-active-color: 'rgb(247, 169, 107)'
+      state-switch-active-color: 'rgb(184, 125, 255)'
+      state-input_boolean-active-color: 'rgb(224, 108, 232)'
+      state-automation-active-color: 'rgb(224, 108, 232)'
+      state-climate-auto-color: 'rgb(70, 224, 190)'
+      state-climate-heat-color: 'rgb(242, 90, 124)'
+      state-climate-cool-color: 'rgb(99, 164, 255)'
+      state-climate-dry-color: 'rgb(247, 169, 107)'
+      state-fan-active-color: 'rgb(99, 164, 255)'
+      state-lock-locked-color: 'rgb(70, 224, 190)'
+      state-lock-unlocked-color: 'rgb(247, 169, 107)'
+      state-lock-jammed-color: 'rgb(242, 90, 124)'
+      state-person-home-color: 'rgb(70, 224, 190)'
+      state-person-not_home-color: '#8B7FA8'
+      state-cover-active-color: 'rgb(224, 108, 232)'
+      state-media_player-active-color: 'rgb(184, 125, 255)'
+      state-binary_sensor-active-color: 'rgb(247, 169, 107)'
+      state-binary_sensor-alerting-color: 'rgb(242, 90, 124)'
+      state-alarm_control_panel-armed_away-color: 'rgb(242, 90, 124)'
+      state-alarm_control_panel-disarmed-color: 'rgb(70, 224, 190)'
+
+      primary-color: 'rgb(184, 125, 255)'
+      dark-primary-color: 'rgb(138, 76, 232)'
+      light-primary-color: 'rgb(215, 180, 255)'
+      accent-color: 'rgb(224, 108, 232)'
+      rgb-primary-color: '184, 125, 255'
+      rgb-accent-color: '224, 108, 232'
+      amber-color: '#F7A96B'
+      orange-color: '#F48A5E'
+      yellow-color: '#F7C96B'
+      lime-color: '#9CE068'
+      green-color: 'rgb(70, 224, 190)'
+      light-green-color: '#9CE068'
+      teal-color: 'rgb(70, 224, 190)'
+      cyan-color: '#5CD4F0'
+      blue-color: 'rgb(99, 164, 255)'
+      indigo-color: '#7D6BFF'
+      purple-color: '#B87DFF'
+      pink-color: '#E06CE8'
+      red-color: 'rgb(242, 90, 124)'
+      grey-color: '#8B7FA8'
+      light-grey-color: '#8B7FA8'
+      mush-rgb-grey: '139, 127, 168'
+      divider-color: 'rgba(226, 210, 255, 0.10)'
+      scrollbar-thumb-color: 'rgba(226, 210, 255, 0.20)'
+      disabled-color: 'rgb(106, 94, 146)'
+      info-color: 'rgb(99, 164, 255)'
+      success-color: 'rgb(70, 224, 190)'
+      warning-color: 'rgb(247, 169, 107)'
+      error-color: 'rgb(242, 90, 124)'
+
+      label-badge-background-color: 'rgba(34, 24, 58, 0.84)'
+      label-badge-text-color: 'rgba(246, 242, 255, 0.98)'
+      label-badge-red: 'rgb(242, 90, 124)'
+      label-badge-blue: 'rgb(99, 164, 255)'
+      label-badge-green: 'rgb(70, 224, 190)'
+      label-badge-yellow: 'rgb(247, 169, 107)'
+      label-badge-grey: '#8B7FA8'
+      ha-chip-text-color: 'rgba(246, 242, 255, 0.98)'
+
+      # Energy & Graphs
+      energy-grid-consumption-color: '#7D6BFF'
+      energy-grid-return-color: 'rgb(70, 224, 190)'
+      energy-solar-color: 'rgb(184, 125, 255)'
+      energy-non-fossil-color: '#B87DFF'
+      energy-battery-out-color: '#5CD4F0'
+      energy-battery-in-color: '#F7A96B'
+      energy-gas-color: 'rgb(242, 90, 124)'
+      energy-water-color: 'rgb(99, 164, 255)'
+      graph-color-1: 'rgb(184, 125, 255)'
+      graph-color-2: 'rgb(224, 108, 232)'
+      graph-color-3: 'rgb(99, 164, 255)'
+      graph-color-4: 'rgb(70, 224, 190)'
+      graph-color-5: '#F7A96B'
+      graph-color-6: '#B87DFF'
+
+      # =========================
+      # FORMS, SWITCHES, SLIDERS & MENUS
+      # =========================
+      ha-color-form-background: 'rgba(32, 22, 58, 0.62)'
+      ha-color-form-background-hover: 'rgba(44, 30, 76, 0.74)'
+      ha-color-form-background-disabled: 'rgba(32, 22, 58, 0.32)'
+      mdc-text-field-fill-color: 'rgba(32, 22, 58, 0.62)'
+      mdc-select-fill-color: 'rgba(32, 22, 58, 0.62)'
+      ha-switch-background-color: 'rgba(226, 210, 255, 0.16)'
+      ha-switch-background-color-hover: 'rgba(226, 210, 255, 0.24)'
+      ha-switch-thumb-background-color: 'rgba(246, 242, 255, 0.84)'
+      ha-switch-thumb-background-color-hover: 'rgba(246, 242, 255, 0.96)'
+      ha-switch-checked-background-color: 'rgba(184, 125, 255, 0.36)'
+      ha-switch-checked-background-color-hover: 'rgba(184, 125, 255, 0.48)'
+      ha-switch-checked-thumb-background-color: 'rgb(184, 125, 255)'
+      ha-switch-checked-thumb-background-color-hover: 'rgb(215, 180, 255)'
+      control-button-icon-color: 'rgba(246, 242, 255, 0.98)'
+      control-button-background-color: 'rgb(184, 125, 255)'
+      control-button-background-opacity: '0.26'
+
+      paper-slider-knob-color: 'rgb(246, 242, 255)'
+      paper-slider-knob-start-color: 'rgb(246, 242, 255)'
+      paper-slider-pin-color: 'rgb(184, 125, 255)'
+      paper-slider-active-color: 'rgb(184, 125, 255)'
+      paper-slider-secondary-color: 'rgb(224, 108, 232)'
+      switch-checked-button-color: 'rgb(255, 255, 255)'
+      switch-checked-track-color: 'rgb(184, 125, 255)'
+      switch-unchecked-button-color: 'rgba(246, 242, 255, 0.84)'
+      switch-unchecked-track-color: 'rgba(226, 210, 255, 0.16)'
+      paper-toggle-button-checked-button-color: 'rgb(255, 255, 255)'
+      paper-toggle-button-checked-bar-color: 'rgb(184, 125, 255)'
+      paper-toggle-button-unchecked-button-color: 'rgba(246, 242, 255, 0.84)'
+      paper-toggle-button-unchecked-bar-color: 'rgba(226, 210, 255, 0.16)'
+      mdc-checkbox-unchecked-color: 'rgba(196, 186, 228, 0.86)'
+      mdc-radio-unchecked-color: 'rgba(196, 186, 228, 0.86)'
+      mdc-ripple-hover-opacity: '0.1'
+
+      input-background-color: 'rgba(226, 210, 255, 0.07)'
+      input-background-token-color-disabled: 'rgba(32, 22, 58, 0.32)'
+      input-fill-color: 'rgba(226, 210, 255, 0.07)'
+      input-ink-color: 'rgba(246, 242, 255, 0.98)'
+      input-label-ink-color: 'rgba(196, 186, 228, 0.86)'
+      input-disabled-fill-color: 'rgba(32, 22, 58, 0.32)'
+      input-disabled-ink-color: 'rgba(206, 196, 238, 0.38)'
+      input-disabled-label-ink-color: 'rgba(206, 196, 238, 0.38)'
+      input-idle-line-color: 'transparent'
+      input-dropdown-icon-color: 'rgba(196, 186, 228, 0.86)'
+      input-hover-line-color: 'rgb(184, 125, 255)'
+      mdc-select-idle-line-color: 'transparent'
+      mdc-text-field-idle-line-color: 'transparent'
+      mdc-theme-surface: 'var(--bevel-glass-menu-surface)'
+      md-menu-container-color: 'var(--bevel-glass-menu-surface)'
+      wa-color-surface-raised: 'var(--bevel-glass-menu-surface)'
+
+      code-editor-background-color: 'rgb(15, 7, 40)'
+      codemirror-meta: 'rgba(246, 242, 255, 0.98)'
+      codemirror-property: 'rgb(99, 164, 255)'
+      codemirror-atom: 'rgb(224, 108, 232)'
+      codemirror-string: 'rgb(70, 224, 190)'
+      codemirror-keyword: 'rgb(184, 125, 255)'
+      codemirror-number: '#F7A96B'

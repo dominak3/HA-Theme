@@ -8,7 +8,8 @@
 # Jak použít:
 #   1. Vytvoř nový dashboard (typ: Sekce / Sections) a přepni na "Raw configuration editor"
 #   2. Vlož obsah níže a nahraď ukázkové entity (sensor.*, light.*, weather.*) svými.
-#   3. Vyber v profilu téma "Bevel Glass" (Auto), "Bevel Glass Dark" nebo "Bevel Glass Lite".
+#   3. Vyber v profilu jedno ze 3 automatických témat:
+#      "Bevel Glass", "Bevel Glass Amethyst" nebo "Bevel Glass Canyon".
 #
 # Poznámka:
 #   Základní rozložení funguje s nativními kartami Home Assistant (Sections,
@@ -22,7 +23,7 @@ views:
     path: overview
     type: sections
     max_columns: 2
-    theme: Bevel Glass Dark
+    theme: Bevel Glass
     sections:
       # ------------------------------------------------------------------------
       # LEVÝ SLOUPEC: Pozdrav, 3 kruhové ukazatele a karty s přehledy / alerty

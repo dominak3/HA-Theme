@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Bevel Glass theme YAML, engine references, compatibility contracts and embedded CSS."""
+"""Validate automatic Light/Dark Bevel Glass themes, contracts and embedded CSS."""
 
 from __future__ import annotations
 
@@ -18,29 +18,42 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_DIR = ROOT / "themes"
 MODE_NAMES = {"light", "dark"}
-EXPECTED_VERSION = "1.0.0"
-EXPECTED_RELEASE_DATE = "2026-12-10"
+EXPECTED_VERSION = "2.0.0"
+EXPECTED_RELEASE_DATE = "2026-12-11"
 
-REQUIRED_COMPATIBILITY_KEYS = {
+REQUIRED_TOP_LEVEL_KEYS = {
+    "card-mod-theme",
+    "uix-theme",
+    "card-mod-card",
+    "card-mod-badge",
+    "card-mod-sidebar",
+    "card-mod-drawer",
+}
+
+REQUIRED_MODE_KEYS = {
+    "background-image",
+    "lovelace-background",
+    "app-theme-color",
+    "app-header-background-color",
+    "sidebar-background-color",
+    "sidebar-backdrop-filter",
+    "sidebar-border-color",
+    "ha-card-background",
+    "ha-card-glass-tint",
+    "ha-card-backdrop-filter",
+    "ha-card-glass-inset-shadow",
+    "bevel-glass-badge-shadow",
+    "ha-dialog-surface-backdrop-filter",
+    "ha-dialog-surface-background",
+    "ha-dialog-scrim-backdrop-filter",
+    "mdc-theme-surface",
+    "md-menu-container-color",
+    "wa-color-surface-raised",
     "bubble-main-background-color",
     "bubble-select-list-background-color",
     "navbar-background-color",
     "navbar-backdrop-filter",
     "simple-swipe-card-pagination-dot-active-color",
-    "sidebar-backdrop-filter",
-    "sidebar-border-color",
-    "mdc-theme-surface",
-    "md-menu-container-color",
-    "wa-color-surface-raised",
-    "ha-card-glass-tint",
-    "ha-card-backdrop-filter",
-    "ha-card-glass-inset-shadow",
-    "card-mod-sidebar",
-    "card-mod-drawer",
-    "card-mod-card",
-    "card-mod-root",
-    "card-mod-badge",
-    "bevel-glass-badge-shadow",
 }
 
 
@@ -127,7 +140,6 @@ def _fallback_parse_theme_yaml(text: str) -> dict:
             ):
                 val = rest[1:-1]
             else:
-                # Strip inline comment if unquoted
                 val = re.sub(r"\s+#.*$", "", rest)
             current[key] = val
             i += 1
@@ -196,104 +208,60 @@ def _validate_css(path: Path, key: str, css: str) -> list[str]:
     return errors
 
 
-def _validate_theme_values(path: Path, name: str, values: dict) -> list[str]:
+def _validate_theme(path: Path, name: str, values: dict) -> list[str]:
     errors = []
-    modes = values.get("modes")
-    if modes is not None:
-        if not isinstance(modes, dict) or not modes or not set(modes).issubset(MODE_NAMES):
-            errors.append(f"{path.name}: {name}.modes must contain light and/or dark")
-        else:
-            for mode_name, mode_values in modes.items():
-                if not isinstance(mode_values, dict) or not mode_values:
-                    errors.append(f"{path.name}: {name}.modes.{mode_name} must not be empty")
-                    continue
-                for key, value in mode_values.items():
-                    if not isinstance(key, str) or not isinstance(value, str):
-                        errors.append(
-                            f"{path.name}: {name}.modes.{mode_name}.{key} must be a string"
-                        )
-                    if isinstance(value, str) and (key.startswith("card-mod-") or key.startswith("uix-")):
-                        if not key.endswith("-theme"):
-                            errors.extend(_validate_css(path, f"{mode_name}.{key}", value))
+    missing_top = sorted(REQUIRED_TOP_LEVEL_KEYS - values.keys())
+    if missing_top:
+        errors.append(f"{path.name}: {name} missing top-level keys: {', '.join(missing_top)}")
+
+    for engine_key in ("card-mod-theme", "uix-theme"):
+        if values.get(engine_key) != name:
+            errors.append(f"{path.name}: {engine_key} must match theme name {name!r}")
 
     for key, value in values.items():
         if key == "modes":
             continue
         if not isinstance(key, str) or not isinstance(value, str):
             errors.append(f"{path.name}: {name}.{key} must be a string")
-        if isinstance(value, str) and (key.startswith("card-mod-") or key.startswith("uix-")):
-            if not key.endswith("-theme"):
-                errors.extend(_validate_css(path, key, value))
-    return errors
+        elif (key.startswith("card-mod-") or key.startswith("uix-")) and not key.endswith("-theme"):
+            if any(tok in value for tok in ("{{", "{%")):
+                errors.append(f"{path.name}: {key} must be static CSS without templates")
+            errors.extend(_validate_css(path, key, value))
 
-
-def _validate_compatibility(path: Path, name: str, values: dict) -> list[str]:
-    errors = []
-    sections = [values]
     modes = values.get("modes")
-    if isinstance(modes, dict):
-        sections.extend(value for value in modes.values() if isinstance(value, dict))
+    if not isinstance(modes, dict) or set(modes.keys()) != MODE_NAMES:
+        errors.append(f"{path.name}: {name}.modes must define both light and dark modes")
+        return errors
 
-    for section in sections:
-        if "card-mod-theme" not in section:
+    for mode_name, section in modes.items():
+        if not isinstance(section, dict) or not section:
+            errors.append(f"{path.name}: {name}.modes.{mode_name} must not be empty")
             continue
-        missing_keys = sorted(REQUIRED_COMPATIBILITY_KEYS - section.keys())
-        if missing_keys:
+        for key, value in section.items():
+            if not isinstance(key, str) or not isinstance(value, str):
+                errors.append(f"{path.name}: {name}.modes.{mode_name}.{key} must be a string")
+        missing_mode = sorted(REQUIRED_MODE_KEYS - section.keys())
+        if missing_mode:
             errors.append(
-                f"{path.name}: {name} compatibility keys missing: "
-                + ", ".join(missing_keys)
+                f"{path.name}: {name}.modes.{mode_name} missing keys: {', '.join(missing_mode)}"
             )
-        card_css = section.get("card-mod-card")
-        root_css = section.get("card-mod-root")
-        if not isinstance(card_css, str) or not isinstance(root_css, str):
-            continue
-
-        if any(token in card_css for token in ("{{", "{%")):
-            errors.append(f"{path.name}: {name} card-mod-card must remain static CSS without templates")
-
-        if "Lite" not in name:
-            if "var(--ha-space-1)" not in section.get("ha-dialog-surface-backdrop-filter", ""):
-                errors.append(f"{path.name}: {name} modern popup blur must be gated for legacy HACS")
-            if "var(--ha-color-neutral-50)" not in section.get("ha-dialog-surface-background", ""):
-                errors.append(f"{path.name}: {name} modern popup tint must be gated for legacy HACS")
-            for key in ("app-header-background-color", "sidebar-background-color"):
-                if not section[key].startswith("rgba("):
-                    errors.append(f"{path.name}: {name} Full {key} must use translucent rgba()")
-
-        if section.get("ha-dialog-scrim-backdrop-filter") != "none":
-            errors.append(f"{path.name}: {name} must not filter the legacy dialog ancestor")
-
         if section.get("ha-card-background") != "var(--ha-card-glass-tint)":
-            errors.append(f"{path.name}: {name} ha-card-background must reference var(--ha-card-glass-tint) for native glass fallback")
-
+            errors.append(
+                f"{path.name}: {name}.{mode_name} ha-card-background must reference var(--ha-card-glass-tint)"
+            )
+        if "var(--ha-space-1)" not in section.get("ha-dialog-surface-backdrop-filter", ""):
+            errors.append(f"{path.name}: {name}.{mode_name} modern popup blur must be gated for legacy HACS")
+        if "var(--ha-color-neutral-50)" not in section.get("ha-dialog-surface-background", ""):
+            errors.append(f"{path.name}: {name}.{mode_name} modern popup tint must be gated for legacy HACS")
+        if section.get("ha-dialog-scrim-backdrop-filter") != "none":
+            errors.append(f"{path.name}: {name}.{mode_name} must not filter the legacy dialog ancestor")
         for key in (
             "bubble-main-background-color",
             "bubble-horizontal-buttons-stack-background-color",
             "navbar-background-color",
         ):
             if section.get(key) != "transparent":
-                errors.append(f"{path.name}: {name} {key} must remain transparent")
-
-        if "Lite" in name:
-            for key in (
-                "ha-card-backdrop-filter",
-                "sidebar-backdrop-filter",
-                "navbar-backdrop-filter",
-                "app-header-backdrop-filter",
-                "ha-dialog-surface-backdrop-filter",
-                "bevel-glass-popup-backdrop-filter",
-            ):
-                if section.get(key) != "none":
-                    errors.append(f"{path.name}: {name} Lite {key} must be none")
-            for key in ("app-header-background-color", "sidebar-background-color"):
-                if section[key] != "transparent":
-                    errors.append(f"{path.name}: {name} Lite {key} must be transparent")
-            if section["ha-dialog-surface-background"] != section["primary-background-color"]:
-                errors.append(f"{path.name}: {name} Lite dialog surface must be opaque")
-            if section.get("bevel-glass-popup-surface") != section.get("primary-background-color"):
-                errors.append(f"{path.name}: {name} Lite popups must be fully opaque")
-            if re.search(r"(?<![\w-])(?:-webkit-)?backdrop-filter\s*:", card_css):
-                errors.append(f"{path.name}: {name} Lite card CSS must not use backdrop-filter")
+                errors.append(f"{path.name}: {name}.{mode_name} {key} must remain transparent")
 
     return errors
 
@@ -324,24 +292,12 @@ def main() -> None:
             errors.append(f"{path.name}: invalid top-level theme definition")
             continue
         all_themes[name] = values
-        errors.extend(_validate_theme_values(path, name, values))
-        errors.extend(_validate_compatibility(path, name, values))
-
-    for name, values in all_themes.items():
-        sections = [values]
-        modes = values.get("modes")
-        if isinstance(modes, dict):
-            sections.extend(value for value in modes.values() if isinstance(value, dict))
-        for section in sections:
-            for key in ("card-mod-theme", "uix-theme"):
-                target = section.get(key)
-                if target and target not in all_themes:
-                    errors.append(f"{name}: {key} references missing theme {target!r}")
+        errors.extend(_validate_theme(path, name, values))
 
     if errors:
         raise SystemExit("\n".join(errors))
     parser_mode = "PyYAML" if HAS_YAML else "fallback parser"
-    print(f"Validated {len(files)} files and {len(all_themes)} themes ({parser_mode}).")
+    print(f"Validated {len(files)} automatic themes ({', '.join(all_themes)}) [{parser_mode}].")
 
 
 if __name__ == "__main__":
