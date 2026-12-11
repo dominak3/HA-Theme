@@ -18,7 +18,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_DIR = ROOT / "themes"
 MODE_NAMES = {"light", "dark"}
-EXPECTED_VERSION = "2.1.0"
+EXPECTED_VERSION = "2.2.0"
 EXPECTED_RELEASE_DATE = "2026-12-11"
 
 REQUIRED_TOP_LEVEL_KEYS = {
@@ -27,6 +27,7 @@ REQUIRED_TOP_LEVEL_KEYS = {
     "card-mod-card",
     "card-mod-badge",
     "card-mod-sidebar",
+    "card-mod-root",
     "card-mod-drawer",
 }
 
@@ -42,7 +43,9 @@ REQUIRED_MODE_KEYS = {
     "ha-card-glass-tint",
     "ha-card-backdrop-filter",
     "ha-card-glass-inset-shadow",
+    "bevel-glass-card-mobile-shadow",
     "bevel-glass-badge-shadow",
+    "bevel-glass-badge-mobile-shadow",
     "ha-dialog-surface-backdrop-filter",
     "ha-dialog-surface-background",
     "ha-dialog-scrim-backdrop-filter",

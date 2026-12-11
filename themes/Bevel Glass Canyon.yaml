@@ -1,5 +1,5 @@
 # Bevel Glass Canyon — Sunset Coral & Nordic Mist (Auto Light/Dark)
-# ver. 2.1.0 - (2026-12-11)
+# ver. 2.2.0 - (2026-12-11)
 
 Bevel Glass Canyon:
   card-mod-theme: 'Bevel Glass Canyon'
@@ -55,6 +55,8 @@ Bevel Glass Canyon:
 
   ha-card-border-radius: '22px'
   ha-dialog-border-radius: '26px'
+  ha-bottom-sheet-border-radius: '28px'
+  app-header-border-bottom: '0.5px solid var(--divider-color)'
   border-radius: '22px'
   ha-view-sections-column-gap: '16px'
   ha-view-sections-column-min-width: '320px'
@@ -133,6 +135,7 @@ Bevel Glass Canyon:
       background: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      -webkit-tap-highlight-color: transparent;
       position: relative;
       isolation: isolate;
       font-variant-numeric: tabular-nums;
@@ -248,8 +251,8 @@ Bevel Glass Canyon:
     }
     ha-card.bevel-pill::before {
       background: var(--bevel-glass-pill-surface);
-      backdrop-filter: blur(28px) saturate(1.55);
-      -webkit-backdrop-filter: blur(28px) saturate(1.55);
+      backdrop-filter: blur(24px) saturate(1.45);
+      -webkit-backdrop-filter: blur(24px) saturate(1.45);
     }
 
     /* Bubble Card owns its rounded surface. Its blur layer cannot trap fixed menus. */
@@ -275,6 +278,7 @@ Bevel Glass Canyon:
     .bubble-container {
       background: transparent !important;
       box-shadow: var(--bubble-box-shadow);
+      -webkit-tap-highlight-color: transparent;
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .bubble-background {
@@ -362,6 +366,53 @@ Bevel Glass Canyon:
       background: var(--bevel-glass-control-surface);
     }
 
+    /* Mobile & touch refinements (placed after base rules to win the cascade) */
+    @media (max-width: 600px) {
+      :host {
+        --ha-card-border-radius: 18px;
+        --bubble-border-radius: 18px;
+        --ha-space-4: 12px;
+        --ha-space-5: 14px;
+      }
+      ha-card {
+        --ha-card-border-radius: 18px;
+        animation-duration: 280ms;
+      }
+      :where(:host(:not(mushroom-template-card):not(navbar-card):not(.type-custom-navbar-card))) ha-card {
+        --ha-card-box-shadow: var(--bevel-glass-card-mobile-shadow);
+      }
+      :where(:host(:not(mushroom-template-card):not(room-summary-card))) ha-card::before {
+        backdrop-filter: blur(18px) saturate(1.22);
+        -webkit-backdrop-filter: blur(18px) saturate(1.22);
+      }
+      .bubble-container::before {
+        backdrop-filter: blur(18px) saturate(1.22);
+        -webkit-backdrop-filter: blur(18px) saturate(1.22);
+      }
+      :host(hui-weather-forecast-card) .forecast {
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      :host(hui-weather-forecast-card) .forecast::-webkit-scrollbar {
+        display: none;
+      }
+      :host(hui-glance-card) .entities {
+        padding: 12px 6px 8px;
+      }
+      :host(hui-glance-card) .entity .name {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (pointer: coarse) {
+      :where(:host(hui-tile-card), :host(hui-button-card), :host(mushroom-entity-card), :host(mushroom-light-card), :host(mushroom-template-card)) ha-card:active,
+      .bubble-container:active {
+        transform: scale(0.985);
+        transition-duration: 90ms;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       ha-card,
       ha-tile-icon ha-state-icon,
@@ -390,12 +441,28 @@ Bevel Glass Canyon:
     ha-badge,
     .badge {
       --ha-card-box-shadow: var(--bevel-glass-badge-shadow);
+      -webkit-tap-highlight-color: transparent;
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
     }
     @media (hover: hover) {
       ha-badge:hover,
       .badge:hover {
         transform: translateY(-1.5px);
+      }
+    }
+    @media (max-width: 600px) {
+      ha-badge,
+      .badge {
+        --ha-card-box-shadow: var(--ha-card-glass-inset-shadow), var(--bevel-glass-badge-mobile-shadow);
+        backdrop-filter: blur(16px) saturate(1.22);
+        -webkit-backdrop-filter: blur(16px) saturate(1.22);
+      }
+    }
+    @media (pointer: coarse) {
+      ha-badge:active,
+      .badge:active {
+        transform: scale(0.96);
+        transition-duration: 90ms;
       }
     }
     ha-badge.active ha-state-icon {
@@ -448,6 +515,28 @@ Bevel Glass Canyon:
       ha-svg-icon {
         transition: none !important;
         transform: none !important;
+      }
+    }
+
+  card-mod-root: |
+    /* Clean mobile header tab scroll arrows & compact responsive spacing */
+    ha-tab-group::part(scroll-button),
+    ha-tab-group::part(scroll-button-start),
+    ha-tab-group::part(scroll-button-end) {
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    @media (max-width: 600px) {
+      :host {
+        --ha-view-sections-column-gap: 10px;
+        --ha-section-grid-row-gap: 10px;
+        --ha-section-grid-column-gap: 10px;
+        --masonry-view-card-margin: 6px;
+        --ha-card-border-radius: 18px;
+        --bubble-border-radius: 18px;
+        --ha-space-4: 12px;
+        --ha-space-5: 14px;
       }
     }
 
@@ -528,6 +617,8 @@ Bevel Glass Canyon:
       ha-card-border-style: 'solid'
       ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
       bevel-glass-card-depth-shadow: '0 12px 32px rgba(32, 20, 28, 0.11), 0 2px 8px rgba(32, 20, 28, 0.06)'
+      bevel-glass-card-mobile-shadow: '0 6px 18px rgba(15, 25, 45, 0.09), 0 1px 4px rgba(15, 25, 45, 0.05)'
+      bevel-glass-badge-mobile-shadow: '0 2px 8px rgba(15, 25, 45, 0.08)'
       ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
       bevel-glass-menu-surface: 'rgb(252, 249, 250)'
       bevel-glass-control-surface: 'rgba(30, 24, 38, 0.06)'
@@ -826,6 +917,8 @@ Bevel Glass Canyon:
       ha-card-border-style: 'solid'
       ha-card-border: 'var(--ha-card-border-width) solid var(--ha-card-border-color)'
       bevel-glass-card-depth-shadow: '0 14px 38px rgba(6, 4, 10, 0.48), 0 2px 10px rgba(6, 4, 10, 0.30)'
+      bevel-glass-card-mobile-shadow: '0 6px 18px rgba(0, 0, 0, 0.32), 0 1px 4px rgba(0, 0, 0, 0.20)'
+      bevel-glass-badge-mobile-shadow: '0 2px 8px rgba(0, 0, 0, 0.22)'
       ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
       bevel-glass-menu-surface: 'rgb(26, 22, 28)'
       bevel-glass-control-surface: 'rgba(18, 15, 22, 0.50)'

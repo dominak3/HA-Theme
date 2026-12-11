@@ -1,12 +1,12 @@
 # Bevel Glass Theme Collection for Home Assistant ✨
 
-Kolekce **4 automatických (Light / Dark) skleněných témat** pro Home Assistant 2026.8+ inspirovaná **Bevel**, **Apple VisionOS** a **macOS Monterey / Sonoma** estetikou, postavená na čisté architektuře `Frosted Glass` s jemnými minimalistickými mikro-animacemi a podporou pro **UIX** i **card-mod**.
+Kolekce **5 automatických (Light / Dark) skleněných témat** pro Home Assistant 2026.8+ inspirovaná **Bevel**, **Apple VisionOS** a **macOS Monterey / Sonoma** estetikou, postavená na čisté architektuře `Frosted Glass` s jemnými minimalistickými mikro-animacemi, vyladěná pro desktop i mobilní aplikaci (iOS / Android) a s podporou pro **UIX** i **card-mod**.
 
 Žádné Lite verze ani oddělené Light/Dark soubory — každé téma je **jeden samostatný YAML soubor**, který automaticky přepíná mezi světlým a tmavým režimem a má přímo v sobě vestavěnou jemně rozmazanou HD WebP tapetu.
 
 ---
 
-## 🎨 Zahrnutá témata (4 automatické varianty)
+## 🎨 Zahrnutá témata (5 automatických variant)
 
 | Téma | Soubor | Styl & barevná paleta |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Kolekce **4 automatických (Light / Dark) skleněných témat** pro Home Assista
 | **Bevel Glass Amethyst** | `themes/Bevel Glass Amethyst.yaml` | **Ultraviolet Canyon** — VisionOS sametové ametystové sklo (`rgba(34, 24, 56, 0.70)`), zářivá orchidej `#B87DFF` a fialový kaňon (v Light režimu pastelová ranní levandule). |
 | **Bevel Glass Canyon** | `themes/Bevel Glass Canyon.yaml` | **Sunset Coral & Nordic Mist** — v Light režimu originální korálově-mlžný kaňon s jasným perleťovým sklem a akcentem `#E54E32`, v Dark režimu soumrakový sopečný kaňon s žhavým korálem `#FF6B4A`. |
 | **Bevel Glass Coast** | `themes/Bevel Glass Coast.yaml` | **Emerald Hills & Azure Coast** — v Light režimu jasné azurové pobřeží a smaragdové kopce (`#1A76E0` / `#349E38`), v Dark režimu měsíční noční pobřeží s hlubokým modrozeleným sklem (`#3EA6FF` / `#76DA56`). |
+| **Bevel Glass Aurora** | `themes/Bevel Glass Aurora.yaml` | **Nordic Emerald-Teal & Fjord Canyon** — hluboký smaragdově-fjordový kaňon se sklem (`rgba(14, 34, 42, 0.72)`), akcentem polární máty `#2CE0B8` a kobaltu `#4DA3FF` (v Light režimu ledovcová máta `#0C947C`). |
 
 ### 🖼️ Ukázka pozadí témat
 
@@ -22,6 +23,8 @@ Kolekce **4 automatických (Light / Dark) skleněných témat** pro Home Assista
 | ![Bevel Glass](themes/bevel-glass-dark-background.jpg) | ![Bevel Glass Amethyst](themes/bevel-glass-amethyst-background.jpg) |
 | **Bevel Glass Canyon (Light)** | **Bevel Glass Coast (Light)** |
 | ![Bevel Glass Canyon](themes/bevel-glass-canyon-background.jpg) | ![Bevel Glass Coast](themes/bevel-glass-coast-background.jpg) |
+| **Bevel Glass Aurora (Dark)** | **Bevel Glass Aurora (Light)** |
+| ![Bevel Glass Aurora](themes/bevel-glass-aurora-background.jpg) | ![Bevel Glass Aurora Light](themes/bevel-glass-aurora-light-background.jpg) |
 
 ---
 
@@ -31,6 +34,12 @@ Kolekce **4 automatických (Light / Dark) skleněných témat** pro Home Assista
   - Jemný náběh karet při přepnutí pohledu (`380 ms`) a decentní nadlehčení (`-1.5px`) + rozjasnění skleněného okraje při najetí myší, lehký stisk na dlaždicích.
   - **Doménové mikro-animace ikon**: zapnutá světla a aktivní odznaky klidně „dýchají“ (`4.8 s`), aktivní ventilátory se plynule pomalu otáčejí (`4.5 s`), aktivní klima/senzory pohybu jemně pulzují (`3.8 s`), přehrávač a ikona počasí se zlehka vznášejí, ikony při najetí pružně zvětší (`1.08×`) a v bočním menu jemně uklouznou o `2px`.
   - Respektuje systémové nastavení `prefers-reduced-motion: reduce`.
+
+- **Optimalizace pro telefon (iOS & Android Companion App)**:
+  - Harmonické zaoblení karet `18px` na displejích do `600px` (jednořádkové karty jako Hodiny a Dlaždice nepůsobí přehnaně pilulkově) a kompaktnější rozestupy mřížky (`10px`).
+  - Čistý horní panel záložek bez tmavého čtverce pod šipkou `>` (`ha-tab-group::part(scroll-button*)`).
+  - Plynulé 120Hz skrolování díky mobilnímu `blur(18px) saturate(1.22)`, ostřejším mobilním stínům zvlášť pro Light a Dark režim a zaobleným spodním panelům (`28px`).
+  - Jemný haptický stisk (`scale(0.985)` / `scale(0.96)` na odznacích) bez šedého bliknutí při klepnutí (`-webkit-tap-highlight-color: transparent`), plynule posuvná hodinová předpověď počasí a kompaktnější popisky v Glance kartě.
 
 - **Funguje ihned po nakopírování**: Každý YAML soubor má přímo v sobě vloženou optimalizovanou HD WebP tapetu (7–10 KB) i nativní `ha-card-background` + `ha-card-backdrop-filter` — skleněné karty i tapeta fungují ihned i bez kopírování souborů do `/config/www/`.
 - **Automatický Light / Dark režim**: Jedno téma se samo přizpůsobí nastavení profilu / systému.
@@ -44,7 +53,7 @@ Kolekce **4 automatických (Light / Dark) skleněných témat** pro Home Assista
 
 ### 1. Instalace témat
 - **Přes HACS (vlastní repozitář)**: Přidej tento repozitář jako vlastní repozitář kategorie **Theme** a nainstaluj.
-- **Ručně**: Zkopíruj všechny 4 `.yaml` soubory ze složky `themes/` do `/config/themes/` a v `configuration.yaml` povol:
+- **Ručně**: Zkopíruj všech 5 `.yaml` souborů ze složky `themes/` do `/config/themes/` a v `configuration.yaml` povol:
   ```yaml
   frontend:
     themes: !include_dir_merge_named themes
@@ -57,7 +66,7 @@ Samotné rozmazané karty, odznaky i tapeta fungují nativně. Pro průhledný s
 
 ### 3. Aktivace
 1. Zavolej **Nástroje pro vývojáře → YAML → Témata** (`frontend.reload_themes`) a dej v prohlížeči `Ctrl+F5`.
-2. Ve svém profilu (vlevo dole) vyber **`Bevel Glass`**, **`Bevel Glass Amethyst`**, **`Bevel Glass Canyon`** nebo **`Bevel Glass Coast`** a režim nech na **Auto** (nebo vyber Dark / Light).
+2. Ve svém profilu (vlevo dole) vyber **`Bevel Glass`**, **`Bevel Glass Amethyst`**, **`Bevel Glass Canyon`**, **`Bevel Glass Coast`** nebo **`Bevel Glass Aurora`** a režim nech na **Auto** (nebo vyber Dark / Light).
 
 ---
 
@@ -74,4 +83,4 @@ Samotné rozmazané karty, odznaky i tapeta fungují nativně. Pro průhledný s
 python scripts/validate_themes.py
 ```
 
-Pro okamžité srovnání všech 3 témat v Dark i Light režimu otevři [preview.html](preview.html). Ukázkový Sections dashboard najdeš v [dashboard/bevel_dashboard_example.yaml](dashboard/bevel_dashboard_example.yaml).
+Pro okamžité srovnání všech 5 témat v Dark i Light režimu (pro Desktop i Mobil) otevři [preview.html](preview.html). Ukázkový Sections dashboard najdeš v [dashboard/bevel_dashboard_example.yaml](dashboard/bevel_dashboard_example.yaml).
