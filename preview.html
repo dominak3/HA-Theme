@@ -206,6 +206,87 @@
       --slider-grad-2: linear-gradient(90deg, #E08624, #F7C980);
     }
 
+    /* 4. Bevel Glass Coast (Emerald Hills & Azure Coast) */
+    [data-palette="coast"][data-mode="dark"] {
+      --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-coast-dark-background.jpg');
+      --ha-card-glass-tint: rgba(22, 34, 44, 0.72);
+      --ha-card-backdrop-filter: blur(28px) saturate(1.16);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(218, 244, 255, 0.15), 3px 3px 0.5px -3.5px rgba(200, 240, 255, 0.28) inset, -2px -2px 0.5px -2px rgba(176, 236, 194, 0.16) inset;
+      --bevel-glass-card-depth-shadow: 0 14px 38px rgba(2, 10, 20, 0.48), 0 2px 10px rgba(2, 10, 20, 0.30);
+      --ha-card-border: 1px solid rgba(210, 238, 255, 0.14);
+      --app-header-background-color: rgba(10, 20, 32, 0.50);
+      --app-header-backdrop-filter: blur(20px) saturate(1.20);
+      --sidebar-background-color: rgba(10, 20, 32, 0.54);
+      --sidebar-backdrop-filter: blur(26px) saturate(1.20);
+      --sidebar-border-color: rgba(210, 238, 255, 0.11);
+      --sidebar-selected-bg: rgba(62, 166, 255, 0.20);
+      --primary-text-color: rgba(240, 248, 255, 0.98);
+      --secondary-text-color: rgba(178, 204, 224, 0.86);
+      --disabled-text-color: rgba(178, 204, 224, 0.42);
+      --divider-color: rgba(210, 238, 255, 0.09);
+      --surface-recessed: rgba(14, 26, 36, 0.66);
+      --track-subtle: rgba(210, 238, 255, 0.14);
+      --page-bg: #040B14;
+      --body-copy: rgba(224, 240, 252, 0.86);
+      --primary-color: rgb(62, 166, 255);
+      --accent-color: rgb(118, 218, 86);
+      --cool-color: rgb(62, 166, 255);
+      --amber-color: #F4C454;
+      --green-color: #6AD966;
+      --teal-color: #56D4DE;
+      --slider-grad-1: linear-gradient(90deg, #2F8EE8, #8ECCFF);
+      --slider-grad-2: linear-gradient(90deg, #52C446, #B5EE7A);
+    }
+
+    [data-palette="coast"][data-mode="light"] {
+      --lovelace-background: center / cover no-repeat url('./themes/bevel-glass-coast-background.jpg');
+      --ha-card-glass-tint: rgba(255, 255, 255, 0.70);
+      --ha-card-backdrop-filter: blur(26px) saturate(1.25);
+      --ha-card-glass-inset-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.94), 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.88) inset, -2px -2px 0.5px -2px rgba(220, 244, 255, 0.55) inset;
+      --bevel-glass-card-depth-shadow: 0 12px 32px rgba(12, 40, 78, 0.11), 0 2px 8px rgba(12, 40, 78, 0.06);
+      --ha-card-border: 1px solid rgba(255, 255, 255, 0.76);
+      --app-header-background-color: rgba(240, 248, 255, 0.48);
+      --app-header-backdrop-filter: blur(18px) saturate(1.25);
+      --sidebar-background-color: rgba(240, 248, 255, 0.54);
+      --sidebar-backdrop-filter: blur(24px) saturate(1.28);
+      --sidebar-border-color: rgba(12, 42, 74, 0.10);
+      --sidebar-selected-bg: rgba(26, 118, 224, 0.14);
+      --primary-text-color: rgba(12, 26, 44, 0.94);
+      --secondary-text-color: rgba(26, 52, 78, 0.68);
+      --disabled-text-color: rgba(26, 52, 78, 0.42);
+      --divider-color: rgba(12, 42, 74, 0.09);
+      --surface-recessed: rgba(255, 255, 255, 0.78);
+      --track-subtle: rgba(12, 42, 74, 0.11);
+      --page-bg: #CFE4F7;
+      --body-copy: rgba(22, 46, 70, 0.78);
+      --primary-color: rgb(26, 118, 224);
+      --accent-color: rgb(52, 158, 56);
+      --cool-color: rgb(26, 118, 224);
+      --amber-color: #DC921C;
+      --green-color: #2A9A4E;
+      --teal-color: #1A9AC2;
+      --slider-grad-1: linear-gradient(90deg, #1A76E0, #74AEF0);
+      --slider-grad-2: linear-gradient(90deg, #349E38, #9CE068);
+    }
+
+    /* Minimalist micro-animations mirroring card-mod-card & card-mod-badge */
+    @keyframes bevel-card-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bevel-breathe {
+      0%, 100% { opacity: 0.88; filter: drop-shadow(0 0 2px currentColor); }
+      50% { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
+    }
+    @keyframes bevel-pulse-soft {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+    @keyframes bevel-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -305,7 +386,8 @@
     }
 
     .ha-logo { padding: 6px 12px 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; color: var(--secondary-text-color); }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; color: var(--secondary-text-color); transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease; cursor: pointer; }
+    .nav-item:hover { transform: translateX(2px); }
     .nav-item.active { background: var(--sidebar-selected-bg); color: var(--primary-text-color); font-weight: 500; }
     .sidebar-spacer { flex: 1; }
 
@@ -335,6 +417,18 @@
       border: var(--ha-card-border);
       box-shadow: var(--bevel-glass-card-depth-shadow);
       padding: 16px 18px;
+      animation: bevel-card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+    }
+
+    .ha-card:hover {
+      transform: translateY(-1.5px);
+      border-color: color-mix(in srgb, var(--primary-text-color) 24%, transparent);
+    }
+
+    .ha-card:active {
+      transform: scale(0.992);
+      transition-duration: 110ms;
     }
 
     .ha-card::before {
@@ -365,7 +459,10 @@
       border: var(--ha-card-border);
       font-size: 12px;
       box-shadow: var(--bevel-glass-card-depth-shadow);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
     }
+    .ha-badge:hover { transform: translateY(-1.5px); }
     .ha-badge::before {
       content: '';
       position: absolute;
@@ -395,10 +492,12 @@
 
     .tile-card { padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; }
     .tile-row { display: flex; align-items: center; gap: 11px; }
-    .tile-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; }
-    .tile-circle.teal { background: color-mix(in srgb, var(--green-color) 20%, transparent); color: var(--green-color); }
-    .tile-circle.primary { background: color-mix(in srgb, var(--primary-color) 24%, transparent); color: var(--primary-color); }
-    .tile-circle.amber { background: color-mix(in srgb, var(--amber-color) 22%, transparent); color: var(--amber-color); }
+    .tile-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .ha-card:hover .tile-circle { transform: scale(1.08); }
+    .tile-circle.teal { background: color-mix(in srgb, var(--green-color) 20%, transparent); color: var(--green-color); animation: bevel-pulse-soft 3.8s ease-in-out infinite; }
+    .tile-circle.primary { background: color-mix(in srgb, var(--primary-color) 24%, transparent); color: var(--primary-color); animation: bevel-breathe 4.8s ease-in-out infinite; }
+    .tile-circle.amber { background: color-mix(in srgb, var(--amber-color) 22%, transparent); color: var(--amber-color); animation: bevel-breathe 4.8s ease-in-out infinite; }
+    .weather-float { display: inline-block; animation: bevel-float 6s ease-in-out infinite; }
     .tile-name { font-size: 13.5px; font-weight: 600; }
     .tile-sub { font-size: 12px; color: var(--secondary-text-color); }
 
@@ -429,13 +528,14 @@
 <body data-palette="rose" data-mode="dark">
   <div class="preview-bar">
     <div style="font-size:13.5px; color:var(--secondary-text-color);">
-      <strong style="color:var(--primary-text-color);">Bevel Glass</strong> · 3 automatická témata (Auto Light / Dark)
+      <strong style="color:var(--primary-text-color);">Bevel Glass</strong> · 4 automatická témata + jemné mikro-animace
     </div>
     <div class="controls-group">
       <div class="switcher">
         <button class="sw-btn active" onclick="setPalette('rose', this)"><span class="dot" style="background:#EE367D"></span>Bevel Glass</button>
         <button class="sw-btn" onclick="setPalette('amethyst', this)"><span class="dot" style="background:#B87DFF"></span>Amethyst</button>
         <button class="sw-btn" onclick="setPalette('canyon', this)"><span class="dot" style="background:#FF6B4A"></span>Canyon</button>
+        <button class="sw-btn" onclick="setPalette('coast', this)"><span class="dot" style="background:#3EA6FF"></span>Coast</button>
       </div>
       <div class="switcher">
         <button class="sw-btn active" id="btnDark" onclick="setMode('dark', this)">🌙 Dark</button>
@@ -499,7 +599,7 @@
         <div class="ha-card">
           <div class="weather-top">
             <div style="display:flex; align-items:center; gap:12px;">
-              <span style="font-size:28px;">🌨</span>
+              <span class="weather-float" style="font-size:28px;">🌨</span>
               <div>
                 <div style="font-size:16px; font-weight:600;">Déšť se sněhem</div>
                 <div style="font-size:12px; color:var(--secondary-text-color);">Domov</div>
@@ -674,7 +774,7 @@
       btn.classList.add('active');
       // For Canyon, default nicely to Light so user immediately sees their sunlit canyon image,
       // while still letting them toggle Dark/Light freely!
-      if (name === 'canyon') {
+      if (name === 'canyon' || name === 'coast') {
         setMode('light', document.getElementById('btnLight'));
       } else {
         setMode('dark', document.getElementById('btnDark'));
