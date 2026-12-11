@@ -14,7 +14,7 @@ Kolekce **5 automatických (Light / Dark) skleněných témat** pro Home Assista
 | **Bevel Glass Amethyst** | `themes/Bevel Glass Amethyst.yaml` | **Ultraviolet Canyon** — VisionOS sametové ametystové sklo (`rgba(34, 24, 56, 0.70)`), zářivá orchidej `#B87DFF` a fialový kaňon (v Light režimu pastelová ranní levandule). |
 | **Bevel Glass Canyon** | `themes/Bevel Glass Canyon.yaml` | **Sunset Coral & Nordic Mist** — v Light režimu originální korálově-mlžný kaňon s jasným perleťovým sklem a akcentem `#E54E32`, v Dark režimu soumrakový sopečný kaňon s žhavým korálem `#FF6B4A`. |
 | **Bevel Glass Coast** | `themes/Bevel Glass Coast.yaml` | **Emerald Hills & Azure Coast** — v Light režimu jasné azurové pobřeží a smaragdové kopce (`#1A76E0` / `#349E38`), v Dark režimu měsíční noční pobřeží s hlubokým modrozeleným sklem (`#3EA6FF` / `#76DA56`). |
-| **Bevel Glass Aurora** | `themes/Bevel Glass Aurora.yaml` | **Nordic Emerald-Teal & Fjord Canyon** — hluboký smaragdově-fjordový kaňon se sklem (`rgba(14, 34, 42, 0.72)`), akcentem polární máty `#2CE0B8` a kobaltu `#4DA3FF` (v Light režimu ledovcová máta `#0C947C`). |
+| **Bevel Glass Aurora** | `themes/Bevel Glass Aurora.yaml` | **Nordic Emerald-Teal & Fjord Canyon** — hluboký smaragdově-fjordový kaňon se sklem (`rgba(14, 34, 42, 0.72)`), čitelným smaragdovým akcentem `#0E8270` pro tlačítka/štítky a zářivou polární mátou `#3CE2C2` pro ikony a odkazy (v Light režimu ledovcová máta `#0B8470`). |
 
 ### 🖼️ Ukázka pozadí témat
 
@@ -30,16 +30,15 @@ Kolekce **5 automatických (Light / Dark) skleněných témat** pro Home Assista
 
 ## ✨ Vlastnosti
 
-- **Minimalistické animace ikon a karet (čisté CSS, bez zátěže)**:
-  - Jemný náběh karet při přepnutí pohledu (`380 ms`) a decentní nadlehčení (`-1.5px`) + rozjasnění skleněného okraje při najetí myší, lehký stisk na dlaždicích.
-  - **Doménové mikro-animace ikon**: zapnutá světla a aktivní odznaky klidně „dýchají“ (`4.8 s`), aktivní ventilátory se plynule pomalu otáčejí (`4.5 s`), aktivní klima/senzory pohybu jemně pulzují (`3.8 s`), přehrávač a ikona počasí se zlehka vznášejí, ikony při najetí pružně zvětší (`1.08×`) a v bočním menu jemně uklouznou o `2px`.
+- **Minimalistické animace na desktopu (čisté CSS, bez zátěže)**:
+  - Aktivní pouze na zařízeních s myší (`(hover: hover) and (pointer: fine)`) — decentní nadlehčení (`-1.5px`) a rozjasnění skleněného okraje při najetí, pružné zvětšení ikon (`1.07×`) a jemné sklouznutí položek v bočním menu (`2px`).
+  - **Doménové mikro-animace ikon**: zapnutá světla a aktivní odznaky klidně „dýchají“ (`4.8 s`), aktivní ventilátory se pomalu otáčejí (`4.5 s`), aktivní klima/senzory jemně pulzují (`3.8 s`) a přehrávač/počasí se zlehka vznášejí.
   - Respektuje systémové nastavení `prefers-reduced-motion: reduce`.
 
-- **Optimalizace pro telefon (iOS & Android Companion App)**:
-  - Harmonické zaoblení karet `18px` na displejích do `600px` (jednořádkové karty jako Hodiny a Dlaždice nepůsobí přehnaně pilulkově) a kompaktnější rozestupy mřížky (`10px`).
-  - Čistý horní panel záložek bez tmavého čtverce pod šipkou `>` (`ha-tab-group::part(scroll-button*)`).
-  - Plynulé 120Hz skrolování díky mobilnímu `blur(18px) saturate(1.22)`, ostřejším mobilním stínům zvlášť pro Light a Dark režim a zaobleným spodním panelům (`28px`).
-  - Jemný haptický stisk (`scale(0.985)` / `scale(0.96)` na odznacích) bez šedého bliknutí při klepnutí (`-webkit-tap-highlight-color: transparent`), plynule posuvná hodinová předpověď počasí a kompaktnější popisky v Glance kartě.
+- **Optimalizace pro telefon (iOS & Android Companion App) & stabilní postranní panel**:
+  - **Bez poskakujících animací na telefonu**: na displejích do `768px` a dotykových zařízeních (`hover: none` / `pointer: coarse`) jsou animace i `transform` přechody plně vypnuté pro hladké 60/120Hz skrolování.
+  - **Opravené pozadí postranního panelu (PC i mobil)**: na PC je tapeta ukotvena na statickém kontejneru `.layout` (při otevírání, zavírání či sbalování menu se neroztahuje ani neposkakuje); na mobilu a úzkých oknech se vysouvací panel (`wa-drawer`) vykresluje jako čisté matné sklo přímo nad obsahem bez zdvojené tapety.
+  - Harmonické zaoblení karet `18px` na telefonech, kompaktnější rozestupy mřížky (`10px`), čistá horní šipka záložek bez tmavého čtverce, lehčí blur (`16px`) a mode-aware mobilní stíny, plynule posuvná hodinová předpověď počasí a kompaktnější popisky v Glance kartě.
 
 - **Funguje ihned po nakopírování**: Každý YAML soubor má přímo v sobě vloženou optimalizovanou HD WebP tapetu (7–10 KB) i nativní `ha-card-background` + `ha-card-backdrop-filter` — skleněné karty i tapeta fungují ihned i bez kopírování souborů do `/config/www/`.
 - **Automatický Light / Dark režim**: Jedno téma se samo přizpůsobí nastavení profilu / systému.

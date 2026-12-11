@@ -1,5 +1,5 @@
 # Bevel Glass Amethyst — Ultraviolet Canyon (Auto Light/Dark)
-# ver. 2.2.0 - (2026-12-11)
+# ver. 2.3.0 - (2026-12-11)
 
 Bevel Glass Amethyst:
   card-mod-theme: 'Bevel Glass Amethyst'
@@ -82,17 +82,7 @@ Bevel Glass Amethyst:
   # SHARED ENGINE HOOKS (UIX & card-mod)
   # =========================
   card-mod-card: |
-    /* Minimalist keyframes — calm, subtle motion without visual noise */
-    @keyframes bevel-card-in {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+    /* Minimalist keyframes — active only on desktop pointer devices */
     @keyframes bevel-breathe {
       0%, 100% {
         opacity: 0.90;
@@ -100,7 +90,7 @@ Bevel Glass Amethyst:
       }
       50% {
         opacity: 1;
-        filter: drop-shadow(0 0 7px currentColor);
+        filter: drop-shadow(0 0 6px currentColor);
       }
     }
     @keyframes bevel-pulse-soft {
@@ -109,7 +99,7 @@ Bevel Glass Amethyst:
         opacity: 0.92;
       }
       50% {
-        transform: scale(1.07);
+        transform: scale(1.06);
         opacity: 1;
       }
     }
@@ -139,62 +129,6 @@ Bevel Glass Amethyst:
       position: relative;
       isolation: isolate;
       font-variant-numeric: tabular-nums;
-      animation: bevel-card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition:
-        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 220ms ease,
-        box-shadow 240ms ease;
-    }
-
-    @media (hover: hover) {
-      :where(:host(:not(hui-heading-card):not(.text-only):not(.bevel-transparent):not(mushroom-title-card):not(mushroom-chips-card):not(navbar-card):not(.type-custom-navbar-card):not(bubble-card):not(.type-custom-bubble-card))) ha-card:hover {
-        transform: translateY(-1.5px);
-        border-color: var(--ha-color-border-neutral-loud, rgba(255, 255, 255, 0.24));
-      }
-      :where(:host(hui-tile-card)) ha-card:active {
-        transform: scale(0.992);
-        transition-duration: 110ms;
-      }
-    }
-
-    /* Minimalist icon micro-interactions (Tiles, Entities, Weather) */
-    ha-tile-icon ha-state-icon,
-    state-badge {
-      transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 260ms ease;
-    }
-    @media (hover: hover) {
-      ha-card:hover ha-tile-icon ha-state-icon,
-      ha-card:hover state-badge {
-        transform: scale(1.08);
-      }
-    }
-
-    /* Domain-aware calm icon animations (pure CSS, zero Jinja templates) */
-    ha-tile-icon[data-domain="light"][data-state="on"] ha-state-icon,
-    ha-state-icon[data-domain="light"][data-state="on"] {
-      animation: bevel-breathe 4.8s ease-in-out infinite;
-    }
-    ha-tile-icon[data-domain="fan"][data-state="on"] ha-state-icon,
-    ha-state-icon[data-domain="fan"][data-state="on"],
-    ha-tile-icon[data-domain="climate"][data-state="fan_only"] ha-state-icon,
-    ha-state-icon[data-domain="climate"][data-state="fan_only"] {
-      animation: bevel-spin 4.5s linear infinite;
-    }
-    ha-tile-icon[data-domain="climate"][data-state="heating"] ha-state-icon,
-    ha-tile-icon[data-domain="climate"][data-state="cooling"] ha-state-icon,
-    ha-state-icon[data-domain="climate"][data-state="heating"],
-    ha-state-icon[data-domain="climate"][data-state="cooling"],
-    ha-tile-icon[data-domain="binary_sensor"][data-state="on"] ha-state-icon,
-    ha-state-icon[data-domain="binary_sensor"][data-state="on"] {
-      animation: bevel-pulse-soft 3.8s ease-in-out infinite;
-    }
-    ha-tile-icon[data-domain="media_player"][data-state="playing"] ha-state-icon,
-    ha-state-icon[data-domain="media_player"][data-state="playing"] {
-      animation: bevel-float 3s ease-in-out infinite;
-    }
-    :host(hui-weather-forecast-card) .icon-image,
-    :host(hui-weather-forecast-card) .weather-icon {
-      animation: bevel-float 6s ease-in-out infinite;
     }
 
     /* Keep one crisp reflection on the blur layer, with depth on the card. */
@@ -214,6 +148,58 @@ Bevel Glass Amethyst:
       z-index: -1;
       pointer-events: none;
       border-radius: inherit;
+    }
+
+    /* Desktop-only subtle hover lift & calm domain icon animations */
+    @media (hover: hover) and (pointer: fine) {
+      ha-card {
+        transition:
+          transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 200ms ease,
+          box-shadow 220ms ease;
+      }
+      :where(:host(:not(hui-heading-card):not(.text-only):not(.bevel-transparent):not(mushroom-title-card):not(mushroom-chips-card):not(navbar-card):not(.type-custom-navbar-card):not(bubble-card):not(.type-custom-bubble-card))) ha-card:hover {
+        transform: translateY(-1.5px);
+        border-color: var(--ha-color-border-neutral-loud, rgba(255, 255, 255, 0.24));
+      }
+      :where(:host(hui-tile-card)) ha-card:active {
+        transform: scale(0.992);
+        transition-duration: 110ms;
+      }
+      ha-tile-icon ha-state-icon,
+      state-badge {
+        transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 240ms ease;
+      }
+      ha-card:hover ha-tile-icon ha-state-icon,
+      ha-card:hover state-badge {
+        transform: scale(1.07);
+      }
+      ha-tile-icon[data-domain="light"][data-state="on"] ha-state-icon,
+      ha-state-icon[data-domain="light"][data-state="on"] {
+        animation: bevel-breathe 4.8s ease-in-out infinite;
+      }
+      ha-tile-icon[data-domain="fan"][data-state="on"] ha-state-icon,
+      ha-state-icon[data-domain="fan"][data-state="on"],
+      ha-tile-icon[data-domain="climate"][data-state="fan_only"] ha-state-icon,
+      ha-state-icon[data-domain="climate"][data-state="fan_only"] {
+        animation: bevel-spin 4.5s linear infinite;
+      }
+      ha-tile-icon[data-domain="climate"][data-state="heating"] ha-state-icon,
+      ha-tile-icon[data-domain="climate"][data-state="cooling"] ha-state-icon,
+      ha-state-icon[data-domain="climate"][data-state="heating"],
+      ha-state-icon[data-domain="climate"][data-state="cooling"],
+      ha-tile-icon[data-domain="binary_sensor"][data-state="on"] ha-state-icon,
+      ha-state-icon[data-domain="binary_sensor"][data-state="on"] {
+        animation: bevel-pulse-soft 3.8s ease-in-out infinite;
+      }
+      ha-tile-icon[data-domain="media_player"][data-state="playing"] ha-state-icon,
+      ha-state-icon[data-domain="media_player"][data-state="playing"] {
+        animation: bevel-float 3s ease-in-out infinite;
+      }
+      :host(hui-weather-forecast-card) .icon-image,
+      :host(hui-weather-forecast-card) .weather-icon {
+        animation: bevel-float 6s ease-in-out infinite;
+      }
     }
 
     /* Containers and text-only cards leave their content's surface intact. */
@@ -279,7 +265,6 @@ Bevel Glass Amethyst:
       background: transparent !important;
       box-shadow: var(--bubble-box-shadow);
       -webkit-tap-highlight-color: transparent;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .bubble-background {
       background: transparent !important;
@@ -366,7 +351,7 @@ Bevel Glass Amethyst:
       background: var(--bevel-glass-control-surface);
     }
 
-    /* Mobile & touch refinements (placed after base rules to win the cascade) */
+    /* Mobile layout & GPU refinements (placed after base rules to win the cascade) */
     @media (max-width: 600px) {
       :host {
         --ha-card-border-radius: 18px;
@@ -376,18 +361,17 @@ Bevel Glass Amethyst:
       }
       ha-card {
         --ha-card-border-radius: 18px;
-        animation-duration: 280ms;
       }
       :where(:host(:not(mushroom-template-card):not(navbar-card):not(.type-custom-navbar-card))) ha-card {
         --ha-card-box-shadow: var(--bevel-glass-card-mobile-shadow);
       }
       :where(:host(:not(mushroom-template-card):not(room-summary-card))) ha-card::before {
-        backdrop-filter: blur(18px) saturate(1.22);
-        -webkit-backdrop-filter: blur(18px) saturate(1.22);
+        backdrop-filter: blur(16px) saturate(1.20);
+        -webkit-backdrop-filter: blur(16px) saturate(1.20);
       }
       .bubble-container::before {
-        backdrop-filter: blur(18px) saturate(1.22);
-        -webkit-backdrop-filter: blur(18px) saturate(1.22);
+        backdrop-filter: blur(16px) saturate(1.20);
+        -webkit-backdrop-filter: blur(16px) saturate(1.20);
       }
       :host(hui-weather-forecast-card) .forecast {
         gap: 4px;
@@ -405,15 +389,8 @@ Bevel Glass Amethyst:
       }
     }
 
-    @media (pointer: coarse) {
-      :where(:host(hui-tile-card), :host(hui-button-card), :host(mushroom-entity-card), :host(mushroom-light-card), :host(mushroom-template-card)) ha-card:active,
-      .bubble-container:active {
-        transform: scale(0.985);
-        transition-duration: 90ms;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+    /* Disable animations & transform transitions on phones / touch devices for smooth 60/120fps scrolling */
+    @media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
       ha-card,
       ha-tile-icon ha-state-icon,
       ha-state-icon,
@@ -442,33 +419,29 @@ Bevel Glass Amethyst:
     .badge {
       --ha-card-box-shadow: var(--bevel-glass-badge-shadow);
       -webkit-tap-highlight-color: transparent;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
     }
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
+      ha-badge,
+      .badge {
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+      }
       ha-badge:hover,
       .badge:hover {
         transform: translateY(-1.5px);
+      }
+      ha-badge.active ha-state-icon {
+        animation: bevel-badge-breathe 4.8s ease-in-out infinite;
       }
     }
     @media (max-width: 600px) {
       ha-badge,
       .badge {
         --ha-card-box-shadow: var(--ha-card-glass-inset-shadow), var(--bevel-glass-badge-mobile-shadow);
-        backdrop-filter: blur(16px) saturate(1.22);
-        -webkit-backdrop-filter: blur(16px) saturate(1.22);
+        backdrop-filter: blur(14px) saturate(1.20);
+        -webkit-backdrop-filter: blur(14px) saturate(1.20);
       }
     }
-    @media (pointer: coarse) {
-      ha-badge:active,
-      .badge:active {
-        transform: scale(0.96);
-        transition-duration: 90ms;
-      }
-    }
-    ha-badge.active ha-state-icon {
-      animation: bevel-badge-breathe 4.8s ease-in-out infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
+    @media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
       ha-badge,
       .badge,
       ha-badge.active ha-state-icon {
@@ -482,7 +455,7 @@ Bevel Glass Amethyst:
     :host {
       position: relative;
       isolation: isolate;
-      background: transparent;
+      background: transparent !important;
     }
     :host::before {
       content: '';
@@ -498,11 +471,11 @@ Bevel Glass Amethyst:
     .menu {
       background: transparent;
     }
-    ha-icon,
-    ha-svg-icon {
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
-    }
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
+      ha-icon,
+      ha-svg-icon {
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+      }
       a:hover ha-icon,
       a:hover ha-svg-icon,
       ha-md-list-item:hover ha-icon,
@@ -510,7 +483,7 @@ Bevel Glass Amethyst:
         transform: translateX(2px) scale(1.06);
       }
     }
-    @media (prefers-reduced-motion: reduce) {
+    @media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
       ha-icon,
       ha-svg-icon {
         transition: none !important;
@@ -541,17 +514,44 @@ Bevel Glass Amethyst:
     }
 
   card-mod-drawer: |
+    /* Stationary full-viewport wallpaper on .layout (PC): opening, collapsing or sliding
+       .sidebar-shell never stretches, crops or jumps the wallpaper. */
+    .layout {
+      min-height: 100%;
+      background: var(--lovelace-background, var(--background-image));
+    }
     .sidebar-shell,
     .mdc-drawer {
-      background: var(--lovelace-background, var(--background-image));
+      background: transparent !important;
       border-inline-end: 0.5px solid var(--sidebar-border-color);
     }
     .mdc-drawer__content {
-      background: transparent;
+      background: transparent !important;
+    }
+
+    /* Modal slide-over drawer (Mobile & narrow PC): pure frosted glass over the live view
+       with zero duplicated/stretched wallpaper inside the animated <dialog>. */
+    wa-drawer {
+      --backdrop-color: var(--mdc-dialog-scrim-color);
+      --sidebar-background-color: transparent;
+      --sidebar-backdrop-filter: none;
     }
     wa-drawer::part(dialog) {
-      background: var(--lovelace-background, var(--background-image));
+      background: var(--bevel-glass-drawer-surface) !important;
+      backdrop-filter: var(--bevel-glass-drawer-blur) !important;
+      -webkit-backdrop-filter: var(--bevel-glass-drawer-blur) !important;
       border-inline-end: 0.5px solid var(--sidebar-border-color);
+      box-shadow: var(--dialog-box-shadow);
+    }
+    wa-drawer::part(body) {
+      background: transparent !important;
+    }
+    .mdc-drawer--modal {
+      --sidebar-background-color: transparent;
+      --sidebar-backdrop-filter: none;
+      background: var(--bevel-glass-drawer-surface) !important;
+      backdrop-filter: var(--bevel-glass-drawer-blur) !important;
+      -webkit-backdrop-filter: var(--bevel-glass-drawer-blur) !important;
     }
     :host {
       --mdc-drawer-scrim-color: var(--mdc-dialog-scrim-color);
@@ -619,6 +619,8 @@ Bevel Glass Amethyst:
       bevel-glass-card-depth-shadow: '0 12px 32px rgba(42, 18, 92, 0.10), 0 2px 8px rgba(42, 18, 92, 0.06)'
       bevel-glass-card-mobile-shadow: '0 6px 18px rgba(15, 25, 45, 0.09), 0 1px 4px rgba(15, 25, 45, 0.05)'
       bevel-glass-badge-mobile-shadow: '0 2px 8px rgba(15, 25, 45, 0.08)'
+      bevel-glass-drawer-surface: 'rgba(245, 240, 252, 0.84)'
+      bevel-glass-drawer-blur: 'blur(20px) saturate(1.24)'
       ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
       bevel-glass-menu-surface: 'rgb(248, 245, 255)'
       bevel-glass-control-surface: 'rgba(48, 24, 96, 0.06)'
@@ -702,6 +704,8 @@ Bevel Glass Amethyst:
       ha-color-border-neutral-quiet: 'rgba(48, 24, 96, 0.07)'
       ha-color-border-neutral-normal: 'rgba(48, 24, 96, 0.12)'
       ha-color-border-neutral-loud: 'rgba(48, 24, 96, 0.22)'
+      ha-color-on-primary-loud: 'rgb(255, 255, 255)'
+      ha-color-text-link: 'var(--ha-color-primary-40)'
 
       # =========================
       # PALETTE, TEXT & ENTITY STATES
@@ -919,6 +923,8 @@ Bevel Glass Amethyst:
       bevel-glass-card-depth-shadow: '0 14px 38px rgba(8, 2, 24, 0.50), 0 2px 10px rgba(8, 2, 24, 0.32)'
       bevel-glass-card-mobile-shadow: '0 6px 18px rgba(0, 0, 0, 0.32), 0 1px 4px rgba(0, 0, 0, 0.20)'
       bevel-glass-badge-mobile-shadow: '0 2px 8px rgba(0, 0, 0, 0.22)'
+      bevel-glass-drawer-surface: 'rgba(20, 12, 40, 0.82)'
+      bevel-glass-drawer-blur: 'blur(20px) saturate(1.20)'
       ha-card-box-shadow: 'var(--ha-card-glass-inset-shadow), var(--bevel-glass-card-depth-shadow)'
       bevel-glass-menu-surface: 'rgb(22, 14, 46)'
       bevel-glass-control-surface: 'rgba(16, 10, 36, 0.50)'
@@ -974,8 +980,8 @@ Bevel Glass Amethyst:
       ha-color-primary-05: '#1B0B36'
       ha-color-primary-10: '#311461'
       ha-color-primary-20: '#51249E'
-      ha-color-primary-30: '#7239D4'
-      ha-color-primary-40: '#9558F5'
+      ha-color-primary-30: '#642CC2'
+      ha-color-primary-40: '#7D42DE'
       ha-color-primary-50: '#B87DFF'
       ha-color-primary-60: '#C898FF'
       ha-color-primary-70: '#D7B4FF'
@@ -985,8 +991,8 @@ Bevel Glass Amethyst:
       color-primary-05: '#1B0B36'
       color-primary-10: '#311461'
       color-primary-20: '#51249E'
-      color-primary-30: '#7239D4'
-      color-primary-40: '#9558F5'
+      color-primary-30: '#642CC2'
+      color-primary-40: '#7D42DE'
       color-primary-50: '#B87DFF'
       color-primary-60: '#C898FF'
       color-primary-70: '#D7B4FF'
@@ -1002,15 +1008,17 @@ Bevel Glass Amethyst:
       ha-color-border-neutral-quiet: 'rgba(226, 210, 255, 0.08)'
       ha-color-border-neutral-normal: 'rgba(226, 210, 255, 0.16)'
       ha-color-border-neutral-loud: 'rgba(226, 210, 255, 0.26)'
+      ha-color-on-primary-loud: 'rgb(255, 255, 255)'
+      ha-color-text-link: 'var(--ha-color-primary-60)'
 
       # =========================
       # PALETTE, TEXT & ENTITY STATES
       # =========================
       primary-text-color: 'rgba(246, 242, 255, 0.98)'
       secondary-text-color: 'rgba(196, 186, 228, 0.86)'
-      text-primary-color: 'rgb(246, 242, 255)'
+      text-primary-color: 'rgb(255, 255, 255)'
       disabled-text-color: 'rgba(206, 196, 238, 0.38)'
-      text-light-primary-color: 'rgb(246, 242, 255)'
+      text-light-primary-color: 'rgb(255, 255, 255)'
       ha-card-header-color: 'rgba(246, 242, 255, 0.98)'
       paper-item-icon-color: 'rgba(222, 212, 248, 0.90)'
       state-inactive-color: 'rgba(164, 152, 202, 0.72)'
@@ -1073,9 +1081,9 @@ Bevel Glass Amethyst:
 
       label-badge-background-color: 'rgba(34, 24, 58, 0.84)'
       label-badge-text-color: 'rgba(246, 242, 255, 0.98)'
-      label-badge-red: 'rgb(242, 90, 124)'
-      label-badge-blue: 'rgb(99, 164, 255)'
-      label-badge-green: 'rgb(70, 224, 190)'
+      label-badge-red: 'rgb(206, 52, 68)'
+      label-badge-blue: 'rgb(30, 114, 214)'
+      label-badge-green: 'rgb(15, 134, 112)'
       label-badge-yellow: 'rgb(247, 169, 107)'
       label-badge-grey: '#8B7FA8'
       ha-chip-text-color: 'rgba(246, 242, 255, 0.98)'
