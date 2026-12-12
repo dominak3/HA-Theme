@@ -18,8 +18,8 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_DIR = ROOT / "themes"
 MODE_NAMES = {"light", "dark"}
-EXPECTED_VERSION = "2.5.0"
-EXPECTED_RELEASE_DATE = "2026-12-11"
+EXPECTED_VERSION = "2.5.1"
+EXPECTED_RELEASE_DATE = "2026-12-12"
 
 REQUIRED_TOP_LEVEL_KEYS = {
     "card-mod-theme",

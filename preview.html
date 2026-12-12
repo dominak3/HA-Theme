@@ -474,8 +474,8 @@
     }
 
     .ha-tabs { display: flex; gap: 22px; height: 100%; align-items: center; font-size: 16px; color: var(--secondary-text-color); }
-    .ha-tab-icon { height: 100%; display: grid; place-items: center; padding: 0 6px; border-bottom: 2px solid transparent; transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease; cursor: pointer; }
-    .ha-tab-icon:hover { transform: translate3d(0, -1px, 0) scale3d(1.08, 1.08, 1); color: var(--primary-text-color); }
+    .ha-tab-icon { height: 100%; display: grid; place-items: center; padding: 0 6px; border-bottom: 2px solid transparent; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease; cursor: pointer; }
+    .ha-tab-icon:hover { transform: translateY(-1px); color: var(--primary-text-color); }
     .ha-tab-icon.active { color: var(--primary-text-color); border-bottom-color: var(--primary-color); }
 
     .ha-card {
@@ -490,13 +490,13 @@
     }
 
     .ha-card:hover {
-      transform: translate3d(0, -2px, 0);
+      transform: translateY(-2px);
       border-color: color-mix(in srgb, var(--primary-text-color) 26%, transparent);
     }
 
     .ha-card:active {
-      transform: scale3d(0.988, 0.988, 1);
-      transition-duration: 100ms;
+      transform: translateY(0);
+      transition-duration: 90ms;
     }
 
     .ha-card::before {
@@ -581,8 +581,8 @@
 
     .tile-card { padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; }
     .tile-row { display: flex; align-items: center; gap: 11px; }
-    .tile-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .ha-card:hover .tile-circle { transform: scale(1.08); }
+    .tile-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--track-subtle); color: var(--secondary-text-color); flex-shrink: 0; transition: background-color 180ms ease, filter 180ms ease; }
+    .ha-card:hover .tile-circle { background: color-mix(in srgb, var(--primary-text-color) 18%, transparent); }
     .tile-circle.teal { background: color-mix(in srgb, var(--green-color) 20%, transparent); color: var(--green-color); animation: bevel-radar-ping 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     .tile-circle.primary { background: color-mix(in srgb, var(--primary-color) 24%, transparent); color: var(--primary-color); animation: bevel-light-glow 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
     .tile-circle.amber { background: color-mix(in srgb, var(--amber-color) 22%, transparent); color: var(--amber-color); animation: bevel-light-glow 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
